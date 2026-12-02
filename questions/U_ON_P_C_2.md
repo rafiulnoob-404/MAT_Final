@@ -611,7 +611,7 @@ A
 $W = \frac{SMV}{1000} = \frac{0.01 \times 90 \times 250}{1000} = 0.225g$
 
 ## status
-
+incorrect
 
 ### Q 34
 
@@ -1243,7 +1243,7 @@ C
 BTU = British Thermal Unit।
 
 ## status
-
+incorrect
 
 ### Q 68
 

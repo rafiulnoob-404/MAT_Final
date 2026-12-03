@@ -1,0 +1,691 @@
+const $=s=>document.querySelector(s);
+const SUBJ={B:'Biology',C:'Chemistry',P:'Physics',GK:'General Knowledge',E:'English'};
+const CSUBJ={...SUBJ,general:'General'};
+const SL={...SUBJ,MT:'Model Test'};
+const CO={U:'UNMESH',R:'RETINA'};
+const MODE={ON:'Online',OFF:'Offline'};
+const PHASE_NAME={P:'Paper Final',S:'Subject Final',MT:'Model Test'};
+const P=Object.assign({theme:'light',accent:'#16315f',font:'Nunito',size:16},JSON.parse(localStorage.ui||'{}'));
+function applyUI(){
+ const r=document.documentElement,ac=P.theme==='dark'&&P.accent==='#16315f'?'#8b93f0':P.accent;
+ r.dataset.theme=P.theme;r.style.setProperty('--ac',ac);
+ r.style.setProperty('--ff',(P.font==='system-ui'?'system-ui':`"${P.font}"`)+',"Hind Siliguri",system-ui,sans-serif');
+ r.style.fontSize=P.size+'px';localStorage.ui=JSON.stringify(P)}
+applyUI();
+
+let FILES=[],IDX=[],F={co:'all',mo:'all',ph:'all',sb:new Set()},sv='new';
+let practiceScope=null,previousFilters=null;
+let queue=[],cur=0,curQ=null,answered=false,sess={c:0,i:0,s:0},timer=null,tok=0;
+const QC=new Map(),key=r=>r.f+'#'+r.n,ST={c:'correct',i:'incorrect',s:'skipped','':''};
+const toast=(m,ok)=>{const t=$('#toast');t.textContent=m;t.style.color=ok?'var(--ok)':'var(--bad)';t.style.display='block';setTimeout(()=>t.style.display='none',ok?2000:5000)};
+const post=async(u,b,method='POST',h)=>{const r=await fetch(u,{method,headers:{'Content-Type':'application/json',...(h||{})},body:JSON.stringify(b||{})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw j.error||('HTTP '+r.status);return j};
+let syncPending=false,syncTimer=null;
+function syncBanner(show){const b=$('#sync-banner');if(!b)return;b.style.display=show?'flex':'none';document.body.classList.toggle('has-sync',!!show);if(!show)clearSyncTimer();}
+function clearSyncTimer(){clearTimeout(syncTimer);syncTimer=null;}
+function startSyncTimer(){clearSyncTimer();syncTimer=setTimeout(doSync,30000);}
+async function doSync(){clearSyncTimer();try{const r=await post('/api/sync');syncPending=false;syncBanner(false);toast((r.pending?r.pending+' file(s) pending':'Synced'),1)}catch(e){toast('Sync failed: '+e);syncBanner(true);startSyncTimer();}}
+function markDirty(){syncPending=true;syncBanner(true);startSyncTimer();}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sc=s=>s==='correct'?'up':s==='incorrect'?'dn':s==='skipped'?'sk':'';
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const one=s=>(s||'').replace(/\s*\n\s*/g,' ').trim();
+
+// The storage filename remains unchanged; the interface shows descriptive names.
+function fileLabel(name){
+ const match=(name||'').match(/^(U|R)_(ON|OFF)_(?:(P|S)_(B|C|P|GK|E)|(MT))_(\d+)\.md$/i);
+ if(!match)return (name||'Question file').replace(/\.md$/i,'');
+ const [,co,mode,phase,subject,model,number]=match;
+ return [CO[co.toUpperCase()],MODE[mode.toUpperCase()],PHASE_NAME[(model||phase).toUpperCase()],
+  subject?SUBJ[subject.toUpperCase()]:'',`File ${number}`].filter(Boolean).join(' · ');
+}
+
+function md(s,inline,br){
+ s=(s||'').replace(/\\\\(?=[a-zA-Z]{2,}|[()\[\]])/g,'\\');
+ s=s.replace(/&lt;(\/?)(u|ins|mark)&gt;/gi,'<$1$2>');
+ const ph=[];
+ s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g,m=>(ph.push(m.replace(/\\+_/g,'_')),'@@'+(ph.length-1)+'@@'));
+ s=inline?marked.parseInline(s,{breaks:!!br}):marked.parse(s,{breaks:!!br});
+ return s.replace(/@@(\d+)@@/g,(_,i)=>ph[i])}
+const math=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+
+/* tabs */
+function tab(t){
+ if(t!=='questions'&&timer){cancelT();cur++;show()}
+ if(t!=='cards')stopType();
+ if(t!=='dash'){dashStop=true;cancelAnimationFrame(dashRaf);}
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='t-'+t);
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ localStorage.tab=t;scrollTo(0,0);
+ if(t==='dash')dash();
+ if(t==='files')filesUI();
+ if(t==='cards')loadCards();
+ if(t==='settings')aiPanel();}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* stats / dashboard */
+const pc=(x,y)=>y?Math.round(x/y*100):0;
+function stats(L){let c=0,i=0,s=0;L.forEach(q=>{q.st==='correct'?c++:q.st==='incorrect'?i++:q.st==='skipped'&&s++});return{t:L.length,c,i,s,a:c+i+s}}
+function ring(p,size=92){
+ const r=size*.4,c=2*Math.PI*r,s=size/2;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${s}" cy="${s}" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="8"/>${p>0?`<circle class="rp" data-c="${c}" data-p="${p}" cx="${s}" cy="${s}" r="${r}" fill="none" style="stroke:var(--ac)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 ${c}" transform="rotate(-90 ${s} ${s})"/>`:''}<text x="${s}" y="${s}" text-anchor="middle" dominant-baseline="central" class="rt">0%</text></svg>`}
+const sbk=q=>q.ph==='MT'?'MT':q.sb;
+
+let dashRaf=0;
+let dashStop=false;
+function dash(){
+ dashStop=false;
+ cancelAnimationFrame(dashRaf);
+ const a=stats(IDX),files=FILES.length,acc=pc(a.c,a.c+a.i),att=pc(a.a,a.t);
+ const R=48,C=2*Math.PI*R;let off=0;
+ const arc=(n,v)=>{const l=a.t?n/a.t*C:0,o=off;off+=l;return l>0?`<circle class="da" data-l="${l}" data-o="${o}" data-c="${C}" r="${R}" cx="62" cy="62" fill="none" style="stroke:var(${v})" stroke-width="14" stroke-dasharray="0 ${C}" stroke-dashoffset="0" transform="rotate(-90 62 62)"/>`:''};
+ $('#meta').textContent=`${files} files · ${a.t} questions`;
+ const cnt=n=>`<span class="cnt-n" data-n="${n}">0</span>`;
+ const coach=['U','R'].map(k=>{const L=IDX.filter(q=>q.co===k),s=stats(L),f=FILES.filter(x=>x.co===k).length;
+  return `<div class="card rc"><span class="rwrap">${ring(pc(s.c,s.c+s.i),84)}</span><div><b>${CO[k]}</b><div class="mut">${cnt(s.t)} Q · ${cnt(f)} files</div><div class="mut">${cnt(s.a)}/${cnt(s.t)} attempted</div><div class="mut"><span class="up">${cnt(s.c)}</span> / <span class="dn">${cnt(s.i)}</span> / <span class="sk">${cnt(s.s)}</span></div></div></div>`}).join('');
+ $('#ov').innerHTML=`
+  <div class="g2"><div class="card"><div class="big">${cnt(a.t)}</div><div class="mut">Total questions</div></div><div class="card click" id="gofiles"><div class="big">${cnt(files)}</div><div class="mut">Total files ›</div></div></div>
+  <div class="g2"><div class="card rc"><span class="rwrap">${ring(acc)}</span><div><div class="mut">Accuracy</div><div class="mut">${cnt(a.c)} / ${cnt(a.c+a.i)}</div></div></div>
+  <div class="card rc"><span class="rwrap">${ring(att)}</span><div><div class="mut">Attempted</div><div class="mut">${cnt(a.a)} / ${cnt(a.t)}</div></div></div></div>
+  <div class="g2">${coach}</div>
+  <div class="card donut"><span class="rwrap" style="padding:12px"><svg width="124" height="124" viewBox="0 0 124 124"><circle r="${R}" cx="62" cy="62" fill="none" style="stroke:var(--track)" stroke-width="14"/>${arc(a.c,'--ok')}${arc(a.i,'--bad')}${arc(a.s,'--amb')}</svg></span>
+  <div class="leg"><div><b class="up">${cnt(a.c)}</b> correct</div><div><b class="dn">${cnt(a.i)}</b> incorrect</div><div><b class="sk">${cnt(a.s)}</b> skipped</div><div><b>${cnt(a.t-a.a)}</b> unattempted</div></div></div>`;
+ $('#gofiles').onclick=()=>tab('files');
+ $('#sb').innerHTML=Object.keys(SL).map(k=>{
+  const L=IDX.filter(q=>sbk(q)===k),s=stats(L),f=new Set(L.map(q=>q.f)).size;
+  return`<button class="card tile" data-k="${k}"><span class="rwrap">${ring(pc(s.c,s.c+s.i),84)}</span><b>${SL[k]}</b><span class="mut">${cnt(s.a)}/${cnt(s.t)} done · ${cnt(f)} files</span><div class="track"><i data-w="${pc(s.a,s.t)}" style="width:0%"></i></div></button>`}).join('');
+ $('#sb').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;clearPracticeScope();F={co:'all',mo:'all',ph:k==='MT'?'MT':'all',sb:new Set(k==='MT'?[]:[k])};fUI();stc();tab('questions');build()});
+ const root=$('#t-dash');
+ const nums=[...root.querySelectorAll('.cnt-n')].map(el=>[el,+el.dataset.n]);
+ const rings=[...root.querySelectorAll('.rp')].map(el=>[el,el.parentElement.querySelector('.rt'),+el.dataset.c,+el.dataset.p]);
+ const arcs=[...root.querySelectorAll('.da')].map(el=>[el,+el.dataset.l,+el.dataset.o,+el.dataset.c]);
+ const bars=[...root.querySelectorAll('.track i')].map(el=>[el,+el.dataset.w]);
+ const draw=e=>{
+  for(const[el,n]of nums)el.textContent=Math.round(n*e);
+  for(const[el,tx,c,p]of rings){const v=p*e;el.setAttribute('stroke-dasharray',`${c*v/100} ${c}`);if(tx)tx.textContent=Math.round(v)+'%'}
+  for(const[el,l,o,c]of arcs){const v=l*e;el.setAttribute('stroke-dasharray',`${v} ${c-v}`);el.setAttribute('stroke-dashoffset',`${-o*e}`)}
+  for(const[el,w]of bars)el.style.width=(w*e).toFixed(2)+'%'
+ };
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(root.hidden||reduce||(!a.t&&!files)){draw(1);return}
+ draw(0);
+ const boxes=[...root.querySelectorAll('.card')];
+ if(!boxes.length)return;
+ let bi=0;
+ const next=()=>{
+  if(dashStop||bi>=boxes.length){dashRaf=0;return}
+  const box=boxes[bi++];
+  const nums=[...box.querySelectorAll('.cnt-n')].map(e=>[e,+e.dataset.n]);
+  const rings=[...box.querySelectorAll('.rp')].map(e=>[e,e.parentElement.querySelector('.rt'),+e.dataset.c,+e.dataset.p]);
+  const arcs=[...box.querySelectorAll('.da')].map(e=>[e,+e.dataset.l,+e.dataset.o,+e.dataset.c]);
+  const bars=[...box.querySelectorAll('.track i')].map(e=>[e,+e.dataset.w]);
+  const t0=performance.now(),dur=800;
+  const step=now=>{
+   if(dashStop){dashRaf=0;return}
+   const t=Math.min(1,(now-t0)/dur),x=1-Math.pow(1-t,3);
+   for(const[n,v]of nums)n.textContent=Math.round(v*x);
+   for(const[e,tx,pv,cp]of rings){const vv=cp*x;e.setAttribute('stroke-dasharray',`${pv*vv/100} ${pv}`);if(tx)tx.textContent=Math.round(vv)+'%'}
+   for(const[e,l,o,cc]of arcs){const v=l*x;e.setAttribute('stroke-dasharray',`${v} ${cc-v}`);e.setAttribute('stroke-dashoffset',`${-o*x}`)}
+   for(const[e,w]of bars)e.style.width=(w*x).toFixed(2)+'%';
+   if(t<1)dashRaf=requestAnimationFrame(step);else next()
+  };
+  dashRaf=requestAnimationFrame(step)
+ };
+ next()}
+
+/* Question filters. The default includes both finals and model tests. */
+const STF=[['new','Unattempted'],['all','All questions'],['incorrect','Incorrect'],['skipped','Skipped'],['correct','Correct']];
+const PHASES=[['all','Both (Final &amp; Model Test)'],['final','All Finals'],...Object.entries(PHASE_NAME)];
+function seg(id,opts,curv,fn){
+ $(id).innerHTML=opts.map(([k,v])=>`<button type="button" class="chip${curv===k?' on':''}" data-k="${k}" aria-pressed="${curv===k}">${v}</button>`).join('');
+ $(id).querySelectorAll('.chip').forEach(b=>b.onclick=()=>fn(b.dataset.k))}
+function fUI(){
+ seg('#f-co',[['all','Both'],['U','UNMESH'],['R','RETINA']],F.co,k=>{F.co=k;fUI();build()});
+ seg('#f-mo',[['all','Both'],['ON','Online'],['OFF','Offline']],F.mo,k=>{F.mo=k;fUI();build()});
+ seg('#f-ph',PHASES,F.ph,k=>{F.ph=k;if(k==='MT')F.sb.clear();fUI();build()});
+ $('#f-sbw').hidden=F.ph==='MT';
+ $('#subject-note').hidden=F.ph!=='all'||!F.sb.size;
+ $('#chips').innerHTML=Object.entries(SUBJ).map(([k,v])=>`<button type="button" class="chip${F.sb.has(k)?' on':''}" data-k="${k}" aria-pressed="${F.sb.has(k)}">${v}</button>`).join('');
+ $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F.sb.has(b.dataset.k)?F.sb.delete(b.dataset.k):F.sb.add(b.dataset.k);fUI();build()})}
+function stc(){seg('#stc',STF,sv,k=>{sv=k;stc();build()})}
+$('#filter-toggle').onclick=()=>{
+ const wrap=$('#filter-wrap'),button=$('#filter-toggle');
+ wrap.hidden=!wrap.hidden;
+ button.setAttribute('aria-expanded',String(!wrap.hidden));
+ button.textContent=wrap.hidden?'Filters ▸':'Filters ▾';
+ $('#filter-sum').textContent=wrap.hidden?'Filters hidden':'Filters open — tap to hide';
+};
+function phaseMatches(phase){
+ return F.ph==='all'||(F.ph==='final'&&(phase==='P'||phase==='S'))||F.ph===phase;
+}
+function okq(q){
+ // Model tests do not have a single subject, so a subject selection excludes them.
+ return (!practiceScope||(q.f===practiceScope.file&&(practiceScope.number===null||q.n===practiceScope.number)))
+  &&(F.co==='all'||q.co===F.co)&&(F.mo==='all'||q.mo===F.mo)&&phaseMatches(q.ph)
+  &&(!F.sb.size||(q.ph!=='MT'&&F.sb.has(q.sb)))&&(sv==='all'||(sv==='new'?!q.st:q.st===sv));
+}
+function build(){queue=shuf(IDX.filter(okq));cur=0;sess={c:0,i:0,s:0};show()}
+
+function updatePracticeScope(){
+ $('#practice-scope').hidden=!practiceScope;
+ if(practiceScope){
+  const suffix=practiceScope.number===null?'all questions':`question ${practiceScope.number}`;
+  $('#practice-scope-label').textContent=`Practising ${fileLabel(practiceScope.file)} · ${suffix}`;
+ }
+}
+function clearPracticeScope(){
+ practiceScope=null;
+ if(previousFilters){F=previousFilters.filter;sv=previousFilters.status;previousFilters=null}
+ updatePracticeScope();
+}
+function practiceFile(file,number=null){
+ if(!IDX.some(q=>q.f===file&&(number===null||q.n===number))){toast('No questions found in this file.');return}
+ if(!practiceScope)previousFilters={filter:{...F,sb:new Set(F.sb)},status:sv};
+ practiceScope={file,number};
+ // A direct practice action includes attempted questions and ignores unrelated filters.
+ F={co:'all',mo:'all',ph:'all',sb:new Set()};sv='all';
+ updatePracticeScope();fUI();stc();tab('questions');build();
+}
+$('#scope-clear').onclick=()=>{clearPracticeScope();fUI();stc();build()};
+$('#scope-back').onclick=()=>{const file=practiceScope&&practiceScope.file;if(file){tab('files');openFile(file)}};
+
+/* lazy question loading: only a small window of full questions is ever fetched */
+async function need(from){
+ const items=queue.slice(from,from+12).filter(r=>!QC.has(key(r))).map(r=>[r.f,r.n]);
+ if(!items.length)return;
+ const L=await post('/api/questions',{items});
+ L.forEach(q=>QC.set(q.file+'#'+q.n,q));
+ while(QC.size>150)QC.delete(QC.keys().next().value)}
+
+function cancelT(){clearTimeout(timer);timer=null;const b=$('#cd');if(b)b.hidden=true}
+function sched(ms){
+ cancelT();const b=$('#cd');
+ if(b){const i=b.firstElementChild;b.hidden=false;i.style.animation='none';i.offsetWidth;i.style.animation='';i.style.animationDuration=ms+'ms'}
+ timer=setTimeout(()=>{timer=null;cur++;show()},ms)}
+
+async function show(){
+ cancelT();const my=++tok;
+ if(!queue.length){$('#card').innerHTML='<div class="card q mut">No questions match these filters.</div>';$('#cnt').textContent='';return}
+ if(cur>=queue.length){$('#cnt').textContent='';$('#card').innerHTML=`<div class="card q">Round complete: ${sess.c} correct, ${sess.i} incorrect, ${sess.s} skipped.<div class="acts"><button class="btn p" id="again">Shuffle again</button></div></div>`;$('#again').onclick=build;return}
+ const r=queue[cur];
+ $('#cnt').textContent=`${cur+1} / ${queue.length}`;
+ let q=QC.get(key(r));
+ if(!q){
+  $('#card').innerHTML='<div class="card q mut">Loading…</div>';
+  try{await need(cur)}catch(e){if(my===tok)toast('Load failed: '+e);return}
+  if(my!==tok)return;
+  q=QC.get(key(r));
+  if(!q){cur++;return show()}
+ }
+ answered=false;curQ=q;q.r=r;
+ $('#card').innerHTML=`<div class="card q"><div class="qh"><span>${esc(fileLabel(q.file))} · Q${q.n}</span><span class="${sc(q.st)}">${q.st||'new'}</span></div>
+ <div class="stem">${md(q.stem)}</div>
+ <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}</div>
+ <div id="sol"></div>
+ <div class="acts"><button class="btn" id="skip">Skip</button><button class="btn" id="aib">Explain with AI</button>
+  <div class="dd"><button class="btn p" id="atc">Add to card ▾</button><div class="menu" id="atm" hidden><button data-m="mcq">MCQ</button><button data-m="exp">Explanation</button><button data-m="both">Both</button></div></div></div>
+ <div class="cd" id="cd" hidden><i></i></div></div>`;
+ math($('#card'));
+ $('#opts').querySelectorAll('.opt').forEach(o=>o.onclick=()=>pick(+o.dataset.i));
+ $('#skip').onclick=async()=>{if(!answered)await mark(q,'skipped');cur++;show()};
+ $('#aib').onclick=()=>ai(q);
+ $('#atc').onclick=e=>{e.stopPropagation();const m=$('#atm');m.hidden=!m.hidden;if(!m.hidden)cancelT();else if(answered)sched(2000)};
+ $('#atm').querySelectorAll('button').forEach(b=>b.onclick=async e=>{e.stopPropagation();$('#atm').hidden=true;await addCard(q,b.dataset.m);if(answered)sched(1500)});
+ need(cur+1).catch(()=>{})}
+document.addEventListener('click',()=>{const m=$('#atm');if(m&&!m.hidden){m.hidden=true;if(answered)sched(2000)}});
+
+async function mark(q,st){
+ try{await post('/api/status',{file:q.file,n:q.n,status:st});q.st=st;if(q.r)q.r.st=st;sess[st[0]]++;markDirty()}
+ catch(e){toast('Save failed: '+e)}}
+async function pick(i){
+ if(answered)return;answered=true;const q=curQ,a=q.ans;
+ document.querySelectorAll('.opt').forEach((o,k)=>{o.classList.add('done');if(k===a)o.classList.add('ok');else if(k===i)o.classList.add('bad')});
+ $('#skip').hidden=true;sol(q);
+ sched(a>=0&&i===a?2000:5000);   // correct: 2s, incorrect: 5s
+ if(a<0)toast('Could not read the answer; check the "## answer" line.');
+ else await mark(q,i===a?'correct':'incorrect')}
+function sol(q){
+ if(q!==curQ||!$('#sol'))return;
+ $('#sol').innerHTML=`<div class="sol inset"><div class="shd"><h4>Solution</h4><button class="lnk" id="xed">${q.exp?'✎ Edit':'✎ Add explanation'}</button></div>${q.ans>=0?`<p class="mut">Answer: ${'ABCD'[q.ans]}</p>`:''}<div class="md">${q.exp?md(q.exp,0,1):'<p class="mut">No explanation.</p>'}</div></div>`;
+ $('#xed').onclick=()=>editExp(q.exp||'',`${fileLabel(q.file)} · Q${q.n}`,async text=>{
+  const r=await post('/api/ai/explanation',{file:q.file,n:q.n,text});
+  q.exp=r.explanation;if(typeof r.ans==='number'&&r.ans>=0)q.ans=r.ans;
+  sol(q);toast('Explanation saved',1);markDirty()},1);
+ math($('#sol'))}
+
+/* explanation editor: edit the AI response (or any stored explanation) */
+let xSave=null,xResume=false;
+function editExp(text,title,onSave,resume){
+ cancelT();xSave=onSave;xResume=!!resume;
+ $('#xem').textContent=title||'';$('#xet').value=text||'';
+ $('#xe').hidden=false;$('#xet').focus();
+}
+function closeExp(){
+ $('#xe').hidden=true;xSave=null;
+ if(xResume&&answered&&$('#sol')&&$('#cmp').hidden)sched(3000);
+ xResume=false}
+$('#xecancel').onclick=()=>{$('#xet').value='';closeExp()};
+$('#xesave').onclick=async()=>{
+ const text=$('#xet').value.trim();
+ if(!text)return toast('Explanation is empty');
+ const b=$('#xesave'),cb=xSave;b.disabled=true;b.textContent='Saving…';
+ try{await cb(text);closeExp();markDirty()}
+ catch(e){toast('Save failed: '+e)}
+ finally{b.disabled=false;b.textContent='Save'}
+};
+$('#xet').onkeydown=e=>{
+ if(e.key==='Escape'){e.preventDefault();$('#xecancel').click()}
+ else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#xesave').click()}};
+
+/* Explain with AI */
+let cmpQ=null,cmpNew='';
+async function ai(q){
+ cancelT();const b=$('#aib');b.disabled=true;b.textContent='Thinking…';
+ try{
+  const r=await post('/api/ai/explain',{file:q.file,n:q.n});
+  if(r.saved){q.exp=r.explanation;if(q.ans<0&&r.ans>=0)q.ans=r.ans;answered=true;sol(q);toast('Explanation saved',1)}
+  else{
+   cmpQ=q;cmpNew=r.explanation;
+   renderCmp();$('#cmp').hidden=false}
+ }catch(e){toast('AI failed: '+e)}
+ finally{const x=$('#aib');if(x){x.disabled=false;x.textContent='Explain with AI'}}}
+function renderCmp(){
+ const q=cmpQ;if(!q)return;
+ $('#cmpb').innerHTML=`<div class="cmpg"><div><h4>1 · Existing</h4><div class="sol inset md">${md(q.exp,0,1)}</div></div><div><div class="shd"><h4>2 · New (AI)</h4><button class="lnk" id="xec">✎ Edit</button></div><div class="sol inset md">${md(cmpNew,0,1)}</div></div></div>`;
+ math($('#cmpb'));
+ $('#xec').onclick=()=>editExp(cmpNew,`${fileLabel(q.file)} · Q${q.n}`,async text=>{
+  cmpNew=text;renderCmp();toast('Edited — choose Keep to save',1)})}
+async function keep(ch){
+ const q=cmpQ;if(!q)return;
+ try{const r=await post('/api/ai/keep',{file:q.file,n:q.n,choice:ch,text:cmpNew});q.exp=r.explanation;$('#cmp').hidden=true;cmpQ=null;answered=true;sol(q);toast('Saved',1);markDirty()}
+ catch(e){toast('Save failed: '+e)}}
+$('#k1').onclick=()=>keep('keep1');$('#k2').onclick=()=>keep('keep2');$('#kb').onclick=()=>keep('both');
+
+/* add question -> flashcard */
+function qSubj(q){
+ const sb=q&&(q.sb||(q.r&&q.r.sb));
+ if(sb&&CSUBJ[sb])return sb;
+ const m=(q&&q.file||'').match(/^(?:U|R)_(?:ON|OFF)_(?:P|S)_(B|C|P|GK|E)_\d+\.md$/i);
+ return m?m[1].toUpperCase():'general'}
+function cardMd(q,m){
+ const line=q.ans>=0&&q.opts[q.ans]?one(q.stem)+' — '+one(q.opts[q.ans]):'';   // exactly 1 line: question + answer
+ if(m==='mcq')return line;
+ if(m==='exp')return (q.exp||'').trim();                                      // raw explanation only
+ return [line,(q.exp||'').trim()].filter(Boolean).join('\n\n')}
+async function addCard(q,m){
+ const body=cardMd(q,m);
+ if(!body){toast(m==='mcq'?'No answer to add':m==='exp'?'No explanation to add':'Nothing to add');return}
+ const subject=qSubj(q);
+ try{const added=await post('/api/cards',{body,color:CC[C.length%CC.length],subject});C.push(added);toast(`Added to ${CSUBJ[subject]||'General'} cards`,1);markDirty()}
+ catch(e){toast('Card save failed: '+e)}}
+
+/* flashcards (never shuffled) */
+let C=[],csb='all',deck=[],di=0,edId=null,edColor='#fff3a3',edSubj='general',edOrigSubj=null,twTimer=null,twStop=null;
+const CC=['#fff3a3','#ffd6e0','#d4f5dd','#d6e8ff','#ead9ff'];
+const BN_SEG=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('bn',{granularity:'grapheme'}):null;
+const graphemes=s=>BN_SEG?[...BN_SEG.segment(s)].map(x=>x.segment):[...s];
+function stopType(){clearTimeout(twTimer);twTimer=null;if(twStop){twStop();twStop=null}}
+function typeCard(el,onDone){
+ stopType();
+ const cur=document.createElement('span');cur.className='cursor';cur.setAttribute('aria-hidden','true');
+ const steps=[];
+ const hide=n=>{if(n.nodeType===1&&n.tagName!=='TD'&&n.tagName!=='TH')n.classList.add('tw-h')};
+ const showAnc=n=>{for(let p=n.nodeType===3?n.parentElement:n;p&&p!==el;p=p.parentElement)p.classList.remove('tw-h')};
+ function walk(parent){
+  for(const n of [...parent.childNodes]){
+   if(n.nodeType===3){
+    const v=n.nodeValue;
+    if(!v||(!/\S/.test(v)&&v.includes('\n')))continue;
+    n.nodeValue='';
+    steps.push({k:'t',n,u:graphemes(v),f:v,i:0});
+   }else if(n.nodeType===1){
+    if(n.matches('.katex,.katex-display,img,svg,hr')){hide(n);steps.push({k:'a',el:n})}
+    else if(n.tagName==='BR'){hide(n);steps.push({k:'b',el:n})}
+    else{hide(n);walk(n)}
+   }
+  }
+ }
+ walk(el);
+ let last=null,done=false;
+ const placeEnd=()=>{
+  if(last){
+   if(last.k==='t')last.n.after(cur);else last.el.after(cur);
+   let p=cur.parentElement;
+   while(p&&p!==el&&/^(A|MARK|CODE|U|S|DEL|STRIKE|STRONG|B|EM|I|SPAN)$/.test(p.tagName)&&!p.classList.contains('katex')&&!p.classList.contains('katex-display')&&!cur.nextSibling){
+    p.after(cur);p=cur.parentElement;
+   }
+  }else el.append(cur);
+ };
+ const finish=()=>{
+  if(done)return;done=true;clearTimeout(twTimer);twTimer=null;twStop=null;
+  el.classList.remove('typing');el.onclick=null;
+  if(onDone)onDone();
+ };
+ const reveal=()=>{
+  if(done)return;
+  clearTimeout(twTimer);twTimer=null;
+  for(const s of steps){
+   if(s.k==='t')s.n.nodeValue=s.f;
+   else s.el.classList.remove('tw-h');
+   last=s;
+  }
+  el.querySelectorAll('.tw-h').forEach(x=>x.classList.remove('tw-h'));
+  placeEnd();finish();
+ };
+ twStop=()=>{clearTimeout(twTimer);twTimer=null;done=true;el.classList.remove('typing');el.onclick=null};
+ if(!steps.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){reveal();return}
+ el.classList.add('typing');
+ el.prepend(cur);
+ el.onclick=()=>{if(!done)reveal()};
+ let si=0;
+ function tick(){
+  if(done)return;
+  while(si<steps.length&&steps[si].k==='t'&&steps[si].i>=steps[si].u.length)si++;
+  if(si>=steps.length){placeEnd();finish();return}
+  const s=steps[si];last=s;
+  if(s.k==='b'){showAnc(s.el);s.el.after(cur);si++;twTimer=setTimeout(tick,30);return}
+  if(s.k==='a'){showAnc(s.el);s.el.after(cur);si++;twTimer=setTimeout(tick,90);return}
+  const ch=s.u[s.i++];
+  if(s.i===1)showAnc(s.n);
+  s.n.nodeValue+=ch;
+  s.n.after(cur);
+  if(s.i>=s.u.length)si++;
+  const ms=/^\s+$/.test(ch)?15:/^[.!?।…]$/.test(ch)?85:/^[,;:—–]$/.test(ch)?55:36;
+  twTimer=setTimeout(tick,ms);
+ }
+ tick();
+}
+async function loadCards(){
+ stopType();
+ try{C=await (await fetch('/api/cards')).json()}catch(e){toast('Cards load failed')}
+ $('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
+function cList(){return csb==='all'?C:C.filter(c=>(c.subject||'general')===csb)}
+function csbUI(){
+ const counts={all:C.length};
+ Object.keys(CSUBJ).forEach(k=>counts[k]=0);
+ C.forEach(c=>{const s=c.subject||'general';counts[s]=(counts[s]||0)+1});
+ const opts=[['all','All'],...Object.entries(CSUBJ)];
+ $('#c-sb').innerHTML=opts.map(([k,v])=>`<button class="chip${csb===k?' on':''}" data-k="${k}">${v}<span class="cnt-b">${counts[k]||0}</span></button>`).join('');
+ $('#c-sb').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{csb=b.dataset.k;stopType();$('#sv').hidden=true;$('#cg').hidden=false;cardsUI()})}
+function cardsUI(){
+ csbUI();
+ const list=cList();
+ $('#ccnt').textContent=csb==='all'?`${C.length} cards`:`${list.length} / ${C.length} cards · ${CSUBJ[csb]||csb}`;
+ const newest=[...list].sort((a,b)=>b.id-a.id);
+ $('#cg').innerHTML=newest.length?newest.map(c=>{
+  const sb=c.subject||'general';
+  const opts=Object.entries(CSUBJ).map(([k,v])=>`<option value="${k}"${k===sb?' selected':''}>${v}</option>`).join('');
+  return `<div class="note" data-id="${c.id}" data-sb="${sb}" style="background:${c.color}"><div class="nh"><span class="nsb-wrap" title="Change subject"><select class="nsb" aria-label="Card subject">${opts}</select></span><span class="nid">#${c.id}</span></div><div class="nb md">${md(c.body,0,1)}</div><div class="na"><button data-a="f">AI format</button><button data-a="e">Edit</button><button data-a="d">Delete</button></div></div>`
+ }).join(''):`<div class="mut">${C.length?'No cards in '+(CSUBJ[csb]||csb)+'.':'No cards yet. Tap "Add card".'}</div>`;
+ math($('#cg'));
+ $('#cg').querySelectorAll('.nsb').forEach(sel=>sel.onchange=async()=>{
+  const noteEl=sel.closest('.note'),id=+noteEl.dataset.id,oldSb=noteEl.dataset.sb||'general',newSb=sel.value;
+  if(newSb===oldSb)return;
+  sel.disabled=true;
+  try{
+   const updated=await post('/api/cards/'+id,{subject:newSb,source_subject:oldSb},'PUT');
+   const idx=C.findIndex(x=>x.id===id&&(x.subject||'general')===oldSb);
+   if(idx>=0)C[idx]=updated;else await loadCards();
+   toast(`Moved to ${CSUBJ[newSb]||newSb}`,1);cardsUI();markDirty()
+  }catch(e){sel.value=oldSb;sel.disabled=false;toast('Move failed: '+e)}});
+ $('#cg').querySelectorAll('.note .na button').forEach(b=>b.onclick=async()=>{
+  const noteEl=b.closest('.note'),id=+noteEl.dataset.id,sb=noteEl.dataset.sb||'general',c=C.find(x=>x.id===id&&(x.subject||'general')===sb)||C.find(x=>x.id===id),a=b.dataset.a;
+  if(!c)return;
+  if(a==='e')openEd(c);
+  else if(a==='f'){
+   b.disabled=true;b.textContent='…';
+   try{const r=await post('/api/ai/format-card',{body:c.body,instructions:$('#ai-instr').value.trim()});
+    await post('/api/cards/'+id,{body:r.body,color:c.color,subject:sb,source_subject:sb},'PUT');toast('Formatted',1);loadCards();markDirty()}
+   catch(e){toast('AI failed: '+e);b.disabled=false;b.textContent='AI format'}}
+  else if(await dlg({title:'Delete card?',msg:'This cannot be undone.',danger:1,ok:'Delete'})){try{await post('/api/cards/'+id+'?subject='+encodeURIComponent(sb),{},'DELETE');loadCards();markDirty()}catch(e){toast('Delete failed: '+e)}}})}
+function study(){
+ const list=cList();
+ if(!list.length)return toast(C.length?'No cards in this subject':'No cards yet');
+ deck=[...list];di=0;$('#cg').hidden=true;$('#sv').hidden=false;deckUI()}
+function deckUI(){
+ stopType();
+ const sv=$('#sv');
+ if(di>=deck.length){sv.innerHTML=`<div class="card q">Round complete.<div class="acts"><button class="btn p" id="rs">Start again</button><button class="btn" id="cl">Close</button></div></div>`;$('#rs').onclick=study;$('#cl').onclick=loadCards;return}
+ const c=deck[di],sb=c.subject||'general';
+ sv.innerHTML=`<div class="qh" style="margin-top:16px"><span>${di+1} / ${deck.length} · ${CSUBJ[sb]||sb}</span><span class="mut" id="twhint">Tap card to show all</span></div><div class="note lg" style="background:${c.color}"><span class="nsb-tag">${CSUBJ[sb]||sb}</span><div class="nb md">${md(c.body,0,1)}</div></div><div class="acts" style="justify-content:center"><button class="btn p" id="dn">Next</button><button class="btn" id="cl">Close</button></div>`;
+ const bodyEl=sv.querySelector('.note .nb');
+ math(bodyEl);
+ const note=sv.querySelector('.note');
+ typeCard(bodyEl,()=>{const h=$('#twhint');if(h)h.textContent='';note.classList.remove('typing');note.onclick=null});
+ note.classList.add('typing');
+ note.onclick=()=>{if(bodyEl.onclick)bodyEl.onclick()};
+ $('#dn').onclick=()=>{stopType();di++;deckUI()};$('#cl').onclick=()=>{stopType();loadCards()}}
+$('#studyb').onclick=study;$('#addc').onclick=()=>openEd(null);
+
+/* editor */
+function edSbUI(){
+ $('#ed-sb').innerHTML=Object.entries(CSUBJ).map(([k,v])=>`<button type="button" class="chip${edSubj===k?' on':''}" data-k="${k}">${v}</button>`).join('');
+ $('#ed-sb').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{edSubj=b.dataset.k;edSbUI()})}
+function swUI(){$('#csw').innerHTML=CC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===edColor?'on':''}"></button>`).join('');
+ $('#csw').querySelectorAll('button').forEach(b=>b.onclick=()=>{edColor=b.dataset.c;swUI()})}
+function openEd(c){
+ edId=c?c.id:null;edColor=c?c.color:CC[C.length%CC.length];
+ edOrigSubj=c?(c.subject||'general'):null;
+ edSubj=c?(c.subject||'general'):(csb!=='all'&&CSUBJ[csb]?csb:'general');
+ $('#edt').textContent=c?'Edit card':'New card';
+ $('#edit').innerHTML=c?md(c.body,0,1):'';
+ edSbUI();swUI();$('#ed').hidden=false;$('#edit').focus();document.execCommand('styleWithCSS',false,false)}
+$('#ecancel').onclick=()=>$('#ed').hidden=true;
+$('#tbar').onmousedown=e=>e.preventDefault();
+$('#tbar').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;$('#edit').focus();
+ if(c==='ai'){
+  const body=h2m($('#edit'));if(!body)return toast('Card is empty');
+  b.disabled=true;b.textContent='Formatting…';
+  try{const r=await post('/api/ai/format-card',{body,instructions:$('#ai-instr').value.trim()});$('#edit').innerHTML=md(r.body,0,1);math($('#edit'))}
+  catch(e){toast('AI failed: '+e)}
+  b.disabled=false;b.textContent='✨ AI format';return}
+ if(c==='h')document.execCommand('formatBlock',false,document.queryCommandValue('formatBlock').toLowerCase()==='h3'?'div':'h3');
+ else if(c==='quote'){
+  const sel=getSelection(),n=sel.rangeCount?sel.getRangeAt(0).commonAncestorContainer:null;
+  const bq=(n&&n.nodeType===3?n.parentElement:n)?.closest?.('#edit blockquote');
+  if(bq){
+   const frag=document.createDocumentFragment();
+   while(bq.firstChild){
+    const ch=bq.firstChild;
+    if(ch.nodeType===1&&/^(P|DIV|H[1-6]|UL|OL|TABLE|BLOCKQUOTE)$/.test(ch.tagName))frag.append(ch);
+    else{const d=document.createElement('div');d.append(ch);while(bq.firstChild&&!(bq.firstChild.nodeType===1&&/^(P|DIV|H[1-6]|UL|OL|TABLE|BLOCKQUOTE)$/.test(bq.firstChild.tagName)))d.append(bq.firstChild);frag.append(d)}
+   }
+   bq.replaceWith(frag);
+  }else document.execCommand('formatBlock',false,'blockquote')}
+ else if(c==='mark'){const t=getSelection().toString();if(t)document.execCommand('insertHTML',false,'<mark>'+esc(t)+'</mark>')}
+ else if(c==='table'){
+  const sel=getSelection(),rng=sel.rangeCount?sel.getRangeAt(0).cloneRange():null;
+  const v=await dlg({title:'Insert table',msg:'Rows × columns (max 20 × 8)',input:[3,2,'Rows','Columns'],ok:'Insert'});
+  if(!v)return;$('#edit').focus();if(rng){sel.removeAllRanges();sel.addRange(rng)}
+  const r=Math.min(Math.max(+v[0]||0,1),20),k=Math.min(Math.max(+v[1]||0,1),8);let h='<table>';
+  for(let i=0;i<r;i++){h+='<tr>'+Array(k).fill(i?'<td>&nbsp;</td>':'<th>&nbsp;</th>').join('')+'</tr>'}
+  document.execCommand('insertHTML',false,h+'</table><div><br></div>')}
+ else if(c==='clear')document.execCommand('removeFormat');
+ else document.execCommand(c)};
+$('#edit').onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
+$('#esave').onclick=async()=>{
+ const body=h2m($('#edit'));
+ if(!body)return toast('Card is empty');
+ try{edId?await post('/api/cards/'+edId,{body,color:edColor,subject:edSubj,source_subject:edOrigSubj},'PUT'):await post('/api/cards',{body,color:edColor,subject:edSubj});
+  $('#ed').hidden=true;if(!$('#t-cards').hidden)loadCards();else toast('Card saved',1);markDirty()}
+ catch(e){toast('Save failed: '+e)}};
+
+/* HTML (editor) -> Markdown */
+function h2m(root){
+ const wrap=(s,m)=>{const t=s.trim();return t?s.match(/^\s*/)[0]+m+t+m+s.match(/\s*$/)[0]:s};
+ const kids=n=>[...n.childNodes].map(node).join('');
+ // Browsers can represent an underline as a styled span instead of a <u> tag.
+ // Store either representation as <u> so it survives editing and reloading.
+ const underlined=(n,text)=>{
+  const style=n.style;
+  return style&&/\bunderline\b/i.test(`${style.textDecoration} ${style.textDecorationLine}`)
+   ?'<u>'+text+'</u>':text;
+ };
+ function node(n){
+  if(n.nodeType===3)return n.textContent.replace(/\u00a0/g,' ');
+  if(n.nodeType!==1)return'';
+  const t=n.tagName.toLowerCase();
+  switch(t){
+   case'b':case'strong':return underlined(n,wrap(kids(n),'**'));
+   case'i':case'em':return underlined(n,wrap(kids(n),'*'));
+   case's':case'strike':case'del':return underlined(n,wrap(kids(n),'~~'));
+   case'u':case'ins':return'<u>'+kids(n)+'</u>';
+   case'mark':return underlined(n,'<mark>'+kids(n)+'</mark>');
+   case'pre':return'\n\n```\n'+n.textContent.replace(/\u00a0/g,' ').trimEnd()+'\n```\n\n';
+   case'code':return'`'+kids(n)+'`';
+   case'br':return'\n';
+   case'h1':case'h2':case'h3':case'h4':case'h5':case'h6':return'\n\n'+'#'.repeat(+t[1])+' '+kids(n).trim()+'\n\n';
+   case'blockquote':{
+    const inner=kids(n).replace(/\n{3,}/g,'\n\n').trim();
+    if(!inner)return'';
+    return'\n\n'+inner.split('\n').map(l=>l?'> '+l:'>').join('\n')+'\n\n'}
+   case'ul':case'ol':return'\n\n'+[...n.children].filter(x=>x.tagName==='LI').map((li,i)=>(t==='ol'?(i+1)+'. ':'- ')+kids(li).trim().replace(/\n/g,'\n   ')).join('\n')+'\n\n';
+   case'table':{
+    const rows=[...n.querySelectorAll('tr')].map(r=>[...r.children].map(c=>kids(c).trim().replace(/\n+/g,'<br>').replace(/\|/g,'\\|')||' '));
+    if(!rows.length)return'';
+    const w=Math.max(...rows.map(r=>r.length)),row=r=>'| '+Array.from({length:w},(_,i)=>r[i]||' ').join(' | ')+' |';
+    return'\n\n'+row(rows[0])+'\n|'+' --- |'.repeat(w)+'\n'+rows.slice(1).map(row).join('\n')+'\n\n'}
+   case'p':return underlined(n,kids(n))+'\n\n';
+   case'div':return underlined(n,kids(n))+'\n';
+   default:return underlined(n,kids(n))}}
+ return node(root).replace(/\n{3,}/g,'\n\n').trim()}
+
+/* files (list is light; question bodies are paged in 25 at a time) */
+function filesUI(){
+ const byFile={};IDX.forEach(q=>{(byFile[q.f]=byFile[q.f]||[]).push(q)});
+ $('#fv').hidden=true;$('#pdf-view').hidden=true;$('#files-list').hidden=false;
+ $('#fl').innerHTML=FILES.length?`<div class="file-list">`+FILES.map(f=>{
+  const s=stats(byFile[f.f]||[]);
+  return `<button type="button" class="card tile" data-f="${f.f}"><b class="file-name">${esc(fileLabel(f.f))}</b><span class="mut">${s.t} questions · ${s.a} done</span><div class="track"><i style="width:${pc(s.a,s.t)}%"></i></div></button>`;
+ }).join('')+`</div>`:'<div class="mut">No question files yet. Add a PDF to get started.</div>';
+ $('#fl').querySelectorAll('.tile').forEach(b=>b.onclick=()=>openFile(b.dataset.f))}
+function pdfFilename(){
+ const phase=$('#pdf-phase').value;
+ $('#pdf-subject-wrap').hidden=phase==='MT';
+ return [$('#pdf-co').value,$('#pdf-mode').value,phase,...(phase==='MT'?[]:[$('#pdf-subject').value]),$('#pdf-number').value].join('_')+'.md';
+}
+function updatePdfName(){$('#pdf-name').textContent=$('#pdf-number').value?fileLabel(pdfFilename()):'Choose a file number'}
+['pdf-co','pdf-mode','pdf-phase','pdf-subject','pdf-number'].forEach(id=>$('#'+id).addEventListener('input',updatePdfName));
+updatePdfName();
+$('#add-pdf').onclick=()=>{$('#files-list').hidden=true;$('#fv').hidden=true;$('#pdf-view').hidden=false;$('#pdf-result').hidden=true};
+$('#pdf-back').onclick=filesUI;
+$('#pdf-form').onsubmit=async e=>{
+ e.preventDefault();const btn=$('#pdf-submit'),result=$('#pdf-result'),form=e.currentTarget;
+ const data=new FormData(form);data.set('name',pdfFilename());
+ btn.disabled=true;btn.textContent='Converting…';result.hidden=true;result.replaceChildren();
+ try{
+  const response=await fetch('/api/pdf-convert',{method:'POST',body:data});
+  let d;try{d=await response.json()}catch(_){throw new Error(response.status===413?'The server rejected the upload because it is too large.':'Server error (HTTP '+response.status+').')}
+  if(!response.ok)throw new Error(response.status===409?`${fileLabel(data.get('name'))} already exists. Choose a different number.`:d.error||'Conversion failed.');
+  const title=document.createElement('strong');title.className='up';title.textContent=`Saved ${fileLabel(d.filename)} · ${d.questions} questions`;result.append(title);
+  const info=document.createElement('p');info.className='mut';info.textContent=`${d.kind.toUpperCase()} detected · Saved to ${d.location}`;result.append(info);
+  if(d.warnings.length){const details=document.createElement('details'),summary=document.createElement('summary'),ul=document.createElement('ul');summary.textContent=`${d.warnings.length} conversion warning(s) — review`;details.append(summary);d.warnings.forEach(w=>{const li=document.createElement('li');li.textContent=w;ul.append(li)});details.append(ul);result.append(details)}
+  form.reset();updatePdfName();markDirty();try{await loadIndex()}catch(_){const note=document.createElement('p');note.className='mut';note.textContent='Saved, but the file list could not be refreshed. Reload the page to see it.';result.append(note)}
+ }catch(err){const msg=document.createElement('p');msg.className='dn';msg.textContent=err.message||String(err);result.append(msg)}
+ finally{result.hidden=false;btn.disabled=false;btn.textContent='Convert & save'}
+};
+
+function fileCard(q){
+ return `<div class="card q"><div class="qh"><span>Q${q.n}</span><span class="${sc(q.st)}">${q.st||'new'}</span></div>
+  <div class="stem">${md(q.stem)}</div>
+  <div class="acts file-practice"><button type="button" class="btn" data-practice-q="${q.n}">Practice this question</button></div>
+  ${q.opts.map((o,i)=>`<div class="opt done${i===q.ans?' ok':''}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}
+  ${q.exp?`<div class="sol inset md">${md(q.exp,0,1)}</div>`:''}</div>`;
+}
+async function openFile(name){
+ const items=IDX.filter(q=>q.f===name),s=stats(items);let offset=0;
+ $('#files-list').hidden=true;$('#pdf-view').hidden=true;$('#fv').hidden=false;
+ $('#fv').innerHTML=`<div class="file-head"><button class="btn" id="fb">← Files</button>
+  <div class="file-info"><h3>${esc(fileLabel(name))}</h3><span class="mut">${s.t} questions · <span class="up">${s.c}</span> correct / <span class="dn">${s.i}</span> incorrect / <span class="sk">${s.s}</span> skipped</span></div>
+  <button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice this file</button></div>
+  <div id="fq"></div><div class="acts" style="justify-content:center"><button class="btn p" id="fm" hidden>Load more</button></div>`;
+ $('#fb').onclick=filesUI;
+ $('#practice-file').onclick=()=>practiceFile(name);
+ const list=$('#fq'),moreButton=$('#fm');
+ list.onclick=e=>{const button=e.target.closest('[data-practice-q]');if(button)practiceFile(name,Number(button.dataset.practiceQ))};
+ scrollTo(0,0);
+ const more=async()=>{
+  moreButton.disabled=true;
+  try{
+   const response=await fetch(`/api/file/${encodeURIComponent(name)}?offset=${offset}&limit=25`),data=await response.json();
+   if(!response.ok||!Array.isArray(data.items))throw data.error||'load failed';
+   if(!list.isConnected)return;
+   const block=document.createElement('div');block.innerHTML=data.items.map(fileCard).join('');math(block);list.append(...block.childNodes);
+   offset+=data.items.length;moreButton.hidden=offset>=data.total;
+   if(!data.total)list.innerHTML='<p class="mut">No questions in this file.</p>';
+  }catch(e){if(list.isConnected)toast('Load failed: '+e)}
+  finally{moreButton.disabled=false}
+ };
+ moreButton.onclick=more;moreButton.hidden=false;await more();
+}
+
+/* settings */
+const ACC=['#16315f','#7b83e0','#0f9d8a','#d9485f','#e08a1e'];
+function setUI(){
+ document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.theme));
+ $('#sw').innerHTML=ACC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===P.accent?'on':''}"></button>`).join('')+`<input type="color" id="cc" value="${P.accent}">`;
+ $('#sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.accent=b.dataset.c;applyUI();setUI()});
+ $('#cc').onchange=e=>{P.accent=e.target.value;applyUI();setUI()};
+ $('#font').value=P.font;$('#size').value=P.size;$('#szv').textContent=P.size+'px'}
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{P.theme=b.dataset.v;applyUI();setUI()});
+$('#font').onchange=e=>{P.font=e.target.value;applyUI()};
+$('#size').oninput=e=>{P.size=+e.target.value;$('#szv').textContent=P.size+'px';applyUI()};
+setUI();
+const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':n.toLocaleString()};
+async function aiPanel(){
+ try{
+  const u=await (await fetch('/api/ai/usage')).json();
+  $('#u-req').textContent=fmt(u.requests);
+  $('#u-in').textContent=fmt(u.prompt_tokens);
+  $('#u-out').textContent=fmt(u.output_tokens);
+  $('#u-tot').textContent=fmt(u.total_tokens);
+  const bits=[];
+  if(u.failed)bits.push(`${fmt(u.failed)} failed`);
+  if(u.last_model)bits.push(`last model: ${u.last_model}`);
+  if(u.last_at)bits.push(`last call: ${new Date(u.last_at).toLocaleString()}`);
+  if(u.since)bits.push(`counting since: ${new Date(u.since).toLocaleTimeString()}`);
+  $('#um').textContent=bits.length?bits.join(' · '):'No AI call in this process yet.';
+  $('#gm').textContent=(u.server_key?'Server key is set.':'No server key found on the server.')
+   +` Default model: ${u.model}. Key and model are read from the server (GEMINI_API_KEY, GEMINI_MODEL).`
+ }catch(e){$('#um').textContent='Usage unavailable: '+e}
+}
+$('#ureset').onclick=async()=>{try{await post('/api/ai/usage/reset');await aiPanel();toast('Counters reset',1)}catch(e){toast('Reset failed: '+e)}};
+async function loadIndex(){
+ const d=await (await fetch('/api/index')).json();
+ if(!Array.isArray(d))throw d.error||'bad index';
+ FILES=d;QC.clear();
+ IDX=d.flatMap(f=>f.q.map(([n,c])=>({f:f.f,n,st:ST[c]||'',co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
+ dash();fUI();stc();build();if(!$('#t-files').hidden && $('#pdf-view').hidden)filesUI()}
+
+$('#go').onclick=build;
+const t0=localStorage.tab;
+tab(['dash','questions','cards','files','settings'].includes(t0)?t0:'dash');
+fUI();stc();
+loadIndex().catch(e=>toast('Load failed: '+e));
+
+/* rotating taglines: type one, hold, erase, next, forever */
+(()=>{const el=document.getElementById('app-tag');if(!el)return;
+ const T=['a web for practicing mat questions','UNMESH, RETINA mcqs','10k+ solved'];
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cur=document.createElement('span');cur.className='cursor';
+ let i=0,n=0,dir=1;
+ const draw=()=>{el.textContent=T[i].slice(0,n);el.appendChild(cur)};
+ if(reduce){el.textContent=T[0];setInterval(()=>{i=(i+1)%T.length;el.textContent=T[i]},3000);return}
+ const tick=()=>{
+  draw();
+  if(dir===1){if(n<T[i].length){n++;return setTimeout(tick,55)}dir=-1;return setTimeout(tick,1800)}
+  if(n>0){n--;return setTimeout(tick,28)}
+  dir=1;i=(i+1)%T.length;setTimeout(tick,350)};
+ setTimeout(tick,1300)})();
+
+/* themed dialogs (replace native confirm/prompt) */
+function dlg({title,msg='',input,danger,ok='OK'}){return new Promise(res=>{
+ const d=$('#dlg'),b=$('#dlb'),o=$('#dlo');
+ $('#dlt').textContent=title;$('#dlm').textContent=msg;$('#dlm').hidden=!msg;o.textContent=ok;o.classList.toggle('dng',!!danger);
+ b.innerHTML=input?`<div class="dg"><input type="text" id="dli1" inputmode="numeric" value="${input[0]}" aria-label="${input[2]}"><span class="mut">×</span><input type="text" id="dli2" inputmode="numeric" value="${input[1]}" aria-label="${input[3]}"></div>`:'';
+ const done=v=>{d.hidden=true;o.onclick=c.onclick=d.onkeydown=null;res(v)};
+ const c=$('#dlc');
+ o.onclick=()=>done(input?[$('#dli1').value,$('#dli2').value]:true);
+ c.onclick=()=>done(input?null:false);
+ d.onkeydown=e=>{if(e.key==='Escape')c.click();else if(e.key==='Enter')o.click()};
+ d.hidden=false;(input?$('#dli1'):o).focus()})}

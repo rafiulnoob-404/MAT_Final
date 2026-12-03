@@ -165,7 +165,6 @@ cards = CardService(
 )
 
 
-# ---------------- Gemini ----------------
 # ---------------- web and errors ----------------
 @app.errorhandler(AIError)
 def on_ai_error(error):

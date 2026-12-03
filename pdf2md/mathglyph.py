@@ -180,18 +180,15 @@ def repair(text):
 
 
 _BANGLA = r"[\u0980-\u09ff\u200c\u200d\u0964\u0965]+"
+_DATA_IMAGE = r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+"
 
 
 def repair_markdown(text):
-    """Repair all non-Bangla spans of a question/card Markdown document.
-
-    Bangla runs are copied verbatim, so no Bangla vowel sign is ever rewritten,
-    and the function is idempotent.
-    """
+    """Repair non-Bangla text without changing Bangla or embedded images."""
     if not text:
         return text
     out, pos = [], 0
-    for m in re.finditer(_BANGLA, text):
+    for m in re.finditer(rf"(?:{_BANGLA}|{_DATA_IMAGE})", text):
         out.append(repair(text[pos:m.start()]))
         out.append(m.group(0))
         pos = m.end()

@@ -134,7 +134,7 @@ function dash(){
 
 /* Question filters. The default includes both finals and model tests. */
 const STF=[['new','Unattempted'],['all','All questions'],['incorrect','Incorrect'],['skipped','Skipped'],['correct','Correct']];
-const PHASES=[['all','Both (Final &amp; Model Test)'],['final','All Finals'],...Object.entries(PHASE_NAME)];
+const PHASES=[['P','Paper Final (P)'],['S','Subject Final (S)'],['MT','Model Test (MT)'],['all','All']];
 function seg(id,opts,curv,fn){
  $(id).innerHTML=opts.map(([k,v])=>`<button type="button" class="chip${curv===k?' on':''}" data-k="${k}" aria-pressed="${curv===k}">${v}</button>`).join('');
  $(id).querySelectorAll('.chip').forEach(b=>b.onclick=()=>fn(b.dataset.k))}
@@ -155,7 +155,7 @@ $('#filter-toggle').onclick=()=>{
  $('#filter-sum').textContent=wrap.hidden?'Filters hidden':'Filters open — tap to hide';
 };
 function phaseMatches(phase){
- return F.ph==='all'||(F.ph==='final'&&(phase==='P'||phase==='S'))||F.ph===phase;
+ return F.ph==='all'||F.ph===phase;
 }
 function okq(q){
  // Model tests do not have a single subject, so a subject selection excludes them.
@@ -560,9 +560,9 @@ function filesUI(){
  }).join('')+`</div>`:'<div class="mut">No question files yet. Add a PDF to get started.</div>';
  $('#fl').querySelectorAll('.tile').forEach(b=>b.onclick=()=>openFile(b.dataset.f))}
 function pdfFilename(){
- const phase=$('#pdf-phase').value;
- $('#pdf-subject-wrap').hidden=phase==='MT';
- return [$('#pdf-co').value,$('#pdf-mode').value,phase,...(phase==='MT'?[]:[$('#pdf-subject').value]),$('#pdf-number').value].join('_')+'.md';
+ const phase=$('#pdf-phase').value,model=phase==='MT';
+ $('#pdf-subject-wrap').hidden=model;
+ return [$('#pdf-co').value,$('#pdf-mode').value,phase,...(model?[]:[$('#pdf-subject').value]),$('#pdf-number').value].join('_')+'.md';
 }
 function updatePdfName(){$('#pdf-name').textContent=$('#pdf-number').value?fileLabel(pdfFilename()):'Choose a file number'}
 ['pdf-co','pdf-mode','pdf-phase','pdf-subject','pdf-number'].forEach(id=>$('#'+id).addEventListener('input',updatePdfName));

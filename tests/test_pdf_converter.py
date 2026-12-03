@@ -449,6 +449,13 @@ class PdfWebTests(unittest.TestCase):
         self.assertTrue(any("Q4: missing or empty options: D" in warning
                             for warning in response.json["warnings"]))
 
+    def test_model_test_filename_uses_mt(self):
+        pdf = retina_pdf(self.root / "model.pdf")
+        response = self.upload(pdf, name="U_ON_MT_2.md")
+        self.assertEqual(response.status_code, 200, response.json)
+        self.assertEqual(len(parse(self.files["U_ON_MT_2.md"])[1]), 1)
+        self.assertEqual(self.upload(pdf, name="U_ON_M_1.md").status_code, 400)
+
     def test_duplicate_name_never_overwrites_existing_progress(self):
         pdf = retina_pdf(self.root / "exam.pdf")
         self.files["R_ON_P_B_1.md"] = "existing progress"

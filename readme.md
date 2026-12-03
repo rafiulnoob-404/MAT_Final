@@ -23,9 +23,10 @@ GitHub-backed storage because the cache and sync queue are process-local.
 
 ## Using the app
 
-- **Questions:** filters are below the current question. By default, both
-  finals and model tests are included, with unattempted questions selected.
-  A subject filter excludes model tests because they contain multiple subjects.
+- **Questions:** filters are below the current question. The phase choices are
+  Paper Final (P), Subject Final (S), Model Test (MT), and All. By default, All
+  includes finals and model tests, with unattempted questions selected. A
+  subject filter excludes model tests because they contain multiple subjects.
 - **Files:** entries show the full coaching, mode, phase and subject names.
   Open a file to practise the whole file or an individual question. File
   practice includes attempted questions; shuffle and filters stay scoped to

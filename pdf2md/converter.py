@@ -142,20 +142,35 @@ MATH_CHARS = set(
 
 
 def drawing_features(page):
-    """Thin rules (fraction bars) and radical/vinculum paths on a page."""
-    bars, radicals = [], []
-    for drawing in page.get_drawings():
-        rect = drawing["rect"]
-        if rect.width < 1 or rect.height > 20:
+    """Thin fraction bars and clipped vector radical/vinculum paths."""
+    bars, radicals, roots = [], [], []
+    clips = {}
+    for drawing in page.get_drawings(extended=True):
+        level = drawing.get("level", 0)
+        clips = {key: clip for key, clip in clips.items() if key < level}
+        if drawing["type"] == "clip":
+            clips[level] = drawing["scissor"]
+            continue
+        rect = drawing.get("rect")
+        if rect is None or rect.width < 1 or rect.height > 20:
             continue
         if rect.height <= 1.6 and 2 <= rect.width <= 150:
             bars.append(rect)
-        elif rect.height > 2 and rect.width > 5 and len(drawing["items"]) > 10:
-            # Radicals are stroked/filled paths, not simple rectangles.  Keep
-            # the full path; a vinculum may extend well past the radical head.
-            if any(item[0] in ("c", "l") for item in drawing["items"]):
-                radicals.append(rect)
-    return bars, radicals
+        elif rect.height > 2 and rect.width > 5 and len(drawing.get("items", [])) > 10:
+            if not any(item[0] in ("c", "l") for item in drawing["items"]):
+                continue
+            effective = rect
+            # Chrome/KaTeX radicals can have an overline thousands of points
+            # wide; their clipping rectangle contains the actual radicand.
+            if rect.width > 200 and clips:
+                effective = pymupdf.Rect(rect)
+                for clip in clips.values():
+                    effective.intersect(clip)
+                effective.intersect(page.rect)
+                if not effective.is_empty and 2 <= effective.width <= 150:
+                    roots.append(effective)
+            radicals.append(effective)
+    return bars, radicals, roots
 
 
 def math_like(text: str, font: str) -> bool:
@@ -216,6 +231,10 @@ def local_script_kind(unit, units):
         return None
     ref = min(refs, key=lambda other: abs((other["x0"] + other["x1"]) / 2
                                           - (unit["x0"] + unit["x1"]) / 2))
+    # Different fonts on the same baseline (for example 2π) have different
+    # bounding-box heights; that alone does not make the smaller glyph a subscript.
+    if abs(unit["base"] - ref["base"]) < 0.5:
+        return None
     ref_center = (ref["y0"] + ref["y1"]) / 2
     center = (unit["y0"] + unit["y1"]) / 2
     if center < ref_center - 0.8:
@@ -258,7 +277,19 @@ def script_text(units):
     return "".join(out)
 
 
-def render_formula_row(units, bars, radicals):
+def is_underlined(unit, bars):
+    """Match a thin rule just below a glyph, not a distant card border."""
+    if not unit["text"].strip() or set(unit["text"]) <= ZW_CHARS:
+        return False
+    center = (unit["x0"] + unit["x1"]) / 2
+    for bar in bars:
+        offset = (bar.y0 + bar.y1) / 2 - unit["base"]
+        if bar.x0 - 0.5 <= center <= bar.x1 + 0.5 and 0.5 <= offset <= max(4, unit["size"] * 0.65):
+            return True
+    return False
+
+
+def render_formula_row(units, bars, radicals, roots=()):
     """Reading-order renderer for one visual row, including math geometry."""
     units = [u for u in units if u["text"] != "" and not set(u["text"]) <= ZW_CHARS]
     # A space glyph can sit underneath a superscript (e.g. g + prime).
@@ -294,11 +325,11 @@ def render_formula_row(units, bars, radicals):
         if bar.x1 < min(u["x0"] for u in units) or bar.x0 > max(u["x1"] for u in units):
             continue
         max_width = max(bar.width * 3, 20)
-        num = [u for u in units if u["id"] not in used
+        num = [u for u in units if u["id"] not in used and math_like(u["text"], u["font"])
                and bar.x0 - 1 <= (u["x0"] + u["x1"]) / 2 <= bar.x1 + 1
                and (u["y0"] + u["y1"]) / 2 < bar_mid
                and (u["x1"] - u["x0"]) <= max_width]
-        den = [u for u in units if u["id"] not in used
+        den = [u for u in units if u["id"] not in used and math_like(u["text"], u["font"])
                and bar.x0 - 1 <= (u["x0"] + u["x1"]) / 2 <= bar.x1 + 1
                and (u["y0"] + u["y1"]) / 2 > bar_mid
                and (u["x1"] - u["x0"]) <= max_width]
@@ -317,6 +348,18 @@ def render_formula_row(units, bars, radicals):
             "num": num, "den": den, "radical": radical,
         })
 
+    root_items = []
+    for root in roots:
+        if root.y1 < row_y0 - 2 or root.y0 > row_y1 + 2:
+            continue
+        inside = [u for u in units if u["id"] not in used and math_like(u["text"], u["font"])
+                  and root.x0 + root.height * 0.35 <= (u["x0"] + u["x1"]) / 2 <= root.x1 + 1
+                  and root.y0 - u["size"] * 0.5 <= (u["y0"] + u["y1"]) / 2 <= root.y1 + 2]
+        if inside:
+            used.update(unit["id"] for unit in inside)
+            root_items.append({"x": root.x0, "x1": root.x1, "order": -1,
+                               "root": inside, "kind": None})
+
     items = []
     for unit in units:
         if unit["id"] in used:
@@ -327,6 +370,7 @@ def render_formula_row(units, bars, radicals):
     for frac in fractions:
         items.append({"x": frac["x"], "x1": frac["x1"], "order": -1,
                       "fraction": frac, "kind": None})
+    items.extend(root_items)
     items.sort(key=lambda item: (item["x"], item["order"]))
 
     out, script = [], None
@@ -343,13 +387,27 @@ def render_formula_row(units, bars, radicals):
             script = None
 
     previous = None
-    for item in items:
+    for index, item in enumerate(items):
         if "fraction" in item:
             flush()
             frac = item["fraction"]
             num = script_text(frac["num"])
             den = script_text(frac["den"])
+            atom = r"(?:\d+(?:\.\d+)?|[A-Za-z\u0370-\u03ff]+)[₀-₉⁰-⁹₊₋⁺⁻]*"
+            if not re.fullmatch(atom, den) and not (den.startswith("(") and den.endswith(")")):
+                den = "(" + den + ")"
             text = ("√(" if frac["radical"] else "") + num + "/" + den + (")" if frac["radical"] else "")
+            # A factor immediately to the right belongs outside the fraction,
+            # not to its denominator (e.g. (v²/g)sinθ).
+            following = items[index + 1] if index + 1 < len(items) else None
+            if (not frac["radical"] and following and "unit" in following
+                    and following["kind"] is None
+                    and following["x"] - item["x1"] <= 0.22 * main_size
+                    and following["unit"]["text"][:1].isalnum()):
+                text = "(" + text + ")"
+        elif "root" in item:
+            flush()
+            text = "√(" + script_text(item["root"]) + ")"
         else:
             unit, kind = item["unit"], item["kind"]
             if kind:
@@ -362,6 +420,8 @@ def render_formula_row(units, bars, radicals):
                 continue
             flush()
             text = unit["text"]
+            if is_underlined(unit, bars):
+                text = "<u>" + text + "</u>"
         if out and previous is not None:
             prev_text = out[-1]
             gap = item["x"] - previous["x1"]
@@ -372,12 +432,39 @@ def render_formula_row(units, bars, radicals):
         out.append(text)
         previous = item
     flush()
-    text = "".join(out)
+    text = "".join(out).replace("</u><u>", "")
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\s+([।?!,.;:])", r"\1", text)
     text = re.sub(r"\s+([′°])", r"\1", text)
     text = re.sub(r"\b([A-Z][a-z]?[₀-₉]*)\s+([A-Z][a-z]?)", r"\1\2", text)
     return text.strip()
+
+
+def fraction_connects(row, unit, bars):
+    """Join numerator and denominator rows separated by a drawn fraction bar."""
+    if not math_like(unit["text"], unit["font"]):
+        return False
+    ux = (unit["x0"] + unit["x1"]) / 2
+    uy = (unit["y0"] + unit["y1"]) / 2
+    for bar in bars:
+        by = (bar.y0 + bar.y1) / 2
+        if not bar.x0 - 1 <= ux <= bar.x1 + 1:
+            continue
+        if abs(uy - by) > max(18, unit["size"] * 1.5):
+            continue
+        max_width = max(bar.width * 3, 20)
+        if unit["x1"] - unit["x0"] > max_width:
+            continue
+        for other in row:
+            ox = (other["x0"] + other["x1"]) / 2
+            oy = (other["y0"] + other["y1"]) / 2
+            if (math_like(other["text"], other["font"])
+                    and bar.x0 - 1 <= ox <= bar.x1 + 1
+                    and (uy - by) * (oy - by) < 0
+                    and abs(oy - by) <= max(18, other["size"] * 1.5)
+                    and other["x1"] - other["x0"] <= max_width):
+                return True
+    return False
 
 
 def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) -> str:
@@ -417,6 +504,7 @@ def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) 
     if not units:
         return ""
 
+    bars, radicals, roots = drawing_features(page) if page is not None else ([], [], [])
     units.sort(key=lambda u: (u["y0"], u["x0"], u["order"]))
     rows = []
     for unit in units:
@@ -425,12 +513,12 @@ def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) 
             y0 = min(x["y0"] for x in row)
             y1 = max(x["y1"] for x in row)
             overlap = min(y1, unit["y1"]) - max(y0, unit["y0"])
-            if overlap >= 0.45 * min(y1 - y0, unit["y1"] - unit["y0"]):
+            if (overlap >= 0.45 * min(y1 - y0, unit["y1"] - unit["y0"])
+                    or fraction_connects(row, unit, bars)):
                 row.append(unit)
                 continue
         rows.append([unit])
 
-    bars, radicals = drawing_features(page) if page is not None else ([], [])
     rendered = []
     for row in rows:
         for new_id, unit in enumerate(row):
@@ -447,7 +535,11 @@ def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) 
             for unit in row:
                 char_bases = {round(c["origin"][1], 2) for c in unit.get("chars", [])}
                 embedded_script = len(char_bases) > 1
-                if embedded_script:
+                underlined = any(is_underlined({
+                    "text": char["c"], "x0": char["bbox"][0], "x1": char["bbox"][2],
+                    "base": char["origin"][1], "size": unit["size"],
+                }, bars) for char in unit.get("chars", []))
+                if embedded_script or underlined:
                     split_ids.add(unit["id"])
                     continue
                 if not math_like(unit["text"], unit["font"]):
@@ -477,7 +569,7 @@ def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) 
             row_units.sort(key=lambda u: (u["x0"], u["order"]))
             rendered.append("".join(u["text"] for u in row_units))
         else:
-            rendered.append(render_formula_row(row_units, bars, radicals))
+            rendered.append(render_formula_row(row_units, bars, radicals, roots))
     return clean(" ".join(text for text in rendered if text))
 
 
@@ -528,6 +620,100 @@ def page_lines(page, page_no: int) -> list[Line]:
                 raw["bbox"][1], raw["bbox"][3], spans
             ))
     result.sort(key=lambda ln: (round(ln.base / 1.5), ln.x0))
+    return result
+
+
+# Chromium uses ActualText for shaped Bengali clusters. When one cluster spans
+# several glyphs or fonts, MuPDF can drop characters or return duplicated
+# vowels. Preserve the cluster's logical text and the geometry of all its glyphs.
+_ACTUALTEXT = re.compile(
+    rb"(/Span\s*<<\s*/ActualText\s*<)([0-9A-Fa-f]+)(>\s*>>\s*BDC)"
+    rb"((?:(?!\b(?:BDC|BMC|EMC)\b).){0,4096})\bEMC\b", re.DOTALL
+)
+
+
+def retina_page_lines(page, page_no: int) -> list[Line]:
+    """Read Bengali ActualText clusters without modifying the source PDF."""
+    doc = page.parent
+    streams = [(xref, doc.xref_stream(xref)) for xref in page.get_contents()]
+    if not any(b"/ActualText" in stream for _, stream in streams):
+        return page_lines(page, page_no)
+
+    occupied = set(page.get_text())
+    mapping = {}
+    originals = {}
+    next_marker = 0xF0000  # supplementary private-use area
+
+    def mark_cluster(match):
+        nonlocal next_marker
+        try:
+            encoded = bytes.fromhex(match.group(2).decode("ascii"))
+            if not encoded.startswith(b"\xfe\xff"):
+                return match.group(0)
+            text = encoded[2:].decode("utf-16-be")
+        except (ValueError, UnicodeDecodeError):
+            return match.group(0)
+        if len(text) > 16 or not any("\u0980" <= char <= "\u09ff" for char in text):
+            return match.group(0)
+        # Repeat the marker enough times to cover every visible glyph, including
+        # zero-width matras and font changes; their bounding boxes are joined below.
+        glyph_bytes = sum(len(value) // 2 for value in re.findall(
+            rb"<([0-9A-Fa-f]+)>\s*Tj\b", match.group(4)))
+        repeats = max(16, len(text) * 4, glyph_bytes + 4)
+        if repeats > 128:
+            return match.group(0)
+        while next_marker <= 0xFFFFD and chr(next_marker) in occupied:
+            next_marker += 1
+        if next_marker > 0xFFFFD:
+            return match.group(0)
+        marker = chr(next_marker)
+        next_marker += 1
+        mapping[marker] = text
+        replacement = b"FEFF" + (marker * repeats).encode("utf-16-be").hex().upper().encode("ascii")
+        return match.group(1) + replacement + match.group(3) + match.group(4) + b"EMC"
+
+    try:
+        for xref, stream in streams:
+            if b"/ActualText" not in stream:
+                continue
+            patched = _ACTUALTEXT.sub(mark_cluster, stream)
+            if patched != stream:
+                originals[xref] = stream
+                doc.update_stream(xref, patched)
+        lines = page_lines(page, page_no)
+    finally:
+        # Only the temporary in-memory extraction stream is changed. Restoring
+        # it also ensures later image and drawing extraction sees the original.
+        for xref, stream in originals.items():
+            doc.update_stream(xref, stream)
+
+    if not mapping:
+        return lines
+    positions = {}
+    for line in lines:
+        for span in line.spans:
+            for char in span["chars"]:
+                if char["c"] in mapping:
+                    positions.setdefault(char["c"], []).append(char)
+    for marker, chars in positions.items():
+        boxes = [char["bbox"] for char in chars]
+        first = chars[0]
+        first["c"] = mapping[marker]
+        first["bbox"] = (min(box[0] for box in boxes), min(box[1] for box in boxes),
+                         max(box[2] for box in boxes), max(box[3] for box in boxes))
+        for char in chars[1:]:
+            char["c"] = ""
+    result = []
+    for line in lines:
+        spans = []
+        for span in line.spans:
+            span["chars"] = [char for char in span["chars"] if char["c"]]
+            span["text"] = "".join(char["c"] for char in span["chars"])
+            if span["text"]:
+                spans.append(span)
+        line.spans = spans
+        if any(span["text"].strip() for span in spans):
+            result.append(line)
     return result
 
 
@@ -660,8 +846,17 @@ def detect_layout(doc) -> str:
 # Retina LMS
 # ---------------------------------------------------------------------------
 
+def retina_option_top(labels, index):
+    label = labels[index]
+    if index and labels[index - 1].page == label.page:
+        return (labels[index - 1].base + label.base) / 2
+    step = (labels[index + 1].base - label.base
+            if index + 1 < len(labels) and labels[index + 1].page == label.page else 30)
+    return label.base - min(18, max(8, step / 2))
+
+
 def parse_retina(doc, stem: str, assets_dir: Path):
-    pages = [page_lines(p, i) for i, p in enumerate(doc)]
+    pages = [retina_page_lines(p, i) for i, p in enumerate(doc)]
     lines = [ln for page in pages for ln in page]
 
     headers = []
@@ -680,32 +875,30 @@ def parse_retina(doc, stem: str, assets_dir: Path):
         # Option letters in this card.
         labels = []
         for ln in lines:
-            if between(ln, header.pos, end) and 48 <= ln.x0 <= 62 and ln.raw.strip() in LETTERS:
-                if 6.0 <= ln.size <= 8.5:
-                    labels.append(ln)
+            if (between(ln, header.pos, end) and 48 <= ln.x0 <= 62
+                    and ln.raw.strip() in LETTERS and 6.0 <= ln.size <= 8.5):
+                labels.append(ln)
         labels.sort(key=lambda ln: ln.pos)
         q.first_option = labels[0] if labels else None
 
-        # Question stem.  Select complete text lines inside the card region,
-        # rather than a clip (a clip also pulls in neighbouring labels when
-        # their bounding boxes touch).
+        # Bound option rows halfway between their labels. A stacked fraction's
+        # numerator can be well above its label, so label.y0 is too low a cutoff.
         stem_top = header.y1 - 0.5
-        # Option labels sit ~2.4pt below their text; start below the stem.
-        stem_bottom = q.first_option.y0 - 4 if q.first_option else header.y1 + 45
+        stem_bottom = (retina_option_top(labels, 0) if q.first_option and q.first_option.page == header.page
+                       else header.y1 + 45)
         text = region_text(lines, header.page, stem_top, stem_bottom, x_min=38, page=doc[header.page])
         q.stem = [text] if text else []
 
-        # Option text. The right-hand "Your/Correct answer" labels are outside
-        # the x range, so only the answer itself is captured.
+        # The right-hand "Your/Correct answer" labels are outside the x range.
         for j, label in enumerate(labels):
             letter = label.raw.strip()
-            top = label.y0 - 4
-            if j + 1 < len(labels):
-                bottom = labels[j + 1].y0 - 4
+            top = retina_option_top(labels, j)
+            if j + 1 < len(labels) and labels[j + 1].page == label.page:
+                bottom = retina_option_top(labels, j + 1)
             else:
                 answer_y = [
                     ln.y0 for ln in lines
-                    if ln.page == label.page and ln.y0 > label.y0
+                    if ln.page == label.page and ln.y0 > label.y0 and between(ln, header.pos, end)
                     and ln.raw.strip().startswith(("Your answer:", "Correct answer:"))
                 ]
                 bottom = (min(answer_y) - 2) if answer_y else label.y1 + 25
@@ -724,8 +917,8 @@ def parse_retina(doc, stem: str, assets_dir: Path):
         if not q.status:
             yours = re.search(r"Your answer:\s*(.*?)(?=\s*Correct answer:|$)", card_text)
             if yours:
-                value = yours.group(1).strip()
-                if value in ("", "-", "–", "—"):
+                value = " ".join(yours.group(1).split())
+                if value.casefold() in ("", "-", "–", "—", "not answered", "unanswered", "not attempted"):
                     q.status = "Skipped"
                 elif re.fullmatch(r"[A-D]", value) and q.answer:
                     q.status = "Correct" if value == q.answer else "Incorrect"

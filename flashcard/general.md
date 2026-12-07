@@ -238,3 +238,20 @@ Ha-315; (সালোকসংশ্লেষনের প্রক্রিয�
 <!-- color: #fff3a3 -->
 
 গ্রোথ হরমোনের কাজ নয় কোনটি? — রক্তকণিকা ধ্বংস
+
+### Card 91
+<!-- color: #ffd6e0 -->
+
+বায়ুর সাপেক্ষে হীরকের সংকট কোণ- — $48^\circ$
+
+### Card 92
+<!-- color: #d4f5dd -->
+
+বাতজ্বর ও প্রসাবের থলি সংক্রান্ত প্রদাহ রোধে ওষুধরূপে ব্যবহৃত হয় কোনটি? — হেক্সামিন
+
+### Card 93
+<!-- color: #d6e8ff -->
+
+Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarrow$Adjective; Globally $\rightarrow$Adverb; Globalism $\rightarrow$Noun.
+
+[মেডিকেল ফাইনাল টাচ, পৃ-২৬৫]

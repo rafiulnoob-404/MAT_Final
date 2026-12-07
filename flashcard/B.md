@@ -51,6 +51,11 @@
 
 ঘাসফড়িংয়ের প্রধান শ্রবণ অঙ্গ কোনটি? — টিমপেনিক পর্দা
 
+### Card 14
+<!-- color: #fff3a3 -->
+
+**হৃৎপিণ্ডের নিলয়ের (Ventricles)** প্রাচীরের অভ্যন্তরীণ গহ্বরের পেশিবহুল অভিক্ষেপগুলোর নাম: <mark>প্যাপিলারি পেশি (Papillary muscle)</mark>
+
 ### Card 15
 <!-- color: #fff3a3 -->
 
@@ -63,6 +68,73 @@
 
 - **মাতৃ অ্যান্টিবডি (Maternal antibody)**: <mark>IgG (IgG)</mark> (<mark>প্ল্যাসেন্টা (Placenta)</mark> বা অমরা ভেদ করে ভ্রূণে প্রবেশ করে)
 - **ক্ষরণকারী অ্যান্টিবডি (Secretory antibody)**: <mark>IgA (IgA)</mark> (<mark>মিউকোজাল অঞ্চল (Mucosal areas)</mark>, লালা, অশ্রু এবং মাতৃদুগ্ধে পাওয়া যায়) এবং ক্যাপ্রো অ্যান্টিবডি (Capro antibody)
+
+### Card 21
+<!-- color: #ffd6e0 -->
+
+### ঘাসফরিংয়ের হিমোসিলের প্রকোষ্ঠসমূহ (Sinuses of Cockroach Hemocoel)
+
+- **পেরিভিসারাল সাইনাস (Peri-visceral sinus):** এতে <mark>পৌষ্টিকতন্ত্র (Alimentary system)</mark>, <mark>প্রজননতন্ত্র (Reproductive system)</mark> এবং <mark>রেচনতন্ত্র (Excretory system)</mark> <mark>মালপিজিয়ান নালিকা</mark> অবস্থান করে।
+- **পেরিনিউরাল বা স্টার্নাল সাইনাস (Perineural / Sternal sinus):** এর মধ্যে <mark>স্নায়ুরজ্জু (Nerve cord)</mark> অবস্থান করে।
+- **ডর্সাল বা পেরিকার্ডিয়াল সাইনাস (Dorsal / Pericardial sinus):** এর ভেতর <mark>হৃদপিণ্ড (Heart)</mark> অবস্থান করে।
+
+### Card 22
+<!-- color: #fff3a3 -->
+
+কোন করোটিক স্নায়ু চোখের সুপিরিয়র অবলিক পেশিতে বিস্তার লাভ করে? — ট্রকলিয়ার
+
+### Card 23
+<!-- color: #fff3a3 -->
+
+ফ্ল্যাজেলীয় এবং ক্ষণপদীয় কোষ নিচের কোন কোষটির অন্তর্ভুক্ত? — পেশি-আবরণী কোষ
+
+### Card 24
+<!-- color: #fff3a3 -->
+
+### **Organ of Corti Location and Functions**
+
+* **Location:** Found in the **স্যাকুলাস** (Sacculus) of the ear.
+* **Functional Differences:**
+  * **ইউট্রিকুলাস (Utriculus):** Responsible for **balancing** (**ভারসাম্য রক্ষা**).
+  * **স্যাকুলাস (Sacculus):** Responsible for creating the **sensation of hearing** (**শ্রবণ অনুভূতি সৃষ্টি**).
+
+### Card 25
+<!-- color: #d4f5dd -->
+
+**সম্পূর্ণ রূপান্তরে (Complete Metamorphosis)** শিশু অবস্থায় প্রাণিকে কী বলে? — **লার্ভা**
+
+**নিম্ফ (Nymph)** → **অসম্পূর্ণ রূপান্তর** (Incomplete Metamorphosis) এর ক্ষেত্রে দেখা যায়।
+
+### Card 27
+<!-- color: #fff3a3 -->
+
+রুই মাছের রক্তসংবহনতন্ত্রে নিচের কোনটি অনুপস্থিত? — **অণুচক্রিকা**
+
+### Card 28
+<!-- color: #fff3a3 -->
+
+- **অক্সিনটিক কোষ:** **HCl** ও **ইনট্রিনসিক ফ্যাক্টর** ক্ষরণ করে।
+- **আর্জেন্টাফিন কোষ:** **সেরোটনিন** ক্ষরণ করে।
+- **জাইমোজেনিক কোষ:** **পেপসিনোজেন** ক্ষরণ করে।
+
+### Card 29
+<!-- color: #ffd6e0 -->
+
+| Cell Name | <mark>Haploid cell</mark> | <mark>Diploid cell</mark> |
+| --- | --- | --- |
+| **Oospore** | — | **Diploid** cell |
+| **Spore** | **Haploid** cell | — |
+| **Ovum** | **Haploid** cell | — |
+| **Pollen grain** | **Haploid** cell | — |
+
+### Card 30
+<!-- color: #ffd6e0 -->
+
+### অপটিক ডিস্ক এবং ম্যাকুলা লুটিয়া
+
+- **অপটিক ডিস্ক (`Optic Disc`):** এখানে কোনো **রড ও কোন কোষ থাকে না**, তাই একে **অন্ধবিন্দু** (`Blind Spot`) বলা হয়।
+- **ম্যাকুলা লুটিয়া (`Macula Lutea`):** অপটিক ডিস্কের ঠিক ওপরে অবস্থিত **ডিম্বাকার অঞ্চল**।
+- **ফোবিয়া সেন্ট্রালিস (`Fovea Centralis` / পীতবিন্দু):** ম্যাকুলা লুটিয়ার **কেন্দ্রের মধ্যকার অবনমিত অংশ**।
 
 ### Card 48
 <!-- color: #d6e8ff -->

@@ -7,3 +7,4 @@ gunicorn>=21.2.0
 # PDF-to-Markdown conversion
 PyMuPDF>=1.24.3
 ansibangla>=1.0.10
+pypdfium2

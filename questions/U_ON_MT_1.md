@@ -1284,7 +1284,7 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 [মেডিকেল ফাইনাল টাচ, পৃ-২৬৫]
 
 ## status
-skipped
+incorrect
 
 ### Q 67
 

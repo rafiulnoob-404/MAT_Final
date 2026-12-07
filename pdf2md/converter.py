@@ -29,6 +29,17 @@ from urllib.parse import quote
 
 import pymupdf
 
+try:  # PDFium decodes Chrome "Type3" Bangla fonts correctly; PyMuPDF does not.
+    import pypdfium2 as pdfium
+    from pypdfium2 import raw as pdfium_raw
+except Exception:  # pragma: no cover
+    pdfium = None
+
+try:
+    from .mathglyph import repair_markdown
+except ImportError:  # pragma: no cover
+    from pdf2md.mathglyph import repair_markdown
+
 try:
     from ansibangla.bijoy import convert as bijoy_to_unicode, set_latin_keep
 except Exception as exc:  # pragma: no cover
@@ -61,7 +72,9 @@ def collect_latin_words(doc) -> list[str]:
                         latin_font_words.update(words)
     # Do not protect single-letter answer labels (A/B/C/D): those same
     # characters can represent Bengali vowels in a Bijoy span.
-    keep = {word for word in latin_font_words if len(word) > 1}
+    mj_seen = set(mj_words)
+    keep = {word for word in latin_font_words
+            if len(word) > 2 or (len(word) == 2 and word not in mj_seen)}
     for word in mj_words:
         # Bijoy words such as Nvmdwos (ঘাসফড়িং) can look title-cased. A
         # single vowel is not enough evidence that the word is English.
@@ -72,6 +85,102 @@ def collect_latin_words(doc) -> list[str]:
         if acronym or long_english_name or word == "pH":
             keep.add(word)
     return sorted(keep)
+
+BN = re.compile(r"[\u0980-\u09ff]")
+_PDFIUM = {}   # page number -> [(char, x0, y0, x1, y1)] in PyMuPDF coordinates
+
+
+def load_pdfium_chars(path):
+    """Real (non-generated) characters per page, in logical order."""
+    if pdfium is None:
+        return {}
+    out = {}
+    pdf = pdfium.PdfDocument(str(path))
+    try:
+        for index in range(len(pdf)):
+            page = pdf[index]
+            height = page.get_height()
+            tp = page.get_textpage()
+            chars = []
+            for k in range(tp.count_chars()):
+                if pdfium_raw.FPDFText_IsGenerated(tp.raw, k):
+                    continue
+                c = tp.get_text_range(k, 1)
+                if not c or c in "\r\n":
+                    continue
+                left, bottom, right, top = tp.get_charbox(k)
+                chars.append((c, left, height - top, right, height - bottom))
+            out[index] = chars
+    finally:
+        pdf.close()
+    return out
+
+
+def apply_pdfium_text(page_no, lines):
+    """Replace the text of Bangla spans with PDFium's (correct) decoding."""
+    chars = _PDFIUM.get(page_no)
+    if not chars:
+        return
+    spans = [sp for ln in lines for sp in ln.spans]
+    fixable = [sp for sp in spans if BN.search(sp["text"])]
+    if not fixable:
+        return
+    fixable_ids = {id(sp) for sp in fixable}
+
+    def inside(sp, cx, cy):
+        bx0, by0, bx1, by1 = sp["bbox"]
+        return bx0 - 0.6 <= cx <= bx1 + 0.6 and by0 - 0.5 <= cy <= by1 + 0.5
+
+    def area(sp):
+        bx0, by0, bx1, by1 = sp["bbox"]
+        return (bx1 - bx0) * (by1 - by0)
+
+    got = {}
+    for item in chars:
+        c, x0, y0, x1, y1 = item
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        bangla = bool(BN.search(c)) or c in "\u200c\u200d"
+        pool = fixable if bangla else spans
+        hits = [sp for sp in pool if inside(sp, cx, cy)]
+        best = min(hits, key=area) if hits else None
+        if best is None and bangla:
+            dist = 12.0
+            for sp in fixable:
+                bx0, by0, bx1, by1 = sp["bbox"]
+                if abs(cy - (by0 + by1) / 2) > 0.6 * max(by1 - by0, 6):
+                    continue
+                d = max(bx0 - cx, cx - bx1, 0)
+                if d < dist:
+                    best, dist = sp, d
+        if best is not None and id(best) in fixable_ids:
+            if not bangla and ord(c[0]) > 127 and c not in best["text"]:
+                continue
+            got.setdefault(id(best), []).append(item)
+
+    for sp in fixable:
+        items = got.get(id(sp))
+        if not items:
+            continue
+        items = [i for i in items if i[0].strip() or True]
+        bx0, by0, bx1, by1 = sp["bbox"]
+        # Word spaces inside a span are real glyphs in the PDF; put them back
+        # where the original text had them (PDFium reports them as generated).
+        spaces = [(c["bbox"][0] + c["bbox"][2]) / 2 for c in sp.get("chars", []) if c["c"] == " "]
+        pieces = list(items)
+        for sx in sorted(spaces, reverse=True):
+            at = next((k for k, i in enumerate(pieces)
+                       if i[0] != " " and (i[1] + i[3]) / 2 >= sx), len(pieces))
+            if 0 < at < len(pieces) and pieces[at - 1][0] != " ":
+                pieces.insert(at, (" ", sx, by0, sx, by1))
+        text = "".join(i[0] for i in pieces)
+        if not BN.search(text):
+            continue
+        base = sp["origin"][1] if "origin" in sp else by1
+        sp["text"] = text
+        sp["chars"] = [{"c": c, "bbox": (min(max(x0, bx0), bx1), y0, min(max(x1, bx0), bx1), y1),
+                        "origin": (min(max(x0, bx0), bx1), base)}
+                       for c, x0, y0, x1, y1 in pieces]
+
 
 LETTERS = "ABCD"
 STATUSES = {"Correct", "Incorrect", "Skipped"}
@@ -197,13 +306,16 @@ def local_script_kind(unit, units):
     three subscript digits must not make the main formula size look small.
     """
     if (not unit["text"].strip() or set(unit["text"]) <= ZW_CHARS
-            or not math_like(unit["text"], unit["font"])):
+            or not math_like(unit["text"], unit["font"])
+            or unit["text"].strip() in set("=\u2260<>\u2264\u2265\u21cc\u2192\u27f6\u00d7")):
         return None
     nearby = []
     for other in units:
         if other is unit or not other["text"].strip() or set(other["text"]) <= ZW_CHARS:
             continue
         if other["size"] < unit["size"] * 1.1:
+            continue
+        if not any(ch.isalnum() or ch in ")]" for ch in other["text"]):
             continue
         distance = max(other["x0"] - unit["x1"], unit["x0"] - other["x1"], 0)
         if distance <= 45:
@@ -225,49 +337,66 @@ def local_script_kind(unit, units):
     return None
 
 
+SUPS, SUPE, SUBS, SUBE = "\ue008", "\ue009", "\ue00a", "\ue00b"
+FRS, FRM, FRE, RAD = "\ue000", "\ue001", "\ue002", "\ue003"
+STK_A, STK_B, STK_E = "\ue005", "\ue006", "\ue007"
+
+
+def script_run(items):
+    """items: [(text, kind, x0, x1)] -> text with sub/superscript markers."""
+    items = sorted(items, key=lambda i: i[2])
+    sup = [i for i in items if i[1] == "sup"]
+    sub = [i for i in items if i[1] == "sub"]
+    if sup and sub:
+        sx0, sx1 = min(i[2] for i in sup), max(i[3] for i in sup)
+        bx0, bx1 = min(i[2] for i in sub), max(i[3] for i in sub)
+        if min(sx1, bx1) - max(sx0, bx0) > 0.5 * min(sx1 - sx0, bx1 - bx0):
+            return (STK_A + "".join(i[0] for i in sup) + STK_B
+                    + "".join(i[0] for i in sub) + STK_E)
+    out, cur = [], None
+    for text, kind, _, _ in items:
+        if kind == "sub" and cur and cur[1] == "sup" and len(text) == 1 and text.isalpha():
+            out.append(cur)
+            cur = [text, "plain"]
+            continue
+        if cur and cur[1] == kind:
+            cur[0] += text
+        else:
+            if cur:
+                out.append(cur)
+            cur = [text, kind]
+    if cur:
+        out.append(cur)
+    return "".join((SUPS + t + SUPE) if k == "sup" else (SUBS + t + SUBE) if k == "sub" else t
+                   for t, k in out)
+
+
 def script_text(units):
-    """Render small raised/lowered glyphs as Unicode sub/superscripts."""
+    """Render small raised/lowered glyphs with script markers."""
     units = [u for u in units if u["text"] != "" and not set(u["text"]) <= ZW_CHARS]
-    if not units:
-        return ""
-    out, script = [], None
-
-    def flush():
-        nonlocal script
-        if script:
-            text, kind = script
-            if kind == "sup" and set(text) <= set("′°"):
-                out.append(text)
-            else:
-                table = SUP if kind == "sup" else SUB
-                out.append(text.translate(table))
-            script = None
-
+    out, run = [], []
     for unit in sorted(units, key=lambda u: (u["x0"], u["order"])):
         kind = local_script_kind(unit, units)
         if kind:
-            if script and script[1] == kind:
-                script = (script[0] + unit["text"], kind)
-            else:
-                flush()
-                script = (unit["text"], kind)
+            run.append((unit["text"], kind, unit["x0"], unit["x1"]))
         else:
-            flush()
+            if run:
+                out.append(script_run(run)); run = []
             out.append(unit["text"])
-    flush()
+    if run:
+        out.append(script_run(run))
     return "".join(out)
 
 
 def render_formula_row(units, bars, radicals):
     """Reading-order renderer for one visual row, including math geometry."""
     units = [u for u in units if u["text"] != "" and not set(u["text"]) <= ZW_CHARS]
-    # A space glyph can sit underneath a superscript (e.g. g + prime).
     kept = []
     for unit in units:
         if not unit["text"].strip():
             covered = False
             for other in units:
-                if other is unit or not other["text"].strip():
+                if other is unit or not other["text"].strip() or BN.search(other["text"]):
                     continue
                 ox = min(unit["x1"], other["x1"]) - max(unit["x0"], other["x0"])
                 oy = min(unit["y1"], other["y1"]) - max(unit["y0"], other["y0"])
@@ -281,8 +410,7 @@ def render_formula_row(units, bars, radicals):
     if not units:
         return ""
 
-    # Use the dominant text size to judge gaps between formula fragments.
-    main_size, _ = main_metrics(units)
+    main_size, main_base = main_metrics(units)
     row_y0 = min(u["y0"] for u in units)
     row_y1 = max(u["y1"] for u in units)
 
@@ -312,6 +440,7 @@ def render_formula_row(units, bars, radicals):
             for r in radicals
         )
         fractions.append({
+            "mid": bar_mid,
             "x": min([bar.x0] + [u["x0"] for u in num + den]),
             "x1": max([bar.x1] + [u["x1"] for u in num + den]),
             "num": num, "den": den, "radical": radical,
@@ -321,43 +450,49 @@ def render_formula_row(units, bars, radicals):
     for unit in units:
         if unit["id"] in used:
             continue
-        kind = local_script_kind(unit, units)
         items.append({"x": unit["x0"], "x1": unit["x1"], "order": unit["order"],
-                      "unit": unit, "kind": kind})
+                      "unit": unit, "kind": local_script_kind(unit, units)})
     for frac in fractions:
         items.append({"x": frac["x"], "x1": frac["x1"], "order": -1,
                       "fraction": frac, "kind": None})
     items.sort(key=lambda item: (item["x"], item["order"]))
 
-    out, script = [], None
+    out, run, previous = [], [], None
 
     def flush():
-        nonlocal script
-        if script:
-            text, kind = script
-            if kind == "sup" and set(text) <= set("′°"):
-                out.append(text)
-            else:
-                table = SUP if kind == "sup" else SUB
-                out.append(text.translate(table))
-            script = None
+        nonlocal run
+        if run:
+            out.append(script_run(run))
+            run = []
 
-    previous = None
-    for item in items:
+    for pos, item in enumerate(items):
         if "fraction" in item:
             flush()
             frac = item["fraction"]
-            num = script_text(frac["num"])
-            den = script_text(frac["den"])
-            text = ("√(" if frac["radical"] else "") + num + "/" + den + (")" if frac["radical"] else "")
+            text = ((RAD if frac["radical"] else "") + FRS + script_text(frac["num"])
+                    + FRM + script_text(frac["den"]) + FRE)
+            if (frac["mid"] < main_base - 0.55 * main_size and out and out[-1]
+                    and out[-1][-1].isalnum()):
+                text = SUPS + text + SUPE
         else:
             unit, kind = item["unit"], item["kind"]
+            if kind and not run:
+                base_ok = (previous is not None and out and not previous.get("forced")
+                           and item["x"] - previous["x1"] < 0.6 * main_size
+                           and (previous.get("kind") or previous.get("fraction")
+                                or (out[-1] and (out[-1][-1].isalnum() or out[-1][-1] in ")]\u2032\u00b0"))))
+                if not base_ok:
+                    # nuclear notation: scripts sit left of the element symbol
+                    nxt = next((o for o in items[pos + 1:] if "unit" in o and not o["kind"] and o["unit"]["text"].strip()), None)
+                    base_ok = bool(nxt and nxt["unit"]["text"].strip()[:1].isupper()
+                                   and nxt["x"] - item["x1"] < 1.5 * main_size
+                                   and (previous is None or not previous.get("forced")
+                                        or True))
+                if not base_ok:
+                    kind = None
+                    item["forced"] = True
             if kind:
-                if script and script[1] == kind:
-                    script = (script[0] + unit["text"], kind)
-                else:
-                    flush()
-                    script = (unit["text"], kind)
+                run.append((unit["text"], kind, unit["x0"], unit["x1"]))
                 previous = item
                 continue
             flush()
@@ -365,19 +500,78 @@ def render_formula_row(units, bars, radicals):
         if out and previous is not None:
             prev_text = out[-1]
             gap = item["x"] - previous["x1"]
-            if (gap > 0.22 * main_size and prev_text
-                    and not prev_text[-1].isspace() and text
-                    and not text[0].isspace()):
+            limit = (0.5 if previous.get("kind") else 0.22) * main_size
+            if (gap > limit and prev_text and not prev_text[-1].isspace() and text
+                    and not text[0].isspace() and not (BN.search(prev_text[-1]) and BN.search(text[0]))
+                    and not (prev_text.endswith(STK_E) and text[0].isalpha())):
                 out.append(" ")
         out.append(text)
         previous = item
     flush()
     text = "".join(out)
     text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\s+([।?!,.;:])", r"\1", text)
-    text = re.sub(r"\s+([′°])", r"\1", text)
-    text = re.sub(r"\b([A-Z][a-z]?[₀-₉]*)\s+([A-Z][a-z]?)", r"\1\2", text)
+    text = re.sub(r"\s+([\u0964?!,.;:])", r"\1", text)
+    text = re.sub(r"\s+([\u2032\u00b0])", r"\1", text)
+    text = re.sub(r"\b([A-Z][a-z]?(?:" + SUBS + r"[^" + SUBE + r"]*" + SUBE + r")?)\s+([A-Z][a-z]?)", r"\1\2", text)
     return text.strip()
+
+
+def merge_fraction_rows(rows, bars):
+    """A fraction's numerator and denominator are separate visual rows; join them."""
+    for bar in bars:
+        mid = (bar.y0 + bar.y1) / 2
+
+        def hit(unit, above):
+            cx, cy = (unit["x0"] + unit["x1"]) / 2, (unit["y0"] + unit["y1"]) / 2
+            return (unit["text"].strip() and math_like(unit["text"], unit["font"])
+                    and bar.x0 - 1 <= cx <= bar.x1 + 1
+                    and ((mid - 16 <= cy < mid) if above else (mid < cy <= mid + 16)))
+
+        up = [i for i, r in enumerate(rows) if any(hit(u, True) for u in r)]
+        dn = [i for i, r in enumerate(rows) if any(hit(u, False) for u in r)]
+        if not up or not dn:
+            continue
+        lo, hi = min(up + dn), max(up + dn)
+        if hi > lo and hi - lo <= 3:
+            rows[lo:hi + 1] = [[u for r in rows[lo:hi + 1] for u in r]]
+    return rows
+
+
+def split_around_inline(units):
+    """Cut a Bangla span where a non-Bangla glyph (alpha, beta, ...) sits inside it."""
+    changed = True
+    while changed:
+        changed = False
+        for unit in list(units):
+            if not BN.search(unit["text"]) or len(unit["chars"]) < 2:
+                continue
+            for other in units:
+                if (other is unit or BN.search(other["text"]) or not other["text"].strip()
+                        or not unit["x0"] + 1 < other["x0"] < unit["x1"] - 1
+                        or other["x1"] > unit["x1"] + 0.5
+                        or min(unit["y1"], other["y1"]) - max(unit["y0"], other["y0"]) <= 0):
+                    continue
+                k = next((i for i, c in enumerate(unit["chars"])
+                          if (c["bbox"][0] + c["bbox"][2]) / 2 >= other["x0"] - 0.3), None)
+                if not k:
+                    continue
+                left, right = unit["chars"][:k], unit["chars"][k:]
+                for part, order in ((left, unit["order"]), (right, unit["order"] + 0.5)):
+                    pass
+                a = dict(unit, chars=left, text="".join(c["c"] for c in left),
+                         x0=min(c["bbox"][0] for c in left), x1=max(c["bbox"][2] for c in left))
+                b = dict(unit, chars=right, text="".join(c["c"] for c in right),
+                         x0=min(c["bbox"][0] for c in right), x1=max(c["bbox"][2] for c in right),
+                         order=unit["order"] + 0.5)
+                units.remove(unit)
+                units.extend([a, b])
+                changed = True
+                break
+            if changed:
+                break
+    for new_id, unit in enumerate(units):
+        unit["id"] = new_id
+    return units
 
 
 def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) -> str:
@@ -417,6 +611,7 @@ def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) 
     if not units:
         return ""
 
+    units = split_around_inline(units)
     units.sort(key=lambda u: (u["y0"], u["x0"], u["order"]))
     rows = []
     for unit in units:
@@ -431,6 +626,8 @@ def region_text(lines, page_no, top, bottom, x_min=0.0, x_max=575.0, page=None) 
         rows.append([unit])
 
     bars, radicals = drawing_features(page) if page is not None else ([], [])
+    if page is not None:
+        rows = merge_fraction_rows(rows, bars)
     rendered = []
     for row in rows:
         for new_id, unit in enumerate(row):
@@ -527,6 +724,7 @@ def page_lines(page, page_no: int) -> list[Line]:
                 page_no, base, raw["bbox"][0], raw["bbox"][2],
                 raw["bbox"][1], raw["bbox"][3], spans
             ))
+    apply_pdfium_text(page_no, result)
     result.sort(key=lambda ln: (round(ln.base / 1.5), ln.x0))
     return result
 
@@ -691,7 +889,7 @@ def parse_retina(doc, stem: str, assets_dir: Path):
         # their bounding boxes touch).
         stem_top = header.y1 - 0.5
         # Option labels sit ~2.4pt below their text; start below the stem.
-        stem_bottom = q.first_option.y0 - 4 if q.first_option else header.y1 + 45
+        stem_bottom = q.first_option.y0 - 13 if q.first_option else header.y1 + 45
         text = region_text(lines, header.page, stem_top, stem_bottom, x_min=38, page=doc[header.page])
         q.stem = [text] if text else []
 
@@ -699,9 +897,9 @@ def parse_retina(doc, stem: str, assets_dir: Path):
         # the x range, so only the answer itself is captured.
         for j, label in enumerate(labels):
             letter = label.raw.strip()
-            top = label.y0 - 4
+            top = label.y0 - 13
             if j + 1 < len(labels):
-                bottom = labels[j + 1].y0 - 4
+                bottom = labels[j + 1].y0 - 13
             else:
                 answer_y = [
                     ln.y0 for ln in lines
@@ -1084,6 +1282,87 @@ def render(questions, renumber=False, bijoy=False, keep_status=True):
     return "\n".join(out).rstrip() + "\n"
 
 
+# ---------------------------------------------------------------------------
+# KaTeX output
+# ---------------------------------------------------------------------------
+
+_UNI_SUP = dict(zip("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207c\u207d\u207e\u207f\u2071", "0123456789+-=()ni"))
+_UNI_SUB = dict(zip("\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u208a\u208b\u208c\u208d\u208e\u2099\u2096\u2098", "0123456789+-=()nkm"))
+_GREEK = {"\u03b1": "alpha", "\u03b2": "beta", "\u03b3": "gamma", "\u03b4": "delta", "\u03b5": "epsilon",
+          "\u03b8": "theta", "\u03bb": "lambda", "\u03bc": "mu", "\u03bd": "nu", "\u03c0": "pi",
+          "\u03c1": "rho", "\u03c3": "sigma", "\u03c4": "tau", "\u03c6": "phi", "\u03c9": "omega",
+          "\u0394": "Delta", "\u03a3": "Sigma", "\u03a9": "Omega", "\u03a6": "Phi", "\u0398": "Theta",
+          "\u039b": "Lambda", "\u03a0": "Pi", "\u03c8": "psi", "\u03b7": "eta", "\u03ba": "kappa"}
+_SYMS = {"\u00d7": r"\times", "\u00f7": r"\div", "\u2192": r"\rightarrow", "\u27f6": r"\longrightarrow",
+         "\u21d2": r"\Rightarrow", "\u21cc": r"\rightleftharpoons", "\u2265": r"\geq", "\u2264": r"\leq",
+         "\u2260": r"\neq", "\u221e": r"\infty", "\u00b1": r"\pm", "\u221d": r"\propto",
+         "\u2248": r"\approx", "\u2211": r"\sum", "\u222b": r"\int", "\u2212": "-"}
+_NOSPACE = {"-"}
+_DEG = "\u00b0\u2218"
+_W = "[A-Za-z0-9()\\[\\]" + "".join(_GREEK) + "]"
+_S = (r"(?:\ue008[^\ue009]*\ue009|\ue00a[^\ue00b]*\ue00b|\ue005[^\ue007]*\ue007"
+      r"|\ue003?\ue000[^\ue002]*\ue002)")
+_CLUSTER = re.compile(rf"(?:{_W}*{_S}+)+{_W}*")
+
+
+def _tex_chars(s, bare=False):
+    s = s.replace(STK_A, "{}^{").replace(STK_B, "}_{").replace(STK_E, "}")
+    s = s.replace(SUPS, "^{").replace(SUBS, "_{").replace(SUPE, "}").replace(SUBE, "}")
+    s = re.sub("\ue003\ue000([^\ue001]*)\ue001([^\ue002]*)\ue002", r"\\sqrt{\\frac{\1}{\2}}", s)
+    s = re.sub("\ue000([^\ue001]*)\ue001([^\ue002]*)\ue002", r"\\frac{\1}{\2}", s)
+    out = []
+    for ch in s:
+        if ch in _GREEK:
+            out.append("\\" + _GREEK[ch] + " ")
+        elif ch in _SYMS:
+            out.append(_SYMS[ch] + ("" if _SYMS[ch] in _NOSPACE else " "))
+        elif ch in _DEG:
+            out.append("{}^\\circ " if bare else "\\circ ")
+        elif ch == "\u2032":
+            out.append("\\prime ")
+        elif ch == "\u2033":
+            out.append("\\prime\\prime ")
+        else:
+            out.append(ch)
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def _texify_plain(text):
+    text = re.sub(r"[" + "".join(_UNI_SUP) + "]+",
+                  lambda m: SUPS + "".join(_UNI_SUP[c] for c in m.group(0)) + SUPE, text)
+    text = re.sub(r"[" + "".join(_UNI_SUB) + "]+",
+                  lambda m: SUBS + "".join(_UNI_SUB[c] for c in m.group(0)) + SUBE, text)
+    text = _CLUSTER.sub(lambda m: "$" + _tex_chars(m.group(0)) + "$", text)
+    parts = re.split(r"(\$[^$\n]*\$)", text)
+    for i in range(0, len(parts), 2):
+        part = re.sub(rf"(\d+(?:\.\d+)?)\s?[{_DEG}]", lambda m: "$" + m.group(1) + "^\\circ$", parts[i])
+        part = re.sub("[" + "".join(list(_GREEK) + list(_SYMS) + list(_DEG)) + "]",
+                      lambda m: "$" + _tex_chars(m.group(0), True) + "$", part)
+        parts[i] = part
+    text = "".join(parts)
+    return re.sub("[\ue000-\ue00b]", "", text).replace("$$", " ")
+
+
+def texify(text):
+    """Convert sub/superscripts, fractions and symbols to $...$ (KaTeX) math."""
+    pieces = re.split(r"(!\[[^\]]*\]\(data:image/[^)]*\)|\$[^$\n]*\$)", text)
+    text = "".join(piece if i % 2 else _texify_plain(piece) for i, piece in enumerate(pieces))
+    return text.replace("$$", " ")
+
+
+def fix_ions(text):
+    """Ion charges that the PDF stores as broken math glyphs / flattened text."""
+    # NotoSansMath glyph 0x02 stands for a charge sign or digit: n glyphs = "+", "2+", "3+"
+    text = re.sub(r"(?<=[A-Za-z)\]])\x02+",
+                  lambda m: "$^{" + {1: "+", 2: "2+", 3: "3+"}.get(len(m.group(0)), "+") + "}$", text)
+    text = text.replace("\x02", "").replace("\x01", "")
+    text = re.sub(r"\b(SO|NO|PO|CO|ClO)(\d?)- ?(\d)\b",
+                  lambda m: f"${m.group(1)}_{{{m.group(3)}}}^{{{m.group(2)}-}}$", text)
+    text = re.sub(r"\b([A-Z][a-z]?)(\d?)\+(?![\w+])",
+                  lambda m: f"${m.group(1)}^{{{m.group(2)}+}}$", text)
+    return text.replace("}$$^{", "}^{").replace("$$", " ")
+
+
 def convert_document(input_pdf, *, assets_dir=None, stem="question", output_dir=None,
                      renumber=False, keep_status=True):
     """Return (Markdown, warnings, layout) without writing the Markdown file.
@@ -1104,6 +1383,8 @@ def convert_document(input_pdf, *, assets_dir=None, stem="question", output_dir=
             if doc.needs_pass:
                 raise ValueError("Password-protected PDFs are not supported.")
             layout = detect_layout(doc)
+            global _PDFIUM
+            _PDFIUM = load_pdfium_chars(input_pdf) if layout == "retina" else {}
             set_latin_keep(collect_latin_words(doc) if layout == "udvash" else [])
             try:
                 if layout == "retina":
@@ -1137,8 +1418,17 @@ def convert_document(input_pdf, *, assets_dir=None, stem="question", output_dir=
                         warnings.append(f"Q{number}: extracted figures appear in the explanation; check their placement.")
                     warnings.extend(f"Q{number}: {message}" for message in question.image_warnings)
                 text = render(questions, renumber, bijoy=(layout == "udvash"), keep_status=keep_status)
+                if layout == "udvash":
+                    had_charges = "\x02" in text
+                    text = repair_markdown(text)   # Bijoy symbol-font glyphs
+                    text = fix_ions(text)
+                    if had_charges:
+                        warnings.append("Ion charges (e.g. Ca²⁺, Na⁺) were reconstructed from broken "
+                                        "PDF glyphs; verify them against the PDF.")
+                text = texify(text)
             finally:
                 set_latin_keep([])
+                _PDFIUM = {}
     return text, warnings, layout
 
 

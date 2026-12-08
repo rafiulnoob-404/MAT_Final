@@ -3,10 +3,6 @@
 A Flask app for admission-test practice, Markdown flashcards, PDF imports and
 optional Gemini explanations.
 
-See [`docs/IUT_NOTICES.md`](docs/IUT_NOTICES.md) for the IUT notice roundup:
-waiting (opেক্ষমাণ) lists, official notices, the latest Second Open Call, and the
-2025–2026 academic calendar.
-
 ## Run locally
 
 Python 3.10 or later is required.
@@ -65,7 +61,9 @@ In **Files → Add PDF**, select a Retina LMS result with `Question N`,
 SutonnyMJ/Bijoy font with `Question N` and `Solution:`. Udvash options may be
 vertical or arranged in two or four columns. Retina's `Q1.` layout and other
 layouts are not supported. Select the file details and optionally keep the
-answer status; imported questions are renumbered from 1.
+answer status; imported questions are renumbered from 1. When statuses are
+kept, select **All questions** or practise from Files to revisit attempted
+questions (the default status filter is Unattempted).
 
 Raster figures are embedded in the Markdown and appear in explanations.
 Review their placement, vector-only formulas, mixed Bengali/English words and

@@ -3,6 +3,10 @@
 A Flask app for admission-test practice, Markdown flashcards, PDF imports and
 optional Gemini explanations.
 
+See [`docs/IUT_NOTICES.md`](docs/IUT_NOTICES.md) for the IUT notice roundup:
+waiting (opেক্ষমাণ) lists, official notices, the latest Second Open Call, and the
+2025–2026 academic calendar.
+
 ## Run locally
 
 Python 3.10 or later is required.

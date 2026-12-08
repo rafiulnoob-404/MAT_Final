@@ -284,7 +284,7 @@ C
 RD-21; o এর আগে vowel থাকলে, noun এর শেষে শুধু s যুক্ত হয় (es নয়)।
 
 ## status
-
+incorrect
 
 ### Q 17
 
@@ -1058,7 +1058,7 @@ C
 RD-171; Either...or এর ক্ষেত্রে শেষের subject অনুযায়ীী verb বসে।
 
 ## status
-
+incorrect
 
 ### Q 60
 
@@ -1400,7 +1400,7 @@ B
 RD(II)173; ১৯৪৮ সালে World Medical Association (WMA) কর্তৃক জেনেভা ঘোষণা গৃহীত হয়।
 
 ## status
-
+incorrect
 
 ### Q 79
 
@@ -1616,7 +1616,7 @@ D
 RD-171; As well as, including, accompanied by প্রভৃতি দ্বাারা ২টি subject যুক্ত হলে, 1st subject অনুযায়ীী verb হবে।
 
 ## status
-
+correct
 
 ### Q 91
 

@@ -137,3 +137,8 @@ Ha-315; (সালোকসংশ্লেষনের প্রক্রিয�
 Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarrow$Adjective; Globally $\rightarrow$Adverb; Globalism $\rightarrow$Noun.
 
 [মেডিকেল ফাইনাল টাচ, পৃ-২৬৫]
+
+### Card 96
+<!-- color: #fff3a3 -->
+
+RD(II)173; ১৯৪৮ সালে World Medical Association (WMA) কর্তৃক জেনেভা ঘোষণা গৃহীত হয়।

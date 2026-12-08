@@ -157,13 +157,13 @@ $('#filter-toggle').onclick=()=>{
 function phaseMatches(phase){
  return F.ph==='all'||F.ph===phase;
 }
-function okq(q){
+function okq(q,status=sv){
  // Model tests do not have a single subject, so a subject selection excludes them.
  return (!practiceScope||(q.f===practiceScope.file&&(practiceScope.number===null||q.n===practiceScope.number)))
   &&(F.co==='all'||q.co===F.co)&&(F.mo==='all'||q.mo===F.mo)&&phaseMatches(q.ph)
-  &&(!F.sb.size||(q.ph!=='MT'&&F.sb.has(q.sb)))&&(sv==='all'||(sv==='new'?!q.st:q.st===sv));
+  &&(!F.sb.size||(q.ph!=='MT'&&F.sb.has(q.sb)))&&(status==='all'||(status==='new'?!q.st:q.st===status));
 }
-function build(){queue=shuf(IDX.filter(okq));cur=0;sess={c:0,i:0,s:0};show()}
+function build(){queue=shuf(IDX.filter(q=>okq(q)));cur=0;sess={c:0,i:0,s:0};show()}
 
 function updatePracticeScope(){
  $('#practice-scope').hidden=!practiceScope;
@@ -204,7 +204,12 @@ function sched(ms){
 
 async function show(){
  cancelT();const my=++tok;
- if(!queue.length){$('#card').innerHTML='<div class="card q mut">No questions match these filters.</div>';$('#cnt').textContent='';return}
+ if(!queue.length){
+  const otherStatus=sv!=='all'&&IDX.some(q=>okq(q,'all'));
+  $('#card').innerHTML=`<div class="card q"><p class="mut">No questions match these filters.</p>${otherStatus?'<p class="mut">Matching questions have a different status. You can practise them again.</p><button type="button" class="btn p" id="show-all-status">Show all questions</button>':''}</div>`;
+  if(otherStatus)$('#show-all-status').onclick=()=>{sv='all';stc();build()};
+  $('#cnt').textContent='';return
+ }
  if(cur>=queue.length){$('#cnt').textContent='';$('#card').innerHTML=`<div class="card q">Round complete: ${sess.c} correct, ${sess.i} incorrect, ${sess.s} skipped.<div class="acts"><button class="btn p" id="again">Shuffle again</button></div></div>`;$('#again').onclick=build;return}
  const r=queue[cur];
  $('#cnt').textContent=`${cur+1} / ${queue.length}`;

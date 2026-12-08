@@ -18,7 +18,12 @@ import pymupdf
 from ansibangla.bijoy import convert as bijoy_to_unicode
 from flask import Flask
 
-from pdf2md.converter import convert_document, script_text
+from pdf2md.converter import (
+    convert_document,
+    render_formula_row,
+    retina_page_lines,
+    script_text,
+)
 from pdf2md.mathglyph import repair_markdown
 from pdf2md.web import create_blueprint
 from tools.questions import parse
@@ -85,6 +90,74 @@ def two_card_retina_pdf(path):
         add_retina_card(page, 100, number=3, math=True, figure=figure_png((220, 0, 0)))
         add_retina_card(page, 450, number=9, status="Skipped", yours="-", answer="C",
                         figure=figure_png((0, 0, 220)))
+        doc.save(path)
+    return path
+
+
+def retina_fraction_pdf(path, *, radical=False):
+    """Retina-style stacked choices and an offline unanswered result."""
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((42, 60), "Question 1", fontsize=8)
+        page.insert_text((42, 90), "Choose the fraction.", fontsize=10)
+        for index, (letter, y) in enumerate(zip("ABCD", (130, 163, 196, 229))):
+            page.insert_text((54, y), letter, fontsize=7.2)
+            if index < 2:
+                page.insert_text((73, y - 8), "1" if index == 0 else "3", fontsize=10.9)
+                page.draw_line((72, y - 3), (81, y - 3), width=0.5)
+                page.insert_text((73, y + 7), "4" if index == 0 else "2", fontsize=10.9)
+            elif index == 2:
+                page.insert_text((81 if radical else 72, y), "x", fontsize=10.9)
+                if radical:
+                    # Chrome/KaTeX clips a very long vector radical to the
+                    # answer's width; its raw path bounds extend off-page.
+                    shape = page.new_shape()
+                    shape.draw_polyline([(72, y - 3), (73, y - 4), (74, y - 3),
+                                         (75, y), (76, y + 1), (77, y - 1),
+                                         (78, y - 4), (79, y - 8), (80, y - 11),
+                                         (81, y - 12), (2000, y - 12),
+                                         (2000, y - 11), (82, y - 11),
+                                         (79, y - 3), (77, y + 3), (75, y + 3),
+                                         (73, y - 2), (72, y - 3)])
+                    shape.finish(fill=(0, 0, 0), color=None)
+                    shape.commit()
+                    xref = page.get_contents()[-1]
+                    stream = doc.xref_stream(xref)
+                    clip = f"q 70 {792 - y - 5} 20 22 re W n\n".encode("ascii")
+                    doc.update_stream(xref, clip + stream + b"\nQ\n")
+            else:
+                page.insert_text((72, y), "2", fontsize=9)
+                page.insert_text((77, y), "x", fontsize=10.9)
+        page.insert_text((42, 260), "Your answer: Not answered", fontsize=7.8)
+        page.insert_text((160, 260), "Correct answer: C", fontsize=7.8)
+        page.insert_text((50, 285), "Explanation", fontsize=7.8)
+        page.insert_text((50, 310), "Because x is correct.", fontsize=9)
+        doc.save(path)
+    return path
+
+
+def retina_actualtext_pdf(path):
+    """Emulate Chrome's Bengali ActualText across different fonts."""
+    with pymupdf.open() as doc:
+        page = doc.new_page(width=595, height=842)
+        add_retina_card(page, 100)
+        page.insert_font(fontname="tiro")
+        needle = b"[<5768617420697320616e7377657220333f>]TJ"
+        def actual(text, glyphs):
+            value = text.encode("utf-16-be").hex().upper().encode("ascii")
+            return b"/Span<</ActualText <FEFF" + value + b"> >> BDC " + glyphs + b" EMC "
+
+        replacement = (actual("স্থি", b"<61> Tj /tiro 12 Tf <62> Tj")
+                       + actual("র", b"<63> Tj") + b"<20> Tj "
+                       + actual("তর", b"<64> Tj <65> Tj")
+                       + actual("ঙ্গ", b"<66> Tj <67> Tj"))
+        for xref in page.get_contents():
+            stream = doc.xref_stream(xref)
+            if needle in stream:
+                doc.update_stream(xref, stream.replace(needle, replacement))
+                break
+        else:
+            raise AssertionError("synthetic stem not found")
         doc.save(path)
     return path
 
@@ -235,6 +308,57 @@ class ConverterTests(unittest.TestCase):
         self.assertGreater(pixels[0][0], pixels[0][2])
         self.assertGreater(pixels[1][2], pixels[1][0])
 
+    def test_retina_stacked_options_and_offline_unanswered_status(self):
+        path = retina_fraction_pdf(self.root / "offline.pdf")
+        text, warnings, layout = convert_document(path)
+        question = parse(text)[1][0]
+        self.assertEqual(layout, "retina")
+        self.assertEqual(question["stem"], ["Choose the fraction."])
+        self.assertEqual(question["opts"], ["1/4", "3/2", "x", "2x"])
+        self.assertEqual((question["ans"], question["st"]), ("C", "skipped"))
+        self.assertFalse(warnings)
+        text, warnings, _ = convert_document(path, keep_status=False)
+        self.assertEqual(parse(text)[1][0]["st"], "")
+        self.assertFalse(warnings)
+
+    def test_retina_clipped_vector_radical_in_option(self):
+        path = retina_fraction_pdf(self.root / "radical.pdf", radical=True)
+        text, _, _ = convert_document(path)
+        self.assertEqual(parse(text)[1][0]["opts"][2], "√(x)")
+
+    def test_retina_underlined_word_is_preserved(self):
+        path = self.root / "underline.pdf"
+        with pymupdf.open() as doc:
+            page = doc.new_page(width=595, height=842)
+            add_retina_card(page, 100)
+            start = 42 + pymupdf.get_text_length("What is ", fontsize=12)
+            end = start + pymupdf.get_text_length("answer", fontsize=12)
+            page.draw_line((start, 132.5), (end, 132.5), width=0.5)
+            doc.save(path)
+        text, warnings, _ = convert_document(path)
+        question = parse(text)[1][0]
+        self.assertEqual(question["stem"], ["What is <u>answer</u> 3?"])
+        self.assertEqual(question["opts"], ["Alpha", "Beta", "Gamma", "Delta"])
+        self.assertFalse(warnings)
+
+    def test_retina_chrome_actualtext_restores_bengali_clusters(self):
+        path = retina_actualtext_pdf(self.root / "actualtext.pdf")
+        source = path.read_bytes()
+        text, warnings, _ = convert_document(path)
+        question = parse(text)[1][0]
+        self.assertEqual(question["stem"], ["স্থির তরঙ্গ"])
+        self.assertEqual(question["opts"], ["Alpha", "Beta", "Gamma", "Delta"])
+        self.assertEqual((question["ans"], question["st"]), ("B", "correct"))
+        self.assertFalse(warnings)
+        self.assertEqual(path.read_bytes(), source)  # Source PDF is never modified.
+        with pymupdf.open(path) as doc:
+            page = doc[0]
+            streams = {xref: doc.xref_stream(xref) for xref in page.get_contents()}
+            with patch("pdf2md.converter.page_lines", side_effect=RuntimeError("test failure")), \
+                    self.assertRaisesRegex(RuntimeError, "test failure"):
+                retina_page_lines(page, 0)
+            self.assertEqual({xref: doc.xref_stream(xref) for xref in streams}, streams)
+
     def test_retina_multi_page_50_question_result(self):
         path = self.root / "fifty-questions.pdf"
         with pymupdf.open() as doc:
@@ -302,6 +426,17 @@ class ConverterTests(unittest.TestCase):
             self.assertIn("[Sample source]", question["exp"])
         self.assertEqual(questions[3]["opts"], ["Alpha", "Beta", "Gamma", ""])
         self.assertTrue(any("Q4: missing or empty options: D" in warning for warning in warnings))
+
+    def test_fraction_keeps_compound_denominator_and_following_factor_distinct(self):
+        numerator = {"id": 0, "text": "1", "size": 8, "x0": 12, "x1": 16, "y0": 2, "y1": 10,
+                     "base": 8, "font": "Helvetica", "order": 0}
+        denominator = {"id": 1, "text": "2π", "size": 8, "x0": 10, "x1": 20, "y0": 11, "y1": 19,
+                       "base": 17, "font": "Helvetica", "order": 1}
+        factor = {"id": 2, "text": "x", "size": 10, "x0": 21, "x1": 27, "y0": 4, "y1": 18,
+                  "base": 15, "font": "Helvetica", "order": 2}
+        bar = pymupdf.Rect(10, 10, 20, 10.5)
+        self.assertEqual(render_formula_row([numerator, denominator, factor], [bar], []),
+                         "(1/(2π))x")
 
     def test_small_glyphs_are_translated_in_both_formula_renderers(self):
         main = dict(text="H", size=12, x0=0, x1=8, y0=0, y1=16,

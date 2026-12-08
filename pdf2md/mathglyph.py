@@ -151,7 +151,7 @@ def repair(text):
     """Fix one plain-text span (no Bangla-aware logic)."""
     if not text:
         return text
-    trigger = (any(ch in GLYPHS for ch in text) or "\u00b9" in text or "\u00ae" in text
+    trigger = (any(ch in GLYPHS for ch in text) or "\u00b9" in text
                or re.search(r"\d:\d|\d[spdf]\d|[\u00b0\u00b1\u00ba\u00b5]", text))
     if not trigger:
         return text
@@ -161,7 +161,6 @@ def repair(text):
         return text
     head = text[:len(text) - len(text.lstrip())]
     tail = text[len(text.rstrip()):]
-    core = re.sub(r"\u00ae(?=\s*[<>\u2264\u2265\d])", "\u2192", core)   # "LDL ® <100" is an arrow
     core = _arrows(core)              # must run before µ/¶ become brackets
     core = _degrees(core)
     core = _protect_micro(core)
@@ -181,7 +180,7 @@ def repair(text):
 
 
 _BANGLA = r"[\u0980-\u09ff\u200c\u200d\u0964\u0965]+"
-_DATA_IMAGE = r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+|\$[^$\n]*\$"
+_DATA_IMAGE = r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+"
 
 
 def repair_markdown(text):

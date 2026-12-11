@@ -13,6 +13,83 @@ HEAD = re.compile(r"^[ \t]*###\s*Q\s*(\d+)[^\n]*\n", re.I | re.M)
 SEC = re.compile(r"^[ \t]*##\s*(answer|explanation|status)[ \t]*:?[ \t]*([^\n]*)\n?", re.I | re.M)
 KEYMAP = {"answer": "ans", "explanation": "exp", "status": "st"}
 
+# Canonical KaTeX Markdown question template.  Every question file (PDF
+# imports, manual files and AI explanations) uses this layout:
+#
+#   ### Q 1
+#
+#   <stem, Bangla/English with $...$ KaTeX for math>
+#
+#   * <option A>
+#
+#   * <option B>
+#
+#   * <option C>
+#
+#   * <option D>
+#
+#   ## answer
+#
+#   <A|B|C|D>
+#
+#   ## explanation
+#
+#   <Markdown + $...$ / $$...$$ KaTeX>
+#
+#   ## status
+#
+#   <correct|incorrect|skipped|empty>
+#
+# See docs/QUESTION_TEMPLATE.md for the full guide and worked example.
+TEMPLATE = """### Q 1
+
+প্রশ্নের স্টেম এখানে লিখুন। গাণিতিক অংশ KaTeX-এ লিখুন, যেমন $x^{2}$, $\\frac{1}{2}$, $\\pi$।
+
+* প্রথম অপশন
+
+* দ্বিতীয় অপশন
+
+* তৃতীয় অপশন
+
+* চতুর্থ অপশন
+
+## answer
+
+A
+
+## explanation
+
+ব্যাখ্যা এখানে লিখুন। প্রয়োজনে $...$ inline বা $$...$$ display KaTeX ব্যবহার করুন।
+
+## status
+
+"""
+
+# Worked example (stationary wave) in the exact template format.
+TEMPLATE_EXAMPLE = """### Q 1
+
+স্থির তরঙ্গে মূল তরঙ্গ এবং প্রতিফলিত তরঙ্গের মধ্যে দশা বৈষম্য কত?
+
+* $\\dfrac{\\pi}{4}$
+
+* $\\dfrac{\\pi}{2}$
+
+* $\\pi$
+
+* 2$\\pi$
+
+## answer
+
+C
+
+## explanation
+
+Is-763; (9.7-স্থির তরঙ্গ); স্থির তরঙ্গে প্রতিফলিত তরঙ্গ ও মূল তরঙ্গের প্রকৃতি অভিন্ন থাকলেও তাদের মধ্যে দশা বৈষম্য 180° হয়। একটি সুস্পন্দ ও একটি নিস্পন্দ বিন্দুর অন্তর্বর্তী দূরত্ব $\\frac{\\lambda}{4}$; পরপর দুটি সুস্পন্দ বা নিস্পন্দ বিন্দুর অন্তর্বর্তী দূরত্ব $\\frac{\\lambda}{2}$ ।
+
+## status
+
+"""
+
 
 def parse_name(name):
     m = FN.fullmatch(name or "")
@@ -36,12 +113,23 @@ def parse(text):
         block = text[match.end(): matches[i + 1].start() if i + 1 < len(matches) else len(text)]
         parts = SEC.split(block)
         question = {"n": int(match.group(1)), "stem": [], "opts": [], "ans": "", "exp": "", "st": ""}
+        # Stem lines before the first option (blank lines are kept as ""
+        # so multi-paragraph stems survive a parse/serialize round-trip).
+        # Lines after the first option that are not a new ``*``/``-`` item
+        # are continuations of the previous option (wrapped options).
         for line in parts[0].split("\n"):
             option = re.match(r"^\s*[*\-]\s+(.*)", line)
             if option:
                 question["opts"].append(option.group(1).strip())
+            elif question["opts"]:
+                if line.strip():
+                    question["opts"][-1] = (question["opts"][-1] + " " + line.strip()).strip()
             elif line.strip():
                 question["stem"].append(line.strip())
+            elif question["stem"]:
+                question["stem"].append("")
+        while question["stem"] and question["stem"][-1] == "":
+            question["stem"].pop()
         for pos in range(1, len(parts) - 2, 3):
             question[KEYMAP[parts[pos].lower()]] = ((parts[pos + 1] or "") + "\n" + (parts[pos + 2] or "")).strip()
         status = question["st"].lower()
@@ -53,12 +141,17 @@ def parse(text):
 
 
 def serialize(head, questions):
+    """Serialize in the canonical template layout (see TEMPLATE).
+
+    Blank line between options and after each ``##`` header, matching
+    ``docs/QUESTION_TEMPLATE.md`` and the PDF converter output.
+    """
     out = []
     for question in questions:
         stem = "\n".join(question["stem"]) + "\n\n" if question["stem"] else ""
-        options = "\n".join("* " + option for option in question["opts"])
-        out.append(f"### Q {question['n']}\n\n{stem}{options}\n\n## answer\n{question['ans']}\n\n"
-                   f"## explanation\n{question['exp']}\n\n## status\n{question['st']}\n")
+        options = "\n\n".join("* " + option for option in question["opts"])
+        out.append(f"### Q {question['n']}\n\n{stem}{options}\n\n## answer\n\n{question['ans']}\n\n"
+                   f"## explanation\n\n{question['exp']}\n\n## status\n\n{question['st']}\n")
     return head + "\n".join(out)
 
 

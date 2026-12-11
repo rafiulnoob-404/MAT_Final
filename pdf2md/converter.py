@@ -37,6 +37,8 @@ except Exception as exc:  # pragma: no cover
         "Install it with:  pip install pymupdf ansibangla"
     ) from exc
 
+from pdf2md.katex import texify  # noqa: E402  (re-exported for tests/callers)
+
 
 def collect_latin_words(doc) -> list[str]:
     """English words typed inside SutonnyMJ runs.
@@ -1246,32 +1248,44 @@ def as_text(item, bijoy=False) -> str:
 
 
 def render(questions, renumber=False, bijoy=False, keep_status=True):
+    """Render questions in the canonical KaTeX Markdown template.
+
+    Math is emitted as KaTeX (``$...$``) via :func:`texify`; the layout
+    (blank line between options, blank line after each ``##`` header)
+    matches ``docs/QUESTION_TEMPLATE.md`` and ``tools.questions.serialize``.
+    """
     out = []
     for i, q in enumerate(questions, 1):
         number = i if renumber else q.number
-        stem = clean(" ".join(as_text(x, bijoy) for x in q.stem))
+        stem = texify(clean(" ".join(as_text(x, bijoy) for x in q.stem)))
         out.append(f"### Q {number}")
+        out.append("")
         out.append(stem)
         out.append("")
-        for letter in LETTERS:
-            out.append(f"* {clean(q.options.get(letter, ''))}")
+        for index, letter in enumerate(LETTERS):
+            if index:
+                out.append("")
+            out.append(f"* {texify(clean(q.options.get(letter, '')))}")
         out.append("")
         out.append("## answer")
+        out.append("")
         out.append(q.answer)
         out.append("")
         out.append("## explanation")
-        explanation = clean(" ".join(as_text(x, bijoy) for x in q.explanation))
+        out.append("")
+        explanation = texify(clean(" ".join(as_text(x, bijoy) for x in q.explanation)))
         if explanation:
             out.append(explanation)
         for image in q.images:
             out.append(f"![Question {number} figure]({image})")
-        source = clean(" ".join(as_text(x, bijoy) for x in q.source))
+        source = texify(clean(" ".join(as_text(x, bijoy) for x in q.source)))
         if source:
             if explanation or q.images:
                 out.append("")
             out.append(source)
         out.append("")
         out.append("## status")
+        out.append("")
         out.append(q.status if keep_status else "")
         out.append("")
     return "\n".join(out).rstrip() + "\n"

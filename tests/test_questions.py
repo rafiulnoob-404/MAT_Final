@@ -5,7 +5,9 @@ import unittest
 
 from flask import Flask
 
-from tools.questions import QuestionService, create_blueprint, name_key, parse_name
+from tools.questions import (TEMPLATE, TEMPLATE_EXAMPLE, QuestionService, create_blueprint,
+                             name_key, parse, parse_name, serialize)
+from pdf2md.web import create_blueprint as pdf_blueprint
 
 
 QUESTION = """### Q 1
@@ -26,6 +28,56 @@ Sample explanation.
 ## status
 
 """
+
+
+class KaTeXQuestionTemplateTests(unittest.TestCase):
+    def test_example_parses_and_round_trips_in_canonical_layout(self):
+        head, questions = parse(TEMPLATE_EXAMPLE)
+        self.assertEqual(len(questions), 1)
+        question = questions[0]
+        self.assertEqual(question["n"], 1)
+        self.assertEqual(question["opts"], [
+            r"$\dfrac{\pi}{4}$", r"$\dfrac{\pi}{2}$", r"$\pi$", r"2$\pi$",
+        ])
+        self.assertIn(r"$\frac{\lambda}{4}$", question["exp"])
+        self.assertEqual(parse(serialize(head, questions))[1], questions)
+        self.assertIn("\n\n* ", serialize(head, questions))
+
+    def test_blank_template_parses_with_answer_and_options(self):
+        _, questions = parse(TEMPLATE)
+        self.assertEqual(len(questions), 1)
+        self.assertEqual(len(questions[0]["opts"]), 4)
+        self.assertEqual(questions[0]["ans"], "A")
+
+    def test_template_and_manual_file_routes(self):
+        saved = {}
+        def save_new(name, text):
+            if name in saved:
+                raise FileExistsError(name)
+            saved[name] = text
+            return "test storage"
+
+        app = Flask(__name__)
+        app.register_blueprint(pdf_blueprint(save_new=save_new))
+        client = app.test_client()
+        response = client.get("/api/template")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["template"], TEMPLATE)
+        response = client.post("/api/question-file", json={
+            "name": "U_OFF_P_B_1.md", "text": TEMPLATE_EXAMPLE,
+        })
+        self.assertEqual(response.status_code, 200, response.get_json())
+        self.assertIn(r"$\dfrac{\pi}{4}$", saved["U_OFF_P_B_1.md"])
+        duplicate = client.post("/api/question-file", json={
+            "name": "U_OFF_P_B_1.md", "text": TEMPLATE_EXAMPLE,
+        })
+        self.assertEqual(duplicate.status_code, 409)
+        invalid = TEMPLATE_EXAMPLE.replace("\nC\n\n## explanation", "\nZ\n\n## explanation")
+        bad_answer = client.post("/api/question-file", json={
+            "name": "U_OFF_P_B_2.md", "text": invalid,
+        })
+        self.assertEqual(bad_answer.status_code, 400)
+        self.assertNotIn("U_OFF_P_B_2.md", saved)
 
 
 class ModelTestFilenameTests(unittest.TestCase):

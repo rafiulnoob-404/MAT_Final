@@ -5,6 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
@@ -53,7 +54,7 @@
 </section>
 
 <section id="t-files" hidden>
- <div id="files-list"><div class="tools" style="margin-bottom:20px"><button class="btn p" id="add-pdf">+ Add PDF</button><span class="mut">Convert an exam result into questions</span></div><div id="fl"></div></div>
+ <div id="files-list"><div class="tools" style="margin-bottom:20px"><button class="btn p" id="add-pdf">+ Add PDF</button><button class="btn" id="add-nq">+ New question file</button><button class="btn" id="tpl-btn">Template</button><span class="mut">Convert an exam result into questions, or write one by hand</span></div><div id="fl"></div></div>
  <div id="fv" hidden></div>
  <div id="pdf-view" hidden><div class="tools" style="margin-bottom:20px"><button class="btn" id="pdf-back">← Files</button></div>
   <form class="card pdf-form" id="pdf-form">
@@ -73,6 +74,24 @@
    <p class="mut">Extracted figures appear in explanations. Check their placement and vector-only formulas against the PDF.</p>
    <div class="acts"><button class="btn p" id="pdf-submit" type="submit">Convert &amp; save</button></div>
    <div id="pdf-result" class="pdf-result" role="status" aria-live="polite" hidden></div>
+  </form>
+ </div>
+ <div id="newq-view" hidden><div class="tools" style="margin-bottom:20px"><button class="btn" id="nq-back">← Files</button></div>
+  <form class="card pdf-form" id="nq-form">
+   <div class="pdf-head"><div class="pdf-icon inset">Q</div><div><h3>New question file</h3><p class="mut">Write questions by hand in KaTeX Markdown. Start from the template below.</p></div></div>
+   <div class="pdf-grid">
+    <div><label for="nq-co">Coaching</label><select id="nq-co"><option value="U">UNMESH / MAP</option><option value="R">RETINA</option></select></div>
+    <div><label for="nq-mode">Mode</label><select id="nq-mode"><option value="OFF">Offline</option><option value="ON">Online</option></select></div>
+    <div><label for="nq-phase">Phase</label><select id="nq-phase"><option value="P">Paper Final (P)</option><option value="S">Subject Final (S)</option><option value="MT">Model Test (MT)</option></select></div>
+    <div id="nq-subject-wrap"><label for="nq-subject">Subject</label><select id="nq-subject"><option value="B">Biology</option><option value="C">Chemistry</option><option value="P">Physics</option><option value="GK">General Knowledge</option><option value="E">English</option></select></div>
+    <div><label for="nq-number">File number</label><input id="nq-number" type="number" min="1" max="999999" value="1" required></div>
+   </div>
+   <p class="mut" style="margin-top:14px">Save as <strong id="nq-name"></strong></p>
+   <label for="nq-text">Questions (KaTeX Markdown)</label>
+   <textarea id="nq-text" rows="16" spellcheck="false" placeholder="### Q 1 ..."></textarea>
+   <p class="mut">Math: $...$ inline, $$...$$ display — e.g. $\frac{\lambda}{4}$, $\dfrac{\pi}{2}$, $x^{2}$, $H_{2}O$. Existing files will not be overwritten.</p>
+   <div class="acts"><button class="btn p" id="nq-submit" type="submit">Save file</button></div>
+   <div id="nq-result" class="pdf-result" role="status" aria-live="polite" hidden></div>
   </form>
  </div>
 </section>
@@ -122,10 +141,18 @@
 <div class="modal" id="xe" hidden><div class="card mbox">
  <h3>Edit explanation</h3><p class="mut" id="xem"></p>
  <textarea id="xet" spellcheck="true"></textarea>
- <p class="mut">Markdown, &gt; blockquotes, $LaTeX$, &lt;u&gt; and &lt;mark&gt; tags are supported. Ctrl/⌘+Enter saves.</p>
+ <p class="mut">KaTeX Markdown: $...$ inline, $$...$$ display (e.g. $\frac{1}{2}$), &gt; blockquotes, &lt;u&gt; and &lt;mark&gt; tags are supported. Ctrl/⌘+Enter saves.</p>
  <div class="acts"><button class="btn p" id="xesave">Save</button><button class="btn" id="xecancel">Cancel</button></div>
 </div></div>
 <div class="modal" id="dlg" hidden style="z-index:80"><div class="card mbox dlg"><h3 id="dlt"></h3><p class="mut" id="dlm"></p><div id="dlb"></div><div class="acts"><button class="btn" id="dlc">Cancel</button><button class="btn p" id="dlo">OK</button></div></div></div>
+<div class="modal" id="tpl" hidden><div class="card mbox w">
+ <h3>Question template (KaTeX Markdown)</h3>
+ <p class="mut">Every question file uses this layout. Math is KaTeX: $...$ inline, $$...$$ display.</p>
+ <div class="sol inset md" id="tpl-render"></div>
+ <label class="mut" style="margin-top:12px">Raw Markdown</label>
+ <pre id="tpl-raw"></pre>
+ <div class="acts"><button class="btn p" id="tpl-copy">Copy template</button><button class="btn" id="tpl-close">Close</button></div>
+</div></div>
 <div id="toast"></div>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body></html>

@@ -165,7 +165,14 @@ class CardService:
         subj_hint = self.normalize_subject(subject, strict=True) if subject else None
         with self.lock:
             by_subject = self._read_all_unlocked()
-            targets = [subj_hint] if subj_hint else list(self.subjects)
+            if subj_hint:
+                targets = [subj_hint]
+            else:
+                matches = [subj for subj in self.subjects
+                           if any(card["id"] == card_id for card in by_subject[subj])]
+                if len(matches) > 1:
+                    raise ValueError("subject is required when card IDs are duplicated")
+                targets = matches
             for subj in targets:
                 before = by_subject[subj]
                 after = [card for card in before if card["id"] != card_id]

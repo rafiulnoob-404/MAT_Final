@@ -24,10 +24,15 @@ extracted, those bytes are decoded as MacRoman, so the Markdown keeps the
     )        ⇒            "therefore" arrow the math font lost
 
 `repair(text)` fixes one span, `repair_markdown(text)` fixes a whole
-question/card document while copying Bangla runs verbatim.
+question/card document while copying Bangla runs verbatim.  The repaired
+document is then converted to KaTeX Markdown (``$...$``) via
+:func:`pdf2md.katex.texify`, so stored files never keep flattened
+Unicode math.
 """
 
 import re
+
+from pdf2md.katex import texify
 
 # Characters that are essentially never legitimate in this corpus and are very
 # common as a mistranslated math glyph.  '°' and '±' are handled contextually in
@@ -184,7 +189,13 @@ _DATA_IMAGE = r"data:image/[\w.+-]+;base64,[A-Za-z0-9+/=]+"
 
 
 def repair_markdown(text):
-    """Repair non-Bangla text without changing Bangla or embedded images."""
+    """Repair non-Bangla text without changing Bangla or embedded images.
+
+    The repaired document is converted to KaTeX Markdown (``$...$``):
+    flattened Unicode math such as ``H₂O`` or ``1/2`` becomes
+    ``$H_{2}O$`` / ``$\\frac{1}{2}$``.  Existing KaTeX, Bangla runs and
+    embedded figures are preserved verbatim.
+    """
     if not text:
         return text
     out, pos = [], 0
@@ -193,7 +204,7 @@ def repair_markdown(text):
         out.append(m.group(0))
         pos = m.end()
     out.append(repair(text[pos:]))
-    return "".join(out)
+    return texify("".join(out))
 
 
 def repair_file(path):

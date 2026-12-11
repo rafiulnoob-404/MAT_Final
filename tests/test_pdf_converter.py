@@ -292,7 +292,7 @@ class ConverterTests(unittest.TestCase):
         questions = parse(text)[1]
         self.assertEqual(layout, "retina")
         self.assertEqual([q["n"] for q in questions], [3, 9])
-        self.assertEqual(questions[0]["stem"], ["বাংলা প্রশ্ন: H₂O x² 1/2"])
+        self.assertEqual(questions[0]["stem"], [r"বাংলা প্রশ্ন: $H_{2}O$ $x^{2}$ $\frac{1}{2}$"])
         self.assertEqual(questions[0]["opts"], ["Alpha", "Beta", "Gamma", "Delta"])
         self.assertEqual([q["ans"] for q in questions], ["B", "C"])
         self.assertEqual([q["st"] for q in questions], ["correct", "skipped"])
@@ -314,7 +314,7 @@ class ConverterTests(unittest.TestCase):
         question = parse(text)[1][0]
         self.assertEqual(layout, "retina")
         self.assertEqual(question["stem"], ["Choose the fraction."])
-        self.assertEqual(question["opts"], ["1/4", "3/2", "x", "2x"])
+        self.assertEqual(question["opts"], [r"$\frac{1}{4}$", r"$\frac{3}{2}$", "x", "$2x$"])
         self.assertEqual((question["ans"], question["st"]), ("C", "skipped"))
         self.assertFalse(warnings)
         text, warnings, _ = convert_document(path, keep_status=False)
@@ -324,7 +324,7 @@ class ConverterTests(unittest.TestCase):
     def test_retina_clipped_vector_radical_in_option(self):
         path = retina_fraction_pdf(self.root / "radical.pdf", radical=True)
         text, _, _ = convert_document(path)
-        self.assertEqual(parse(text)[1][0]["opts"][2], "√(x)")
+        self.assertEqual(parse(text)[1][0]["opts"][2], r"$\sqrt{x}$")
 
     def test_retina_underlined_word_is_preserved(self):
         path = self.root / "underline.pdf"

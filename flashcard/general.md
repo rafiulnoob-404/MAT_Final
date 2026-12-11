@@ -156,7 +156,7 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 ### Card 99
 <!-- color: #d6e8ff -->
 
-**জারক ও বিজারক উভয় হিসেবে কাজ করার রাসায়নিক পদার্থসমূহ**
+### **জারক ও বিজারক উভয় হিসেবে কাজ করার রাসায়নিক পদার্থসমূহ**
 
 - **সালফার ডাইঅক্সাইড (Sulfur dioxide):** <mark>$\text{SO}_2$</mark>
 - **হাইড্রোজেন পারক্সাইড (Hydrogen peroxide):** <mark>$\text{H}_2\text{O}_2$</mark>
@@ -166,7 +166,7 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 ### Card 100
 <!-- color: #ead9ff -->
 
-**ক্লোরাল ও ফসজিন গ্যাসের সংকেত**
+### **ক্লোরাল ও ফসজিন গ্যাসের সংকেত**
 
 - <mark>ক্লোরাল (Chloral) এর সংকেত:</mark> $Cl_3C-CHO$
 - **ফসজিন গ্যাস বা কার্বনিল ক্লোরাইড (Phosgene or Carbonyl chloride) এর সংকেত**: $COCl_2$

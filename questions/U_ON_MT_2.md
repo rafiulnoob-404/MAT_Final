@@ -853,7 +853,7 @@ B
 A
 
 ## explanation
-![sol](images/Medical_Final_Touch_Suggestion_Test_Live_Exam_02/q48_sol1.png)
+![sol](images/U_ON_MT_2/q48_s1.png)
 
 [হাজারী স্যার-২০২৬, পৃ-১৯৬; মেডিকেল ফাইনাল টাচ, পৃ-১৪২]
 
@@ -1793,7 +1793,7 @@ C
 C
 
 ## explanation
-![sol](images/Medical_Final_Touch_Suggestion_Test_Live_Exam_02/q100_sol1.png)
+![sol](images/U_ON_MT_2/q100_s1.png)
 [মেডিকেল ফাইনাল টাচ, পৃ-৩৭৮]
 
 ## status

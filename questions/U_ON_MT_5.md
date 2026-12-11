@@ -1752,6 +1752,6 @@ D
 C
 
 ## explanation
-![sol](images/Final_Model_Test_Live_Exam_05/q100_sol1.png)
+![sol](images/U_ON_MT_5/q100_s1.png)
 
 ## status

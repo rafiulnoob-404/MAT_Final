@@ -1733,16 +1733,16 @@ B
 
 ‘QUARREL’- এর পানিতে প্রতিবিম্ব কোনটি?
 
-* ![opt](images/Final_Model_Test_Live_Exam_08/q99_opt1.png)
-* ![opt](images/Final_Model_Test_Live_Exam_08/q99_opt2.png)
-* ![opt](images/Final_Model_Test_Live_Exam_08/q99_opt3.png)
-* ![opt](images/Final_Model_Test_Live_Exam_08/q99_opt4.png)
+* ![opt](images/U_ON_MT_8/q99_o1.png)
+* ![opt](images/U_ON_MT_8/q99_o2.png)
+* ![opt](images/U_ON_MT_8/q99_o3.png)
+* ![opt](images/U_ON_MT_8/q99_o4.png)
 
 ## answer
 B
 
 ## explanation
-![sol](images/Final_Model_Test_Live_Exam_08/q99_sol5.png)
+![sol](images/U_ON_MT_8/q99_s5.png)
 
 ## status
 
@@ -1760,6 +1760,6 @@ A
 
 ## explanation
 জেনে রাখো:
-![sol](images/Final_Model_Test_Live_Exam_08/q100_sol1.png)
+![sol](images/U_ON_MT_8/q100_s1.png)
 
 ## status

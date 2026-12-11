@@ -186,6 +186,10 @@ def on_error(error):
         if error.code == 413:
             limit_mb = max(1, int(app.config["MAX_CONTENT_LENGTH"] / (1024 * 1024)))
             return jsonify(error=f"Upload too large. Maximum request size is {limit_mb} MB."), 413
+        # API clients always receive JSON, including framework-generated 404/405
+        # responses, so the frontend never tries to parse an HTML error page.
+        if request.path.startswith("/api/"):
+            return jsonify(error=error.description), error.code
         return error
     print(f"[error] {request.path}: {error!r}", flush=True)
     return jsonify(error=str(error)), 500

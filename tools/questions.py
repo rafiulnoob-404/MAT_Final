@@ -40,7 +40,7 @@ KEYMAP = {"answer": "ans", "explanation": "exp", "status": "st"}
 #
 #   <correct|incorrect|skipped|empty>
 #
-# See docs/QUESTION_TEMPLATE.md for the full guide and worked example.
+# See question_template.md and readme.md for the canonical layout and examples.
 TEMPLATE = """### Q 1
 
 প্রশ্নের স্টেম এখানে লিখুন। গাণিতিক অংশ KaTeX-এ লিখুন, যেমন $x^{2}$, $\\frac{1}{2}$, $\\pi$।
@@ -144,7 +144,7 @@ def serialize(head, questions):
     """Serialize in the canonical template layout (see TEMPLATE).
 
     Blank line between options and after each ``##`` header, matching
-    ``docs/QUESTION_TEMPLATE.md`` and the PDF converter output.
+    the canonical KaTeX Markdown question template.
     """
     out = []
     for question in questions:

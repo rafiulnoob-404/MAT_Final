@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 from werkzeug.exceptions import HTTPException
@@ -39,19 +40,48 @@ GHP = {"q": settings.GH_PATH, "f": settings.GH_FC}
 cache = {}        # (kind, name) -> [text, sha]
 dirty = set()     # keys changed but not yet committed to GitHub
 lock = threading.RLock()
+fetch_lock = threading.Lock()  # guards cache reads/writes during parallel prefetch
 
 
 # ---------------- storage ----------------
+def _retry_delay(header, attempt):
+    if header:
+        try:
+            return min(60, max(1, int(header)))
+        except (TypeError, ValueError):
+            pass
+    return min(30, (attempt + 1) * 2)
+
+
 def gh_req(method, path, body=None, query=""):
     url = f"https://api.github.com/repos/{settings.GH_REPO}/contents/{path}{query}"
-    req = urllib.request.Request(
-        url, method=method,
-        data=json.dumps(body).encode() if body is not None else None,
-        headers={"Authorization": f"Bearer {settings.GH_TOKEN}",
-                 "Accept": "application/vnd.github+json",
-                 "User-Agent": "practice-hub", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return json.load(response)
+    data = json.dumps(body).encode() if body is not None else None
+    headers = {"Authorization": f"Bearer {settings.GH_TOKEN}",
+               "Accept": "application/vnd.github+json",
+               "User-Agent": "practice-hub", "Content-Type": "application/json"}
+    # Only reads are retried: retrying a write after an ambiguous failure
+    # could create a duplicate commit.  403 is retried only when GitHub
+    # explicitly asks us to back off (secondary rate limit).
+    attempts = 3 if method == "GET" else 1
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, method=method, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            retryable = error.code in (429, 500, 502, 503, 504) or (
+                error.code == 403 and error.headers.get("Retry-After"))
+            if not retryable or attempt == attempts - 1:
+                raise
+            delay = _retry_delay(error.headers.get("Retry-After"), attempt)
+            print(f"[gh] {method} {path} HTTP {error.code}, retry in {delay}s", flush=True)
+            time.sleep(delay)
+        except (urllib.error.URLError, OSError) as error:
+            if attempt == attempts - 1:
+                raise
+            delay = min(30, (attempt + 1) * 2)
+            print(f"[gh] {method} {path} {error}, retry in {delay}s", flush=True)
+            time.sleep(delay)
 
 
 def gh_fetch(kind, name):
@@ -62,7 +92,8 @@ def gh_fetch(kind, name):
         if error.code != 404 or kind != "f":
             raise
         value = ["", None]
-    cache[(kind, name)] = value
+    with fetch_lock:
+        cache[(kind, name)] = value
     return value
 
 
@@ -112,14 +143,40 @@ def sync_loop():
 
 def load(kind, name):
     if settings.GH:
-        if (kind, name) not in cache:
+        with fetch_lock:
+            value = cache.get((kind, name))
+        if value is None:
             gh_fetch(kind, name)
-        return cache[(kind, name)][0]
+            with fetch_lock:
+                value = cache.get((kind, name))
+        return value[0] if value else ""
     try:
         with open(os.path.join(LOC[kind], name), encoding="utf-8") as source:
             return source.read()
     except FileNotFoundError:
         return ""
+
+
+def prefetch(kind, names, workers=8):
+    """Download several stored files concurrently.
+
+    GitHub-backed question files are fetched one API call at a time.  The
+    question index needs every file, so on a cold process a sequential fetch
+    of a few hundred files can exceed the app server's request timeout.
+    Prefetching in a small thread pool keeps that first index fast.  Failures
+    are logged and skipped; callers fall back to fetching on demand.
+    """
+    names = [name for name in names if name]
+    if not names or not settings.GH:
+        return
+    workers = max(1, min(workers, len(names)))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(load, kind, name) for name in names]
+        for future in futures:
+            try:
+                future.result()
+            except Exception as error:
+                print(f"[prefetch] {kind} failed: {error}", flush=True)
 
 
 def save(kind, name, text):
@@ -305,7 +362,8 @@ def save_new_question_file(name, text):
 
 app.register_blueprint(web_blueprint)
 app.register_blueprint(ai_blueprint(questions, lock))
-app.register_blueprint(questions_blueprint(questions, save_new_question_file))
+app.register_blueprint(questions_blueprint(
+    questions, save_new_question_file, warm=lambda names: prefetch("q", names)))
 app.register_blueprint(cards_blueprint(cards))
 app.register_blueprint(health_blueprint(
     github_enabled=settings.GH,

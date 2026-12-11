@@ -15,8 +15,10 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>. The browser loads Marked, KaTeX and fonts from
-CDNs; an internet connection is needed for those resources.
+Open <http://127.0.0.1:5000>. The browser loads Marked, KaTeX and the built-in fonts from
+CDNs; an internet connection is needed for those resources. To add local fonts,
+place `.ttf` files in the root `fonts/` folder and refresh the app; they appear
+under **Settings → Font** and can be applied across the interface.
 
 For deployment use `gunicorn app:app`. The app has no built-in authentication,
 so protect it before exposing it publicly. Use one Gunicorn worker with

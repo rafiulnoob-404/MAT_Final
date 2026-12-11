@@ -2,6 +2,7 @@
 
 import atexit
 import base64
+import hashlib
 import io
 import json
 import mimetypes
@@ -188,6 +189,32 @@ def on_error(error):
         return error
     print(f"[error] {request.path}: {error!r}", flush=True)
     return jsonify(error=str(error)), 500
+
+
+@app.get("/api/fonts")
+def list_fonts():
+    """List custom TTF fonts available from the root ``fonts/`` directory."""
+    font_dir = os.path.join(settings.BASE, "fonts")
+    try:
+        filenames = sorted(name for name in os.listdir(font_dir)
+                           if os.path.isfile(os.path.join(font_dir, name))
+                           and name.lower().endswith(".ttf"))
+    except FileNotFoundError:
+        filenames = []
+    return jsonify([{
+        "filename": name,
+        "name": os.path.splitext(name)[0],
+        "family": "MATCustom_" + hashlib.sha256(name.encode("utf-8")).hexdigest()[:16],
+        "url": "/fonts/" + urllib.parse.quote(name, safe=""),
+    } for name in filenames])
+
+
+@app.get("/fonts/<path:filename>")
+def serve_custom_font(filename):
+    if "\\" in filename or "/" in filename or not filename.lower().endswith(".ttf"):
+        abort(404)
+    font_dir = os.path.join(settings.BASE, "fonts")
+    return send_from_directory(font_dir, filename, mimetype="font/ttf", conditional=True, max_age=3600)
 
 
 @app.get("/images/<path:filename>")

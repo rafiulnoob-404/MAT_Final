@@ -18,13 +18,12 @@ from werkzeug.exceptions import HTTPException
 from tools import settings
 from tools.cards import CardService, create_blueprint as cards_blueprint
 from tools.health import create_blueprint as health_blueprint
-from pdf2md.web import create_blueprint as pdf_converter_blueprint
 from tools.ai import AIError, create_blueprint as ai_blueprint
 from tools.web import bp as web_blueprint
 from tools.questions import QuestionService, create_blueprint as questions_blueprint
 
 app = Flask(__name__)
-# Limit PDFs and JSON request bodies so an accidental/hostile huge upload cannot
+# Limit request bodies so an accidental/hostile huge payload cannot
 # consume unbounded memory or temporary disk space. Adjust via environment.
 try:
     app.config["MAX_CONTENT_LENGTH"] = max(1, int(os.environ.get("MAX_UPLOAD_MB", "32"))) * 1024 * 1024
@@ -240,33 +239,13 @@ def legacy_image(filename):
     abort(404)
 
 
-def repair_stored_text():
-    """Rewrite every stored question/card file with math glyphs corrected."""
-    from pdf2md.mathglyph import repair_markdown
-    changed, scanned = [], 0
-    with lock:
-        for kind, names in (("q", questions.list_names()), ("f", cards.filenames())):
-            for name in names:
-                scanned += 1
-                try:
-                    text = load(kind, name)
-                except Exception:
-                    continue
-                fixed = repair_markdown(text)
-                if fixed != text:
-                    save(kind, name, fixed)
-                    changed.append(name)
-        questions.clear_caches()
-    return {"scanned": scanned, "changed": changed}
-
-
 def save_new_question_file(name, text):
     """Create a file without replacing existing progress, then invalidate the index."""
     with lock:
         if settings.GH:
             if ("q", name) in dirty:
                 raise FileExistsError(name)
-            body = {"message": f"add {name} from PDF",
+            body = {"message": f"add question file {name}",
                     "content": base64.b64encode(text.encode("utf-8")).decode(),
                     "branch": settings.GH_BRANCH}
             try:
@@ -295,8 +274,7 @@ def save_new_question_file(name, text):
 
 app.register_blueprint(web_blueprint)
 app.register_blueprint(ai_blueprint(questions, lock))
-app.register_blueprint(pdf_converter_blueprint(save_new_question_file, repair_stored_text))
-app.register_blueprint(questions_blueprint(questions))
+app.register_blueprint(questions_blueprint(questions, save_new_question_file))
 app.register_blueprint(cards_blueprint(cards))
 app.register_blueprint(health_blueprint(
     github_enabled=settings.GH,

@@ -249,8 +249,42 @@ class QuestionService:
         self.summaries.clear()
 
 
-def create_blueprint(service):
+def create_blueprint(service, save_new=None):
     bp = Blueprint("questions", __name__)
+
+    @bp.get("/api/template")
+    def question_template():
+        return jsonify(template=TEMPLATE, example=TEMPLATE_EXAMPLE)
+
+    @bp.post("/api/question-file")
+    def create_question_file():
+        if not save_new:
+            return jsonify(error="Manual question-file creation is not available."), 501
+        body = request.get_json(silent=True)
+        body = body if isinstance(body, dict) else {}
+        name = body.get("name")
+        text = body.get("text")
+        if not isinstance(name, str) or not parse_name(name.strip()):
+            return jsonify(error="Invalid question filename. Use a name such as U_OFF_P_B_1.md."), 400
+        name = name.strip()
+        if not isinstance(text, str) or not text.strip():
+            return jsonify(error="Question text is empty. Start from the template."), 400
+        _, items = parse(text)
+        if not items:
+            return jsonify(error="No questions found. Use the template (### Q 1 ...)."), 400
+        for question in items:
+            if not any(line.strip() for line in question["stem"]):
+                return jsonify(error=f"Q{question['n']}: stem is empty."), 400
+            if not 2 <= len(question["opts"]) <= 4:
+                return jsonify(error=f"Q{question['n']}: provide 2 to 4 options."), 400
+            answer = ans_index(question)
+            if answer < 0 or answer >= len(question["opts"]):
+                return jsonify(error=f"Q{question['n']}: answer must match an option (A–D, 1–4, ক–ঘ, ১–৪, or exact option text)."), 400
+        try:
+            location = save_new(name, text if text.endswith("\n") else text + "\n")
+        except FileExistsError:
+            return jsonify(error=f"{name} already exists. Choose a different number; existing files are not overwritten."), 409
+        return jsonify(ok=True, filename=name, questions=len(items), location=location)
 
     @bp.get("/api/index")
     def api_index():

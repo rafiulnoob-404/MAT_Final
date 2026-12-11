@@ -572,38 +572,12 @@ function h2m(root){
 /* files (list is light; question bodies are paged in 25 at a time) */
 function filesUI(){
  const byFile={};IDX.forEach(q=>{(byFile[q.f]=byFile[q.f]||[]).push(q)});
- $('#fv').hidden=true;$('#pdf-view').hidden=true;$('#newq-view').hidden=true;$('#files-list').hidden=false;
+ $('#fv').hidden=true;$('#newq-view').hidden=true;$('#files-list').hidden=false;
  $('#fl').innerHTML=FILES.length?`<div class="file-list">`+FILES.map(f=>{
   const s=stats(byFile[f.f]||[]);
   return `<button type="button" class="card tile" data-f="${f.f}"><b class="file-name">${esc(fileLabel(f.f))}</b><span class="mut">${s.t} questions · ${s.a} done</span><div class="track"><i style="width:${pc(s.a,s.t)}%"></i></div></button>`;
- }).join('')+`</div>`:'<div class="mut">No question files yet. Add a PDF to get started.</div>';
+ }).join('')+`</div>`:'<div class="mut">No question files yet. Create one from the template to get started.</div>';
  $('#fl').querySelectorAll('.tile').forEach(b=>b.onclick=()=>openFile(b.dataset.f))}
-function pdfFilename(){
- const phase=$('#pdf-phase').value,model=phase==='MT';
- $('#pdf-subject-wrap').hidden=model;
- return [$('#pdf-co').value,$('#pdf-mode').value,phase,...(model?[]:[$('#pdf-subject').value]),$('#pdf-number').value].join('_')+'.md';
-}
-function updatePdfName(){$('#pdf-name').textContent=$('#pdf-number').value?fileLabel(pdfFilename()):'Choose a file number'}
-['pdf-co','pdf-mode','pdf-phase','pdf-subject','pdf-number'].forEach(id=>$('#'+id).addEventListener('input',updatePdfName));
-updatePdfName();
-$('#add-pdf').onclick=()=>{$('#files-list').hidden=true;$('#fv').hidden=true;$('#newq-view').hidden=true;$('#pdf-view').hidden=false;$('#pdf-result').hidden=true};
-$('#pdf-back').onclick=filesUI;
-$('#pdf-form').onsubmit=async e=>{
- e.preventDefault();const btn=$('#pdf-submit'),result=$('#pdf-result'),form=e.currentTarget;
- const data=new FormData(form);data.set('name',pdfFilename());
- btn.disabled=true;btn.textContent='Converting…';result.hidden=true;result.replaceChildren();
- try{
-  const response=await fetch('/api/pdf-convert',{method:'POST',body:data});
-  let d;try{d=await response.json()}catch(_){throw new Error(response.status===413?'The server rejected the upload because it is too large.':'Server error (HTTP '+response.status+').')}
-  if(!response.ok)throw new Error(response.status===409?`${fileLabel(data.get('name'))} already exists. Choose a different number.`:d.error||'Conversion failed.');
-  const title=document.createElement('strong');title.className='up';title.textContent=`Saved ${fileLabel(d.filename)} · ${d.questions} questions`;result.append(title);
-  const info=document.createElement('p');info.className='mut';info.textContent=`${d.kind.toUpperCase()} detected · Saved to ${d.location}`;result.append(info);
-  if(d.warnings.length){const details=document.createElement('details'),summary=document.createElement('summary'),ul=document.createElement('ul');summary.textContent=`${d.warnings.length} conversion warning(s) — review`;details.append(summary);d.warnings.forEach(w=>{const li=document.createElement('li');li.textContent=w;ul.append(li)});details.append(ul);result.append(details)}
-  form.reset();updatePdfName();markDirty();try{await loadIndex()}catch(_){const note=document.createElement('p');note.className='mut';note.textContent='Saved, but the file list could not be refreshed. Reload the page to see it.';result.append(note)}
- }catch(err){const msg=document.createElement('p');msg.className='dn';msg.textContent=err.message||String(err);result.append(msg)}
- finally{result.hidden=false;btn.disabled=false;btn.textContent='Convert & save'}
-};
-
 /* new question file (hand-written KaTeX Markdown from the template) */
 let TPL=null;
 async function getTemplate(){
@@ -619,7 +593,7 @@ function updateNqName(){$('#nq-name').textContent=$('#nq-number').value?fileLabe
 ['nq-co','nq-mode','nq-phase','nq-subject','nq-number'].forEach(id=>$('#'+id).addEventListener('input',updateNqName));
 updateNqName();
 $('#add-nq').onclick=async()=>{
- $('#files-list').hidden=true;$('#fv').hidden=true;$('#pdf-view').hidden=true;$('#newq-view').hidden=false;
+ $('#files-list').hidden=true;$('#fv').hidden=true;$('#newq-view').hidden=false;
  $('#nq-result').hidden=true;
  if(!$('#nq-text').value){const tpl=await getTemplate();$('#nq-text').value=tpl.template||''}
 };
@@ -660,7 +634,7 @@ function fileCard(q){
 }
 async function openFile(name){
  const items=IDX.filter(q=>q.f===name),s=stats(items);let offset=0;
- $('#files-list').hidden=true;$('#pdf-view').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
+ $('#files-list').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
  $('#fv').innerHTML=`<div class="file-head"><button class="btn" id="fb">← Files</button>
   <div class="file-info"><h3>${esc(fileLabel(name))}</h3><span class="mut">${s.t} questions · <span class="up">${s.c}</span> correct / <span class="dn">${s.i}</span> incorrect / <span class="sk">${s.s}</span> skipped</span></div>
   <button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice this file</button></div>
@@ -721,7 +695,7 @@ async function loadIndex(){
  if(!Array.isArray(d))throw d.error||'bad index';
  FILES=d;QC.clear();
  IDX=d.flatMap(f=>f.q.map(([n,c])=>({f:f.f,n,st:ST[c]||'',co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
- dash();fUI();stc();build();if(!$('#t-files').hidden && $('#pdf-view').hidden && $('#newq-view').hidden)filesUI()}
+ dash();fUI();stc();build();if(!$('#t-files').hidden && $('#newq-view').hidden)filesUI()}
 
 $('#go').onclick=build;
 const t0=localStorage.tab;

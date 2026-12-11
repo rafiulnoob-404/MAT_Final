@@ -1,7 +1,8 @@
 # MAT Final Practice Hub
 
-A Flask app for admission-test practice, Markdown flashcards, PDF imports and
-optional Gemini explanations.
+A Flask app for admission-test practice, KaTeX Markdown question files, flashcards
+and optional Gemini explanations. The web app does not import or expose the PDF
+converter; its source and optional dependencies are isolated for standalone use.
 
 ## Run locally
 
@@ -51,7 +52,7 @@ U_ON_MT_1.md
 
 GitHub storage is enabled only when both `GITHUB_TOKEN` and `DATA_REPO` are
 set. Existing question/card edits are written locally with an atomic replace
-or queued for background GitHub sync. PDF imports create a new file and never
+or queued for background GitHub sync. Manually created question files never
 overwrite an existing one.
 
 ## KaTeX Markdown questions
@@ -62,32 +63,9 @@ All questions, options and explanations use the `### Q N` / `## answer` /
 **New question file** to write and save one without overwriting existing
 progress. The full template, worked Bangla example and syntax guide are in
 [`docs/QUESTION_TEMPLATE.md`](docs/QUESTION_TEMPLATE.md); the copyable blank
-file is [`question_template.md`](question_template.md). PDF imports and math
-glyph repair also convert extracted Unicode/plain math to KaTeX Markdown.
-
-## PDF imports
-
-In **Files → Add PDF**, select a Retina LMS result with `Question N`,
-`Your answer:` and `Correct answer:`, or an Udvash result using a
-SutonnyMJ/Bijoy font with `Question N` and `Solution:`. Udvash options may be
-vertical or arranged in two or four columns. Retina's `Q1.` layout and other
-layouts are not supported. Select the file details and optionally keep the
-answer status; imported questions are renumbered from 1. When statuses are
-kept, select **All questions** or practise from Files to revisit attempted
-questions (the default status filter is Unattempted).
-
-Raster figures imported from PDFs are embedded in Markdown and appear in explanations. Legacy Markdown links such as `![sol](images/Final_Model_Test_Live_Exam_05/q100_sol1.png)` are also supported. Store those assets under `questions/images/` locally, or under `<DATA_PATH>/images/` on `DATA_BRANCH` (the default data path is `questions/`). Keep the existing directory and filenames; the app serves them at `/images/...` without renaming.
-Review figure placement, vector-only formulas, mixed Bengali/English words and
-any conversion warnings against the PDF. Bijoy and Latin text can be ambiguous,
-and embedded figures can make files large.
-
-The standalone converter preserves source numbers and statuses by default:
-
-```bash
-python -m pdf2md.converter input.pdf -o output.md --assets assets
-python -m pdf2md.converter input.pdf --renumber
-python -m pdf2md.converter --help
-```
+file is [`question_template.md`](question_template.md). Legacy image links such as
+`![sol](images/Final_Model_Test_Live_Exam_05/q100_sol1.png)` is served from
+`questions/images/` locally or `<DATA_PATH>/images/` on the data branch.
 
 ## Configuration
 
@@ -110,18 +88,20 @@ python -m pdf2md.converter --help
 ```text
 app.py          Flask entry point and storage wiring
 tools/          Questions, cards, AI, configuration and routes
-pdf2md/         PDF converter and upload route
+pdf2md/         Standalone PDF conversion utilities (not registered in app.py)
 static/         Browser JavaScript and styles
 templates/      HTML interface
 tests/          Automated tests
 ```
 
-After installing the requirements, run:
+To run the full test suite (including the standalone converter tests), install
+its optional dependencies and run:
 
 ```bash
-python -m unittest discover -s tests -v
+pip install -r requirements-converter.txt
+python -m unittest discover -v
 ```
 
 Main endpoints include `/api/index`, `/api/questions`, `/api/file/<name>`,
-`/api/status`, `/api/cards`, `/api/pdf-convert`, `/api/ai/*`, `/api/sync`
+`/api/status`, `/api/cards`, `/api/template`, `/api/question-file`, `/api/ai/*`, `/api/sync`
 and `/healthz`.

@@ -7,7 +7,6 @@ from flask import Flask
 
 from tools.questions import (TEMPLATE, TEMPLATE_EXAMPLE, QuestionService, create_blueprint,
                              name_key, parse, parse_name, serialize)
-from pdf2md.web import create_blueprint as pdf_blueprint
 
 
 QUESTION = """### Q 1
@@ -57,16 +56,23 @@ class KaTeXQuestionTemplateTests(unittest.TestCase):
             saved[name] = text
             return "test storage"
 
+        service = QuestionService(
+            load=lambda name: saved.get(name, ""),
+            save=lambda name, text: saved.__setitem__(name, text),
+            list_names=lambda: list(saved),
+            lock=threading.RLock(),
+        )
         app = Flask(__name__)
-        app.register_blueprint(pdf_blueprint(save_new=save_new))
+        app.register_blueprint(create_blueprint(service, save_new))
         client = app.test_client()
         response = client.get("/api/template")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["template"], TEMPLATE)
         response = client.post("/api/question-file", json={
-            "name": "U_OFF_P_B_1.md", "text": TEMPLATE_EXAMPLE,
+            "name": "U_OFF_P_B_1.md", "text": TEMPLATE_EXAMPLE.rstrip("\n"),
         })
         self.assertEqual(response.status_code, 200, response.get_json())
+        self.assertTrue(saved["U_OFF_P_B_1.md"].endswith("\n"))
         self.assertIn(r"$\dfrac{\pi}{4}$", saved["U_OFF_P_B_1.md"])
         duplicate = client.post("/api/question-file", json={
             "name": "U_OFF_P_B_1.md", "text": TEMPLATE_EXAMPLE,

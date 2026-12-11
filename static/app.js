@@ -658,7 +658,7 @@ async function openFile(name){
   moreButton.disabled=true;
   try{
    const data=await getJSON(`/api/file/${encodeURIComponent(name)}?offset=${offset}&limit=25`);
-   if(!response.ok||!Array.isArray(data.items))throw data.error||'load failed';
+   if(!Array.isArray(data.items))throw data.error||'load failed';
    if(!list.isConnected)return;
    const block=document.createElement('div');block.innerHTML=data.items.map(fileCard).join('');math(block);list.append(...block.childNodes);
    offset+=data.items.length;moreButton.hidden=offset>=data.total;

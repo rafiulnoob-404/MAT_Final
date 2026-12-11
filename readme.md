@@ -54,6 +54,17 @@ set. Existing question/card edits are written locally with an atomic replace
 or queued for background GitHub sync. PDF imports create a new file and never
 overwrite an existing one.
 
+## KaTeX Markdown questions
+
+All questions, options and explanations use the `### Q N` / `## answer` /
+`## explanation` / `## status` format with KaTeX math (`$...$` inline and
+`$$...$$` display). In **Files**, use **Template** to view/copy the format or
+**New question file** to write and save one without overwriting existing
+progress. The full template, worked Bangla example and syntax guide are in
+[`docs/QUESTION_TEMPLATE.md`](docs/QUESTION_TEMPLATE.md); the copyable blank
+file is [`question_template.md`](question_template.md). PDF imports and math
+glyph repair also convert extracted Unicode/plain math to KaTeX Markdown.
+
 ## PDF imports
 
 In **Files → Add PDF**, select a Retina LMS result with `Question N`,

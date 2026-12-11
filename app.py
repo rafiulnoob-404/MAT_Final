@@ -21,6 +21,12 @@ from tools.web import bp as web_blueprint
 from tools.questions import QuestionService, create_blueprint as questions_blueprint
 
 app = Flask(__name__)
+# Limit PDFs and JSON request bodies so an accidental/hostile huge upload cannot
+# consume unbounded memory or temporary disk space. Adjust via environment.
+try:
+    app.config["MAX_CONTENT_LENGTH"] = max(1, int(os.environ.get("MAX_UPLOAD_MB", "32"))) * 1024 * 1024
+except ValueError:
+    app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024
 
 if bool(settings.GH_TOKEN) != bool(settings.GH_REPO):
     print("[config] set BOTH GITHUB_TOKEN and DATA_REPO to enable GitHub storage", flush=True)
@@ -174,6 +180,9 @@ def on_ai_error(error):
 @app.errorhandler(Exception)
 def on_error(error):
     if isinstance(error, HTTPException):
+        if error.code == 413:
+            limit_mb = max(1, int(app.config["MAX_CONTENT_LENGTH"] / (1024 * 1024)))
+            return jsonify(error=f"Upload too large. Maximum request size is {limit_mb} MB."), 413
         return error
     print(f"[error] {request.path}: {error!r}", flush=True)
     return jsonify(error=str(error)), 500

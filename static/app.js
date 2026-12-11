@@ -43,10 +43,15 @@ function md(s,inline,br){
  s=(s||'').replace(/\\\\(?=[a-zA-Z]{2,}|[()\[\]])/g,'\\');
  s=s.replace(/&lt;(\/?)(u|ins|mark)&gt;/gi,'<$1$2>');
  const ph=[];
- s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g,m=>(ph.push(m.replace(/\\+_/g,'_')),'@@'+(ph.length-1)+'@@'));
+ s=s.replace(/(?<!\\)\$\$[\s\S]+?(?<!\\)\$\$|(?<!\\)\$[^$\n]+?(?<!\\)\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g,m=>(ph.push(m),'@@'+(ph.length-1)+'@@'));
  s=inline?marked.parseInline(s,{breaks:!!br}):marked.parse(s,{breaks:!!br});
- return s.replace(/@@(\d+)@@/g,(_,i)=>ph[i])}
-const math=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+ s=s.replace(/@@(\d+)@@/g,(_,i)=>ph[i]);
+ // Treat all stored/AI/user Markdown as untrusted HTML. DOMPurify retains
+ // safe Markdown output while dropping scripts, event handlers and unsafe URLs.
+ if(window.DOMPurify)return DOMPurify.sanitize(s,{USE_PROFILES:{html:true},ADD_TAGS:['u','mark']});
+ // Fail closed if the sanitizer CDN cannot load: show escaped content, never raw HTML.
+ const box=document.createElement('div');box.textContent=s;return box.innerHTML}
+const math=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore',trust:false})}catch(e){}};
 
 /* tabs */
 function tab(t){
@@ -529,6 +534,13 @@ function h2m(root){
  function node(n){
   if(n.nodeType===3)return n.textContent.replace(/\u00a0/g,' ');
   if(n.nodeType!==1)return'';
+  // KaTeX-rendered math (e.g. after AI format): recover the LaTeX source
+  // from the annotation so $...$ / $$...$$ survives a save round-trip.
+  if(n.classList&&(n.classList.contains('katex')||n.classList.contains('katex-display'))){
+   const ann=n.querySelector('annotation');
+   const tex=ann?ann.textContent.trim():'';
+   if(tex)return n.classList.contains('katex-display')?'$$'+tex+'$$':'$'+tex+'$';
+   return''}
   const t=n.tagName.toLowerCase();
   switch(t){
    case'b':case'strong':return underlined(n,wrap(kids(n),'**'));
@@ -538,6 +550,8 @@ function h2m(root){
    case'mark':return underlined(n,'<mark>'+kids(n)+'</mark>');
    case'pre':return'\n\n```\n'+n.textContent.replace(/\u00a0/g,' ').trimEnd()+'\n```\n\n';
    case'code':return'`'+kids(n)+'`';
+   case'img':return '!['+(n.alt||'')+']('+(n.src||'')+')';
+   case'a':return '['+kids(n)+']('+(n.href||'')+')';
    case'br':return'\n';
    case'h1':case'h2':case'h3':case'h4':case'h5':case'h6':return'\n\n'+'#'.repeat(+t[1])+' '+kids(n).trim()+'\n\n';
    case'blockquote':{
@@ -558,7 +572,7 @@ function h2m(root){
 /* files (list is light; question bodies are paged in 25 at a time) */
 function filesUI(){
  const byFile={};IDX.forEach(q=>{(byFile[q.f]=byFile[q.f]||[]).push(q)});
- $('#fv').hidden=true;$('#pdf-view').hidden=true;$('#files-list').hidden=false;
+ $('#fv').hidden=true;$('#pdf-view').hidden=true;$('#newq-view').hidden=true;$('#files-list').hidden=false;
  $('#fl').innerHTML=FILES.length?`<div class="file-list">`+FILES.map(f=>{
   const s=stats(byFile[f.f]||[]);
   return `<button type="button" class="card tile" data-f="${f.f}"><b class="file-name">${esc(fileLabel(f.f))}</b><span class="mut">${s.t} questions · ${s.a} done</span><div class="track"><i style="width:${pc(s.a,s.t)}%"></i></div></button>`;
@@ -572,7 +586,7 @@ function pdfFilename(){
 function updatePdfName(){$('#pdf-name').textContent=$('#pdf-number').value?fileLabel(pdfFilename()):'Choose a file number'}
 ['pdf-co','pdf-mode','pdf-phase','pdf-subject','pdf-number'].forEach(id=>$('#'+id).addEventListener('input',updatePdfName));
 updatePdfName();
-$('#add-pdf').onclick=()=>{$('#files-list').hidden=true;$('#fv').hidden=true;$('#pdf-view').hidden=false;$('#pdf-result').hidden=true};
+$('#add-pdf').onclick=()=>{$('#files-list').hidden=true;$('#fv').hidden=true;$('#newq-view').hidden=true;$('#pdf-view').hidden=false;$('#pdf-result').hidden=true};
 $('#pdf-back').onclick=filesUI;
 $('#pdf-form').onsubmit=async e=>{
  e.preventDefault();const btn=$('#pdf-submit'),result=$('#pdf-result'),form=e.currentTarget;
@@ -590,6 +604,53 @@ $('#pdf-form').onsubmit=async e=>{
  finally{result.hidden=false;btn.disabled=false;btn.textContent='Convert & save'}
 };
 
+/* new question file (hand-written KaTeX Markdown from the template) */
+let TPL=null;
+async function getTemplate(){
+ if(TPL)return TPL;
+ try{TPL=await (await fetch('/api/template')).json()}catch(e){TPL={template:'',example:''}}
+ return TPL}
+function nqFilename(){
+ const phase=$('#nq-phase').value,model=phase==='MT';
+ $('#nq-subject-wrap').hidden=model;
+ return [$('#nq-co').value,$('#nq-mode').value,phase,...(model?[]:[$('#nq-subject').value]),$('#nq-number').value].join('_')+'.md';
+}
+function updateNqName(){$('#nq-name').textContent=$('#nq-number').value?fileLabel(nqFilename()):'Choose a file number'}
+['nq-co','nq-mode','nq-phase','nq-subject','nq-number'].forEach(id=>$('#'+id).addEventListener('input',updateNqName));
+updateNqName();
+$('#add-nq').onclick=async()=>{
+ $('#files-list').hidden=true;$('#fv').hidden=true;$('#pdf-view').hidden=true;$('#newq-view').hidden=false;
+ $('#nq-result').hidden=true;
+ if(!$('#nq-text').value){const tpl=await getTemplate();$('#nq-text').value=tpl.template||''}
+};
+$('#nq-back').onclick=filesUI;
+$('#nq-form').onsubmit=async e=>{
+ e.preventDefault();const btn=$('#nq-submit'),result=$('#nq-result');
+ const name=nqFilename(),text=$('#nq-text').value;
+ btn.disabled=true;btn.textContent='Saving…';result.hidden=true;result.replaceChildren();
+ try{
+  const d=await post('/api/question-file',{name,text});
+  const title=document.createElement('strong');title.className='up';title.textContent=`Saved ${fileLabel(d.filename)} · ${d.questions} questions`;result.append(title);
+  const info=document.createElement('p');info.className='mut';info.textContent=`Saved to ${d.location}`;result.append(info);
+  markDirty();try{await loadIndex()}catch(_){const note=document.createElement('p');note.className='mut';note.textContent='Saved, but the file list could not be refreshed. Reload the page to see it.';result.append(note)}
+ }catch(err){const msg=document.createElement('p');msg.className='dn';msg.textContent=err.message||String(err);result.append(msg)}
+ finally{result.hidden=false;btn.disabled=false;btn.textContent='Save file'}
+};
+
+/* question template viewer (rendered example + raw Markdown) */
+$('#tpl-btn').onclick=async()=>{
+ const tpl=await getTemplate();
+ $('#tpl-render').innerHTML=md(tpl.example||'',0,1);
+ math($('#tpl-render'));
+ $('#tpl-raw').textContent=tpl.template||'';
+ $('#tpl').hidden=false;
+};
+$('#tpl-close').onclick=()=>{$('#tpl').hidden=true};
+$('#tpl-copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#tpl-raw').textContent);toast('Template copied',1)}
+ catch(e){toast('Copy failed: '+e)}
+};
+
 function fileCard(q){
  return `<div class="card q"><div class="qh"><span>Q${q.n}</span><span class="${sc(q.st)}">${q.st||'new'}</span></div>
   <div class="stem">${md(q.stem)}</div>
@@ -599,7 +660,7 @@ function fileCard(q){
 }
 async function openFile(name){
  const items=IDX.filter(q=>q.f===name),s=stats(items);let offset=0;
- $('#files-list').hidden=true;$('#pdf-view').hidden=true;$('#fv').hidden=false;
+ $('#files-list').hidden=true;$('#pdf-view').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
  $('#fv').innerHTML=`<div class="file-head"><button class="btn" id="fb">← Files</button>
   <div class="file-info"><h3>${esc(fileLabel(name))}</h3><span class="mut">${s.t} questions · <span class="up">${s.c}</span> correct / <span class="dn">${s.i}</span> incorrect / <span class="sk">${s.s}</span> skipped</span></div>
   <button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice this file</button></div>
@@ -660,7 +721,7 @@ async function loadIndex(){
  if(!Array.isArray(d))throw d.error||'bad index';
  FILES=d;QC.clear();
  IDX=d.flatMap(f=>f.q.map(([n,c])=>({f:f.f,n,st:ST[c]||'',co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
- dash();fUI();stc();build();if(!$('#t-files').hidden && $('#pdf-view').hidden)filesUI()}
+ dash();fUI();stc();build();if(!$('#t-files').hidden && $('#pdf-view').hidden && $('#newq-view').hidden)filesUI()}
 
 $('#go').onclick=build;
 const t0=localStorage.tab;
@@ -670,7 +731,15 @@ loadIndex().catch(e=>toast('Load failed: '+e));
 
 /* rotating taglines: type one, hold, erase, next, forever */
 (()=>{const el=document.getElementById('app-tag');if(!el)return;
- const T=['a web for practicing mat questions','UNMESH, RETINA mcqs','10k+ solved'];
+ const T=[
+  'a web for practicing MAT questions','UNMESH · RETINA MCQs','10k+ solved',
+  'Practice. Review. Repeat.','One question at a time.','Make every practice count.',
+  'Your next mock starts here.','Build confidence, one MCQ at a time.',
+  'From questions to understanding.','Small steps. Stronger scores.',
+  'Study smarter, one session at a time.','Keep learning. Keep improving.',
+  'KaTeX math, clearer concepts.','Every attempt is progress.',
+  'Ready when you are.','Learn a little. Improve a lot.'
+ ];
  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const cur=document.createElement('span');cur.className='cursor';
  let i=0,n=0,dir=1;

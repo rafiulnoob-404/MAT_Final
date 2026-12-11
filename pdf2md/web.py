@@ -3,7 +3,7 @@ import tempfile
 from pathlib import Path
 
 from flask import Blueprint, jsonify, request
-from tools.questions import parse, parse_name
+from tools.questions import TEMPLATE, TEMPLATE_EXAMPLE, ans_index, parse, parse_name
 from pdf2md.converter import convert_document
 from pdf2md.mathglyph import repair_markdown
 
@@ -20,6 +20,38 @@ def create_blueprint(save_new, repair_existing=None):
         if not repair_existing:
             return jsonify(error="Repair is not available."), 501
         return jsonify(ok=True, **repair_existing())
+
+    @bp.get("/api/template")
+    def get_template():
+        """Return the canonical KaTeX Markdown question template."""
+        return jsonify(template=TEMPLATE, example=TEMPLATE_EXAMPLE)
+
+    @bp.post("/api/question-file")
+    def question_file():
+        """Create a question file by hand from the template (no overwrite)."""
+        body = request.get_json(silent=True) or {}
+        name = (body.get("name") or "").strip()
+        text = body.get("text") or ""
+        if not parse_name(name):
+            return jsonify(error="Invalid question filename. Use a name such as U_OFF_P_B_1.md."), 400
+        if not text.strip():
+            return jsonify(error="Question text is empty. Start from the template."), 400
+        _, questions = parse(text)
+        if not questions:
+            return jsonify(error="No questions found. Use the template (### Q 1 ...)."), 400
+        for question in questions:
+            if not any(line.strip() for line in question["stem"]):
+                return jsonify(error=f"Q{question['n']}: stem is empty."), 400
+            if not 2 <= len(question["opts"]) <= 4:
+                return jsonify(error=f"Q{question['n']}: provide 2 to 4 options."), 400
+            answer_index = ans_index(question)
+            if answer_index < 0 or answer_index >= len(question["opts"]):
+                return jsonify(error=f"Q{question['n']}: answer must match an option (A–D, 1–4, ক–ঘ, ১–৪, or exact option text)."), 400
+        try:
+            location = save_new(name, text if text.endswith("\n") else text + "\n")
+        except FileExistsError:
+            return jsonify(error=f"{name} already exists. Choose a different number; existing files are not overwritten."), 409
+        return jsonify(ok=True, filename=name, questions=len(questions), location=location)
 
     @bp.post("/api/pdf-convert")
     def pdf_convert():

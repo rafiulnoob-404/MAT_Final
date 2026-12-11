@@ -174,3 +174,10 @@ RD(I)-188; বাংলাদেশের জিডিপিতে সবচে�
 <!-- color: #fff3a3 -->
 
 Is-650; (7.18-স্পর্শ কোণ,অনু-18); 1. যেসব তরলের ঘনত্ব কঠিনের ঘনত্ব অপেক্ষা বেশি সেসব তরল কঠিনকে ভেজায় না, সেক্ষেত্রে স্পর্শকোণ $> 90^\circ$ ; 2. যেসব তরলের ঘনত্ব কঠিনের ঘনত্ব অপেক্ষা কম সেসব তরল কঠিনকে ভেজায়, সেক্ষেত্রে স্পর্শকোণ $< 90^\circ$ ।
+
+### Card 111
+<!-- color: #ffd6e0 -->
+
+Identify the correct part of speech of the word “more”: "The more you practise grammar, the better you perform." — Adverb
+
+RD(I)-71; যত... তত... (The... the...) গঠনমালায় তুলনামূলক ডিগ্রির পূর্বে ব্যবহৃত 'the' একটি Instrumental Adverb হিসেবে কাজ করে।

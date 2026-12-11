@@ -1,12 +1,9 @@
 # MAT Final Practice Hub
 
-A Flask app for admission-test practice, KaTeX Markdown question files, flashcards
-and optional Gemini explanations. The web app does not import or expose the PDF
-converter; its source and optional dependencies are isolated for standalone use.
+A Flask app for admission-test practice with question files, KaTeX Markdown,
+flashcards, optional Gemini AI, local TTF fonts, and optional GitHub-backed data.
 
-## Run locally
-
-Python 3.10 or later is required.
+## Run
 
 ```bash
 python -m venv .venv
@@ -15,61 +12,67 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>. The browser loads Marked, KaTeX and the built-in fonts from
-CDNs; an internet connection is needed for those resources. To add local fonts,
-place `.ttf` files in the root `fonts/` folder and refresh the app; they appear
-under **Settings → Font** and can be applied across the interface.
+Open <http://127.0.0.1:5000>. Marked, KaTeX, and built-in Google fonts load
+from CDNs, so the browser needs internet access for those resources. The app
+has no built-in authentication; protect it before public deployment. Use one
+Gunicorn worker with GitHub-backed storage because cache and sync state are
+process-local.
 
-For deployment use `gunicorn app:app`. The app has no built-in authentication,
-so protect it before exposing it publicly. Use one Gunicorn worker with
-GitHub-backed storage because the cache and sync queue are process-local.
+## Questions and files
 
-## Using the app
+Question files use this layout:
 
-- **Questions:** filters are below the current question. The phase choices are
-  Paper Final (P), Subject Final (S), Model Test (MT), and All. By default, All
-  includes finals and model tests, with unattempted questions selected. A
-  subject filter excludes model tests because they contain multiple subjects.
-- **Files:** entries show the full coaching, mode, phase and subject names.
-  Open a file to practise the whole file or an individual question. File
-  practice includes attempted questions; shuffle and filters stay scoped to
-  that file until **Clear file filter** or a dashboard subject is selected.
-- **Cards:** flashcards are shown in one column. The editor's underline button
-  and `<u>...</u>` / `<ins>...</ins>` formatting are supported in cards and
-  question text.
-- **AI:** configure Gemini on the server to generate or edit explanations and
-  format cards. Usage counters are in memory and reset on restart.
+```markdown
+### Q 1
 
-## Storage
+Question stem; math uses KaTeX, e.g. $x^{2}$ or $\frac{1}{2}$.
 
-By default, question files are stored in `questions/` and subject-wise cards
-in `flashcard/`. The filenames on disk or GitHub remain unchanged; only their
-labels in the app are expanded. Question names use these patterns:
+* Option A
 
-```text
-U_OFF_P_B_3.md
-R_ON_S_GK_2.md
-U_ON_MT_1.md
+* Option B
+
+* Option C
+
+* Option D
+
+## answer
+
+C
+
+## explanation
+
+Explanation with $...$ inline or $$...$$ display math.
+
+## status
 ```
 
-GitHub storage is enabled only when both `GITHUB_TOKEN` and `DATA_REPO` are
-set. Existing question/card edits are written locally with an atomic replace
-or queued for background GitHub sync. Manually created question files never
-overwrite an existing one.
+Use **Files → Template** to view/copy the template, or **New question file**
+to create a Markdown file. Existing files are not overwritten. Full blank
+example: [`question_template.md`](question_template.md).
 
-## KaTeX Markdown questions
+File names are `[Coaching]_[Mode]_[Phase]_[Subject]_[Number].md`, for example
+`U_OFF_P_B_3.md` (UNMESH/MAP, Offline, Paper Final, Biology, file 3) or
+`U_ON_MT_1.md` (UNMESH/MAP, Online, Model Test, file 1).
 
-All questions, options and explanations use the `### Q N` / `## answer` /
-`## explanation` / `## status` format with KaTeX math (`$...$` inline and
-`$$...$$` display). In **Files**, use **Template** to view/copy the format or
-**New question file** to write and save one without overwriting existing
-progress. The full template, worked Bangla example and syntax guide are in
-[`docs/QUESTION_TEMPLATE.md`](docs/QUESTION_TEMPLATE.md); the copyable blank
-file is [`question_template.md`](question_template.md). Legacy image links such as
-`![sol](images/Final_Model_Test_Live_Exam_05/q100_sol1.png)` is served from
-`questions/images/` locally or `<DATA_PATH>/images/` on the data branch.
+## Flashcards, AI and fonts
 
-## Configuration
+- Flashcards are subject-wise Markdown files; KaTeX works in card content.
+- AI can generate/edit question explanations and format cards. Formatting
+  policies are sent through Gemini's `systemInstruction` field.
+- Put `.ttf` files in `fonts/`, then refresh the app. They appear under
+  **Settings → Font** and can be applied to the interface. The selected font
+  is saved in browser settings.
+
+Legacy image links like
+`![sol](images/Final_Model_Test_Live_Exam_05/q100_sol1.png)` load from
+`questions/images/` in local storage or `<DATA_PATH>/images/` on the configured
+data branch. The app does not rename image files.
+
+## Storage and configuration
+
+By default, questions live in `questions/` and cards in `flashcard/`. GitHub
+storage is enabled when both `GITHUB_TOKEN` and `DATA_REPO` are set. Existing
+edits sync in the background; question creation never overwrites a file.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -78,32 +81,14 @@ file is [`question_template.md`](question_template.md). Legacy image links such 
 | `GITHUB_TOKEN` | empty | GitHub storage token |
 | `DATA_REPO` | empty | Repository in `owner/repo` form |
 | `DATA_BRANCH` | `data` | GitHub data branch |
-| `DATA_PATH` | `questions` | Question directory in the repository |
-| `DATA_FC_PATH` | `flashcard` | Card directory in the repository |
+| `DATA_PATH` | `questions` | Question directory in repository |
+| `DATA_FC_PATH` | `flashcard` | Flashcard directory in repository |
 | `SYNC_SECS` | `60` | Background sync interval |
 | `GEMINI_API_KEY` | empty | Server-side Gemini API key |
 | `GEMINI_MODEL` | `gemini-flash-lite-latest` | Gemini model |
+| `MAX_UPLOAD_MB` | `32` | Maximum API request size |
 | `PORT` | `5000` | Flask server port |
 
-## Project layout and tests
-
-```text
-app.py          Flask entry point and storage wiring
-tools/          Questions, cards, AI, configuration and routes
-pdf2md/         Standalone PDF conversion utilities (not registered in app.py)
-static/         Browser JavaScript and styles
-templates/      HTML interface
-tests/          Automated tests
-```
-
-To run the full test suite (including the standalone converter tests), install
-its optional dependencies and run:
-
-```bash
-pip install -r requirements-converter.txt
-python -m unittest discover -v
-```
-
-Main endpoints include `/api/index`, `/api/questions`, `/api/file/<name>`,
-`/api/status`, `/api/cards`, `/api/template`, `/api/question-file`, `/api/ai/*`, `/api/sync`
-and `/healthz`.
+The app exposes question/index/status, flashcard, template, AI, health, sync,
+font, and legacy image endpoints. PDF conversion and its optional dependencies
+are not part of this app.

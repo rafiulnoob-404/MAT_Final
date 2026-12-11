@@ -1,5 +1,0 @@
-# Optional standalone PDF-to-Markdown converter dependencies.
-# The Flask practice app does not import this utility.
--r requirements.txt
-PyMuPDF>=1.24.3
-ansibangla>=1.0.10

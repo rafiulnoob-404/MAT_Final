@@ -76,8 +76,8 @@ answer status; imported questions are renumbered from 1. When statuses are
 kept, select **All questions** or practise from Files to revisit attempted
 questions (the default status filter is Unattempted).
 
-Raster figures are embedded in the Markdown and appear in explanations.
-Review their placement, vector-only formulas, mixed Bengali/English words and
+Raster figures imported from PDFs are embedded in Markdown and appear in explanations. Legacy Markdown links such as `![sol](images/Final_Model_Test_Live_Exam_05/q100_sol1.png)` are also supported. Store those assets under `questions/images/` locally, or under `<DATA_PATH>/images/` on `DATA_BRANCH` (the default data path is `questions/`). Keep the existing directory and filenames; the app serves them at `/images/...` without renaming.
+Review figure placement, vector-only formulas, mixed Bengali/English words and
 any conversion warnings against the PDF. Bijoy and Latin text can be ambiguous,
 and embedded figures can make files large.
 

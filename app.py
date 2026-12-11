@@ -2,14 +2,17 @@
 
 import atexit
 import base64
+import io
 import json
+import mimetypes
 import os
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
-from flask import Flask, jsonify, request
+from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 from werkzeug.exceptions import HTTPException
 
 from tools import settings
@@ -186,6 +189,55 @@ def on_error(error):
         return error
     print(f"[error] {request.path}: {error!r}", flush=True)
     return jsonify(error=str(error)), 500
+
+
+@app.get("/images/<path:filename>")
+def legacy_image(filename):
+    """Serve legacy Markdown image links such as images/Medical_Final.../q1.png.
+
+    Images may live in the app's local images/ tree or in the configured data
+    repository's data branch. Restrict to raster formats and the images path.
+    """
+    parts = filename.split("/")
+    if (not filename or "\\" in filename or any(part in {"", ".", ".."} for part in parts)
+            or os.path.splitext(filename)[1].lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}):
+        abort(404)
+
+    for root in (os.path.join(settings.BASE, "images"), os.path.join(settings.QDIR, "images")):
+        path = os.path.join(root, *parts)
+        if os.path.isfile(path):
+            return send_from_directory(root, filename, conditional=True, max_age=3600)
+
+    if settings.GH:
+        candidates = [f"images/{filename}"]
+        if settings.GH_PATH:
+            candidates.append(f"{settings.GH_PATH}/images/{filename}")
+        for content_path in candidates:
+            escaped = "/".join(urllib.parse.quote(part, safe="") for part in content_path.split("/"))
+            url = (f"https://api.github.com/repos/{settings.GH_REPO}/contents/{escaped}"
+                   f"?ref={urllib.parse.quote(settings.GH_BRANCH, safe='')}")
+            req = urllib.request.Request(url, headers={
+                "Authorization": f"Bearer {settings.GH_TOKEN}",
+                "Accept": "application/vnd.github.raw+json",
+                "User-Agent": "practice-hub",
+            })
+            try:
+                with urllib.request.urlopen(req, timeout=20) as response:
+                    data = response.read(16 * 1024 * 1024 + 1)
+                    if len(data) > 16 * 1024 * 1024:
+                        return jsonify(error="Image is too large (max 16 MB)."), 413
+                    mime = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+                    return send_file(io.BytesIO(data), mimetype=mime, download_name=os.path.basename(filename),
+                                     conditional=True, max_age=3600)
+            except urllib.error.HTTPError as error:
+                if error.code == 404:
+                    continue
+                app.logger.warning("Image fetch failed for %s: HTTP %s", content_path, error.code)
+                abort(502)
+            except (urllib.error.URLError, OSError) as error:
+                app.logger.warning("Image fetch failed for %s: %s", content_path, error)
+                abort(502)
+    abort(404)
 
 
 def repair_stored_text():

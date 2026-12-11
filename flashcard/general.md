@@ -141,21 +141,24 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 ### Card 96
 <!-- color: #fff3a3 -->
 
-RD(II)173; ১৯৪৮ সালে World Medical Association (WMA) কর্তৃক জেনেভা ঘোষণা গৃহীত হয়।
+**জেনেভা ঘোষণা (Declaration of Geneva)**
+
+- **গ্রহণের সাল:** ১৯৪৮ সালে ওয়ার্ল্ড মেডিকেল অ্যাসোসিয়েশন (World Medical Association - WMA) কর্তৃক <mark>জেনেভা ঘোষণা</mark> (Declaration of Geneva) গৃহীত হয়।
 
 ### Card 98
 <!-- color: #d4f5dd -->
 
-Aj-134; (অ্যামাইটোসিস কোষ বিভাজন) ; কোনো প্রকার জটিলতা ছাড়াই অ্যামাইটোসিস প্রক্রিয়ায় সরাসরি মাতৃকোষের বিভাজন ঘটে। এক্ষেত্রে কোষের নিউক্লিওবস্তু ক্রমশ লম্বা হয়ে ডাম্বেল আকৃতি ধারণ করে।
+**অ্যামাইটোসিস কোষ বিভাজন (Amitosis Cell Division)**
+
+- **সংজ্ঞা**: কোনো প্রকার জটিলতা ছাড়াই <mark>অ্যামাইটোসিস (Amitosis)</mark> প্রক্রিয়ায় সরাসরি মাতৃকোষের বিভাজন ঘটে।
+- **নিউক্লিয়াসের পরিবর্তন**: এক্ষেত্রে কোষের নিউক্লিওবস্তু ক্রমশ লম্বা হয়ে <mark>ডাম্বেল (Dumbbell)</mark> আকৃতি ধারণ করে।
 
 ### Card 99
 <!-- color: #d6e8ff -->
 
 **জারক ও বিজারক উভয় হিসেবে কাজ করার রাসায়নিক পদার্থসমূহ**
 
-- **প্রশ্ন:** নিচের কোনটি জারক (Oxidizing agent) ও বিজারক (Reducing agent) উভয় হিসেবে কাজ করে? — $\text{SO}_2$
-- **জারক ও বিজারক উভয় হিসেবে কাজ করে এমন পদার্থসমূহ:**
-  - **সালফার ডাইঅক্সাইড:** <mark>$\text{SO}_2$</mark>
-  - **হাইড্রোজেন পারক্সাইড:** <mark>$\text{H}_2\text{O}_2$</mark>
-  - **ওজোন:** <mark>$\text{O}_3$</mark>
-  - **ফেরাস আয়ন:** <mark>$\text{Fe}^{2+}$</mark>
+- **সালফার ডাইঅক্সাইড (Sulfur dioxide):** <mark>$\text{SO}_2$</mark>
+- **হাইড্রোজেন পারক্সাইড (Hydrogen peroxide):** <mark>$\text{H}_2\text{O}_2$</mark>
+- **ওজোন (Ozone):** <mark>$\text{O}_3$</mark>
+- **ফেরাস আয়ন (Ferrous ion):** <mark>$\text{Fe}^{2+}$</mark>

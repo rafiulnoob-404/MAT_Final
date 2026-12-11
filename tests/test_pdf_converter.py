@@ -625,53 +625,11 @@ class PdfWebTests(unittest.TestCase):
         self.assertEqual(preview.status_code, 200)
         self.assertEqual(IMAGE_URI.search(preview.json["preview"]).group(0), original_uri)
 
-    def test_full_app_github_save_uses_self_contained_markdown(self):
-        # Exercise GitHub-backed wiring without making network requests.
-        with patch.dict(os.environ, {"GITHUB_TOKEN": "", "DATA_REPO": ""}):
-            import app as main
-        pdf = retina_pdf(self.root / "github.pdf", figure=figure_png((220, 0, 0)))
-        with patch.object(main.settings, "GH", True), patch.object(main.settings, "GH_BRANCH", "data-test"), \
-                patch.object(main.settings, "GH_PATH", "exam-data"), \
-                patch.dict(main.GHP, {"q": "exam-data"}), patch.dict(main.cache, {}, clear=True), \
-                patch.object(main, "dirty", set()), \
-                patch.object(main, "gh_req", return_value={"content": {"sha": "test-sha"}}) as request:
-            main.questions.clear_caches()
-            client = main.app.test_client()
-            response = client.post("/api/pdf-convert", data={
-                "name": "R_ON_P_B_9.md", "pdf": (io.BytesIO(pdf.read_bytes()), "exam.pdf"),
-            }, content_type="multipart/form-data")
-            self.assertEqual(response.status_code, 200, response.json)
-            self.assertEqual(response.json["location"], "GitHub data-test/exam-data")
-            method, path, payload = request.call_args.args
-            self.assertEqual((method, path), ("PUT", "exam-data/R_ON_P_B_9.md"))
-            self.assertEqual(payload["branch"], "data-test")
-            markdown = base64.b64decode(payload["content"]).decode("utf-8")
-            self.assertIsNotNone(IMAGE_URI.search(markdown))
-            self.assertEqual(main.cache[("q", "R_ON_P_B_9.md")][0], markdown)
-            main.questions.clear_caches()
-
-    def test_full_app_local_save_index_and_status_update(self):
-        # Run the real app with isolated local storage rather than a fake save callback.
-        with patch.dict(os.environ, {"GITHUB_TOKEN": "", "DATA_REPO": ""}):
-            import app as main
-        pdf = retina_pdf(self.root / "full-app.pdf")
-        with patch.object(main.settings, "GH", False), patch.object(main.settings, "QDIR", str(self.root)), \
-                patch.dict(main.LOC, {"q": str(self.root)}):
-            main.questions.clear_caches()
-            client = main.app.test_client()
-            response = client.post("/api/pdf-convert", data={
-                "name": "R_ON_P_B_8.md", "pdf": (io.BytesIO(pdf.read_bytes()), "exam.pdf"),
-            }, content_type="multipart/form-data")
-            self.assertEqual(response.status_code, 200, response.json)
-            self.assertTrue((self.root / "R_ON_P_B_8.md").is_file())
-            self.assertEqual(client.get("/api/index").json[0]["q"], [[1, ""]])
-            question = client.get("/api/file/R_ON_P_B_8.md").json["items"][0]
-            self.assertEqual(question["opts"], ["Alpha", "Beta", "Gamma", "Delta"])
-            self.assertEqual(question["ans"], 1)
-            response = client.post("/api/status", json={"file": "R_ON_P_B_8.md", "n": 1, "status": "correct"})
-            self.assertEqual(response.status_code, 200)
-            self.assertEqual(parse((self.root / "R_ON_P_B_8.md").read_text(encoding="utf-8"))[1][0]["st"], "correct")
-            main.questions.clear_caches()
+    def test_full_app_does_not_register_standalone_pdf_tools(self):
+        import app as main
+        client = main.app.test_client()
+        self.assertEqual(client.post("/api/pdf-convert").status_code, 404)
+        self.assertEqual(client.post("/api/repair-text").status_code, 404)
 
 
 if __name__ == "__main__":

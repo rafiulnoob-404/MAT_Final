@@ -1,0 +1,22 @@
+name: Debug Render endpoints
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe Render endpoints
+        run: |
+          for u in \
+            "https://mat-final.onrender.com/api/health" \
+            "https://mat-final.onrender.com/api/template" \
+            "https://mat-final.onrender.com/api/cards" \
+            "https://mat-final.onrender.com/api/file/U_ON_P_B_1.md?offset=0&limit=25" \
+            "https://mat-final.onrender.com/api/index" \
+            "https://mat-final.onrender.com/"; do
+            echo "=== $u ==="
+            curl -sS -m 90 -D /tmp/headers -o /tmp/body -w "HTTP %{http_code} time %{time_total}s size %{size_download}\n" "$u" || true
+            grep -iE "^(HTTP/|x-ratelimit|retry-after|content-type)" /tmp/headers | tr -d '\r' || true
+            echo "--- body (first 800 chars) ---"
+            head -c 800 /tmp/body; echo
+          done

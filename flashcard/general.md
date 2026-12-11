@@ -157,3 +157,8 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 <!-- color: #d4f5dd -->
 
 RD(I)-26; ভারতীয় মুসলমানদের আধুনিক শিক্ষা ও প্রগতির পথে এগিয়ে নিতে স্যার সৈয়দ আহমদ খান 'আলিগড় আন্দোলন' শুরু করেছিলেন। তাঁর এই সংস্কারমূলক উদ্যোগের ফলেই পরবর্তীতে আলিগড় মুসলিম বিশ্ববিদ্যালয় প্রতিষ্ঠিত হয়।
+
+### Card 103
+<!-- color: #d6e8ff -->
+
+RD(II)-213; 'Mellifluous' অর্থ সুরেলা, যা শুনতে অত্যন্ত মিষ্টি ও মধুর (Smooth and sweet-sounding)।

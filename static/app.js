@@ -6,10 +6,13 @@ const CO={U:'UNMESH',R:'RETINA'};
 const MODE={ON:'Online',OFF:'Offline'};
 const PHASE_NAME={P:'Paper Final',S:'Subject Final',MT:'Model Test'};
 const P=Object.assign({theme:'light',accent:'#16315f',font:'Nunito',size:16},JSON.parse(localStorage.ui||'{}'));
+let FONT_LIST=[];
 function applyUI(){
  const r=document.documentElement,ac=P.theme==='dark'&&P.accent==='#16315f'?'#8b93f0':P.accent;
+ const custom=FONT_LIST.find(f=>P.font==='custom:'+f.filename);
+ const chosen=custom?`"${custom.family}"`:P.font==='system-ui'?'system-ui':P.font.startsWith('custom:')?'"Nunito"':`"${P.font}"`;
  r.dataset.theme=P.theme;r.style.setProperty('--ac',ac);
- r.style.setProperty('--ff',(P.font==='system-ui'?'system-ui':`"${P.font}"`)+',"Hind Siliguri",system-ui,sans-serif');
+ r.style.setProperty('--ff',chosen+',"Hind Siliguri",system-ui,sans-serif');
  r.style.fontSize=P.size+'px';localStorage.ui=JSON.stringify(P)}
 applyUI();
 
@@ -661,6 +664,27 @@ async function openFile(name){
 
 /* settings */
 const ACC=['#16315f','#7b83e0','#0f9d8a','#d9485f','#e08a1e'];
+function updateFontOptions(){
+ const select=$('#font');
+ select.querySelectorAll('option[data-custom-font]').forEach(option=>option.remove());
+ FONT_LIST.forEach(font=>{
+  const option=new Option(font.name+' (custom TTF)','custom:'+font.filename);
+  option.dataset.customFont='1';select.add(option);
+ });
+ const exists=[...select.options].some(option=>option.value===P.font);
+ if(!exists&&P.font.startsWith('custom:'))P.font='Nunito';
+ select.value=P.font;applyUI();
+}
+async function loadCustomFonts(){
+ try{
+  const response=await fetch('/api/fonts');if(!response.ok)throw new Error('font list unavailable');
+  FONT_LIST=await response.json();
+  let style=document.getElementById('custom-font-faces');
+  if(!style){style=document.createElement('style');style.id='custom-font-faces';document.head.append(style)}
+  style.textContent=FONT_LIST.map(font=>`@font-face{font-family:"${font.family}";src:url("${font.url}") format("truetype");font-display:swap}`).join('\\n');
+  updateFontOptions();
+ }catch(e){$('#font-hint').textContent='Custom fonts could not be loaded.'}
+}
 function setUI(){
  document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.theme));
  $('#sw').innerHTML=ACC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===P.accent?'on':''}"></button>`).join('')+`<input type="color" id="cc" value="${P.accent}">`;
@@ -670,7 +694,7 @@ function setUI(){
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{P.theme=b.dataset.v;applyUI();setUI()});
 $('#font').onchange=e=>{P.font=e.target.value;applyUI()};
 $('#size').oninput=e=>{P.size=+e.target.value;$('#szv').textContent=P.size+'px';applyUI()};
-setUI();
+setUI();loadCustomFonts();
 const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':n.toLocaleString()};
 async function aiPanel(){
  try{

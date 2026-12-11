@@ -21,7 +21,14 @@ let practiceScope=null,previousFilters=null;
 let queue=[],cur=0,curQ=null,answered=false,sess={c:0,i:0,s:0},timer=null,tok=0;
 const QC=new Map(),key=r=>r.f+'#'+r.n,ST={c:'correct',i:'incorrect',s:'skipped','':''};
 const toast=(m,ok)=>{const t=$('#toast');t.textContent=m;t.style.color=ok?'var(--ok)':'var(--bad)';t.style.display='block';setTimeout(()=>t.style.display='none',ok?2000:5000)};
-const post=async(u,b,method='POST',h)=>{const r=await fetch(u,{method,headers:{'Content-Type':'application/json',...(h||{})},body:JSON.stringify(b||{})});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw j.error||('HTTP '+r.status);return j};
+const getJSON=async(u,options={})=>{
+ const r=await fetch(u,options),type=(r.headers.get('content-type')||'').toLowerCase();
+ if(!type.includes('application/json')){
+  const body=(await r.text()).slice(0,160).trim();
+  const html=type.includes('text/html')||body.startsWith('<');
+  throw new Error(`${u} returned ${html?'HTML instead of JSON':'a non-JSON response'} (HTTP ${r.status}). Check that the Flask app and /api routes are deployed at this URL.`)}
+ const data=await r.json();if(!r.ok)throw new Error(data.error||`HTTP ${r.status}`);return data};
+const post=async(u,b,method='POST',h)=>getJSON(u,{method,headers:{'Content-Type':'application/json',...(h||{})},body:JSON.stringify(b||{})});
 let syncPending=false,syncTimer=null;
 function syncBanner(show){const b=$('#sync-banner');if(!b)return;b.style.display=show?'flex':'none';document.body.classList.toggle('has-sync',!!show);if(!show)clearSyncTimer();}
 function clearSyncTimer(){clearTimeout(syncTimer);syncTimer=null;}
@@ -409,7 +416,7 @@ function typeCard(el,onDone){
 }
 async function loadCards(){
  stopType();
- try{C=await (await fetch('/api/cards')).json()}catch(e){toast('Cards load failed')}
+ try{C=await getJSON('/api/cards')}catch(e){toast('Cards load failed: '+e.message)}
  $('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
 function cList(){return csb==='all'?C:C.filter(c=>(c.subject||'general')===csb)}
 function csbUI(){
@@ -585,7 +592,7 @@ function filesUI(){
 let TPL=null;
 async function getTemplate(){
  if(TPL)return TPL;
- try{TPL=await (await fetch('/api/template')).json()}catch(e){TPL={template:'',example:''}}
+ try{TPL=await getJSON('/api/template')}catch(e){toast('Template load failed: '+e.message);TPL={template:'',example:''}}
  return TPL}
 function nqFilename(){
  const phase=$('#nq-phase').value,model=phase==='MT';
@@ -650,7 +657,7 @@ async function openFile(name){
  const more=async()=>{
   moreButton.disabled=true;
   try{
-   const response=await fetch(`/api/file/${encodeURIComponent(name)}?offset=${offset}&limit=25`),data=await response.json();
+   const data=await getJSON(`/api/file/${encodeURIComponent(name)}?offset=${offset}&limit=25`);
    if(!response.ok||!Array.isArray(data.items))throw data.error||'load failed';
    if(!list.isConnected)return;
    const block=document.createElement('div');block.innerHTML=data.items.map(fileCard).join('');math(block);list.append(...block.childNodes);
@@ -677,8 +684,7 @@ function updateFontOptions(){
 }
 async function loadCustomFonts(){
  try{
-  const response=await fetch('/api/fonts');if(!response.ok)throw new Error('font list unavailable');
-  FONT_LIST=await response.json();
+  FONT_LIST=await getJSON('/api/fonts');
   let style=document.getElementById('custom-font-faces');
   if(!style){style=document.createElement('style');style.id='custom-font-faces';document.head.append(style)}
   style.textContent=FONT_LIST.map(font=>`@font-face{font-family:"${font.family}";src:url("${font.url}") format("truetype");font-display:swap}`).join('\\n');
@@ -698,7 +704,7 @@ setUI();loadCustomFonts();
 const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':n.toLocaleString()};
 async function aiPanel(){
  try{
-  const u=await (await fetch('/api/ai/usage')).json();
+  const u=await getJSON('/api/ai/usage');
   $('#u-req').textContent=fmt(u.requests);
   $('#u-in').textContent=fmt(u.prompt_tokens);
   $('#u-out').textContent=fmt(u.output_tokens);
@@ -715,9 +721,10 @@ async function aiPanel(){
 }
 $('#ureset').onclick=async()=>{try{await post('/api/ai/usage/reset');await aiPanel();toast('Counters reset',1)}catch(e){toast('Reset failed: '+e)}};
 async function loadIndex(){
- const d=await (await fetch('/api/index')).json();
- if(!Array.isArray(d))throw d.error||'bad index';
+ const d=await getJSON('/api/index');
+ if(!Array.isArray(d))throw new Error('Question index returned an invalid format.');
  FILES=d;QC.clear();
+ if(!FILES.length)toast('No question files found. Check questions/ or configure DATA_REPO for GitHub storage.');
  IDX=d.flatMap(f=>f.q.map(([n,c])=>({f:f.f,n,st:ST[c]||'',co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
  dash();fUI();stc();build();if(!$('#t-files').hidden && $('#newq-view').hidden)filesUI()}
 

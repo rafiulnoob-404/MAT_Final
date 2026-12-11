@@ -19,7 +19,9 @@ FC_LEGACY_FILE = "card.md"
 
 # GitHub-backed storage (enabled only when both token and repository are set).
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-GH_REPO = os.environ.get("DATA_REPO", "").strip().strip("/")
+# Default to this project's data branch so a configured GITHUB_TOKEN is enough
+# for the standard deployment. Forks/other storage repos can override DATA_REPO.
+GH_REPO = os.environ.get("DATA_REPO", "rafiulnoob-404/MAT_Final").strip().strip("/")
 GH_BRANCH = os.environ.get("DATA_BRANCH", "data")
 GH_PATH = os.environ.get("DATA_PATH", "questions").strip("/")
 GH_FC = os.environ.get("DATA_FC_PATH", "flashcard").strip("/")

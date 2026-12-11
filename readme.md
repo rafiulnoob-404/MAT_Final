@@ -71,15 +71,16 @@ data branch. The app does not rename image files.
 ## Storage and configuration
 
 By default, questions live in `questions/` and cards in `flashcard/`. GitHub
-storage is enabled when both `GITHUB_TOKEN` and `DATA_REPO` are set. Existing
-edits sync in the background; question creation never overwrites a file.
+storage is enabled when `GITHUB_TOKEN` is set. By default the app reads/writes
+this repository's `data` branch; set `DATA_REPO` to use another repository.
+Existing edits sync in the background; question creation never overwrites a file.
 
 | Variable | Default | Purpose |
 |---|---|---|
 | `QUESTIONS_DIR` | `questions/` | Local question directory |
 | `FLASHCARD_DIR` | `flashcard/` | Local card directory |
 | `GITHUB_TOKEN` | empty | GitHub storage token |
-| `DATA_REPO` | empty | Repository in `owner/repo` form |
+| `DATA_REPO` | `rafiulnoob-404/MAT_Final` | GitHub repository in `owner/repo` form |
 | `DATA_BRANCH` | `data` | GitHub data branch |
 | `DATA_PATH` | `questions` | Question directory in repository |
 | `DATA_FC_PATH` | `flashcard` | Flashcard directory in repository |

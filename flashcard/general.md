@@ -162,3 +162,11 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 - **হাইড্রোজেন পারক্সাইড (Hydrogen peroxide):** <mark>$\text{H}_2\text{O}_2$</mark>
 - **ওজোন (Ozone):** <mark>$\text{O}_3$</mark>
 - **ফেরাস আয়ন (Ferrous ion):** <mark>$\text{Fe}^{2+}$</mark>
+
+### Card 100
+<!-- color: #ead9ff -->
+
+**ক্লোরাল ও ফসজিন গ্যাসের সংকেত**
+
+- <mark>ক্লোরাল (Chloral) এর সংকেত:</mark> $Cl_3C-CHO$
+- **ফসজিন গ্যাস বা কার্বনিল ক্লোরাইড (Phosgene or Carbonyl chloride) এর সংকেত**: $COCl_2$

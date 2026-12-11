@@ -249,7 +249,7 @@ class QuestionService:
         self.summaries.clear()
 
 
-def create_blueprint(service, save_new=None):
+def create_blueprint(service, save_new=None, warm=None):
     bp = Blueprint("questions", __name__)
 
     @bp.get("/api/template")
@@ -288,12 +288,26 @@ def create_blueprint(service, save_new=None):
 
     @bp.get("/api/index")
     def api_index():
+        try:
+            names = service.list_names()
+        except Exception as error:
+            print(f"[index] listing failed: {error}", flush=True)
+            return jsonify(error=f"Could not list question files: {error}"), 502
+        # Warm the storage cache before taking the service lock so a cold
+        # process does not hold the lock (and block every other request)
+        # while it downloads each question file one at a time.
+        if warm:
+            warm(names)
         out = []
         with service.lock:
-            for name in service.list_names():
+            for name in names:
                 meta = parse_name(name)
-                if meta:
+                if not meta:
+                    continue
+                try:
                     out.append({"f": name, **meta, "q": service.summary(name)})
+                except Exception as error:
+                    print(f"[index] {name} failed: {error}", flush=True)
         return jsonify(out)
 
     @bp.post("/api/questions")

@@ -16,9 +16,12 @@
 ### Card 95
 <!-- color: #fff3a3 -->
 
-cannot but vs cannot helpগঠন
-cannot but + bare infinitive (verb‑base)
-cannot help + verb‑ing (gerund)
-ব্যবহারিক টিপস
-যদি “except” অর্থে “বিকল্প নেই” বোঝাতে চান → “cannot but” (বা আধুনিকভাবে “can’t help but”) ব্যবহার করুন।
-যদি “অনিবার্যভাবে কিছু করা” অর্থে বলতে চান → “cannot help + verb‑ing” ব্যবহার করুন।
+**Cannot but বনাম Cannot help**
+
+- **গঠন (Cannot but):** $\text{cannot but} + \text{bare infinitive}$ (verb-এর বেজ ফর্ম বা মূল রূপ)
+- **গঠন (Cannot help):** $\text{cannot help} + \text{verb-}\text{ing}$ (Gerund বা জিরান্ড)
+
+> **ব্যবহারিক টিপস:**
+>
+> - যদি "except" (ব্যতীত) অর্থে "বিকল্প নেই" বোঝাতে চান, তবে $\text{cannot but}$ (বা আধুনিকভাবে $\text{can't help but}$) ব্যবহার করুন।
+> - যদি "অনিবার্যভাবে কিছু করা" অর্থে বলতে চান, তবে $\text{cannot help} + \text{verb-}\text{ing}$ ব্যবহার করুন।

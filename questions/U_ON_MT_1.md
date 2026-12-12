@@ -634,7 +634,7 @@ D
 
 ## status
 
-
+correct
 
 ### Q 27
 
@@ -2031,7 +2031,7 @@ Prevention is better than cure – প্রতিকার অপেক্ষ�
 
 ## status
 
-
+correct
 
 ### Q 83
 

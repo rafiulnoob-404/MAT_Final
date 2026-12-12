@@ -218,10 +218,13 @@
     if (current) paint(current);
   };
 
-  const eraserWidth = () => Math.max(14, size * 4) / view.s;
+  // Pen width grows a little with zoom so lines stay usable on a zoomed sheet,
+  // while never turning into a slab when zoomed far in.
+  const penWidth = () => size * Math.max(0.7, Math.min(1.6, Math.pow(view.s, 0.35)));
+  const eraserWidth = () => Math.max(12, size * 4) * Math.max(0.75, Math.min(1.3, Math.pow(view.s, 0.25)));
   const newStroke = (pt) => ({
     c: color,
-    w: erasing ? eraserWidth() : size / view.s, // keep sight size stable across zoom
+    w: erasing ? eraserWidth() : penWidth(),
     e: erasing,
     p: [pt]
   });
@@ -314,9 +317,37 @@
   });
 
   /* ---------- view controls ---------- */
-  zoomIn.addEventListener('click', () => zoomCenter(1.25));
-  zoomOut.addEventListener('click', () => zoomCenter(0.8));
-  zoomReset.addEventListener('click', () => resetView());
+  // Where the zoom buttons should grow/shrink from. Zooming around the canvas
+  // centre alone pushed writing near an edge off-screen and looked like zoom
+  // was "not working", so follow what the user is actually looking at:
+  // the middle of the ink, else the last place they wrote, else the page middle.
+  let lastPaperPoint = null;
+  const zoomAnchor = () => {
+    if (lastPaperPoint) return paperToScreen(lastPaperPoint);
+    if (strokes.length) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const st of strokes) for (const pt of st.p) {
+        if (pt.x < minX) minX = pt.x;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.y < minY) minY = pt.y;
+        if (pt.y > maxY) maxY = pt.y;
+      }
+      if (minX !== Infinity) return paperToScreen({ x: (minX + maxX) / 2, y: (minY + maxY) / 2 });
+    }
+    return { x: w / 2, y: h / 2 };
+  };
+  const zoomAround = (factor) => {
+    const a = zoomAnchor();
+    // keep the anchor inside the sheet so a stroke that grew past an edge still
+    // has a sensible place to zoom towards
+    zoomAt(factor, Math.min(w, Math.max(0, a.x)), Math.min(h, Math.max(0, a.y)));
+  };
+  zoomIn.addEventListener('click', () => zoomAround(1.25));
+  zoomOut.addEventListener('click', () => zoomAround(0.8));
+  zoomReset.addEventListener('click', () => {
+    lastPaperPoint = null;
+    resetView();
+  });
 
   canvas.addEventListener('wheel', (e) => {
     if (!(e.ctrlKey || e.metaKey)) return; // plain wheel keeps scrolling the page
@@ -416,7 +447,9 @@
       return;
     }
     drawingId = e.pointerId;
-    current = newStroke(screenToPaper(pos.x, pos.y));
+    const paperPoint = screenToPaper(pos.x, pos.y);
+    current = newStroke(paperPoint);
+    if (!erasing) lastPaperPoint = paperPoint; // anchor for the zoom buttons
     render();
     syncTools();
   });

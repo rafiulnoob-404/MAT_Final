@@ -181,3 +181,22 @@ Is-650; (7.18-স্পর্শ কোণ,অনু-18); 1. যেসব তর
 Identify the correct part of speech of the word “more”: "The more you practise grammar, the better you perform." — Adverb
 
 RD(I)-71; যত... তত... (The... the...) গঠনমালায় তুলনামূলক ডিগ্রির পূর্বে ব্যবহৃত 'the' একটি Instrumental Adverb হিসেবে কাজ করে।
+
+### Card 114
+<!-- color: #ffd6e0 -->
+
+He said to me, "I know who killed the tiger". The correct indirect speech is- — He told me that he knew who had killed the tiger.
+
+Direct speech এ Present indefinite থাকলে indirect speech এ Past indefinite এবং Past indefinite থাকলে Past perfect tense হয়। তাই এক্ষেত্রে know হবে knew এবং killed হবে had killed।
+
+### Card 115
+<!-- color: #d4f5dd -->
+
+“Look before you leap” means - — be wary
+
+### Card 116
+<!-- color: #d6e8ff -->
+
+ফসফরাসের স্থায়ীী অক্সাইডের সংখ্যাা কতটি? — 2
+
+Hz-278; (৩.২.২ p-ব্লকের মৌলসমূহের সাধারণ ধর্মাবলি) P এর দুটি স্থায়ীী অক্সাইড যেমন P₂O₃ ও P₂O₅ আছে।

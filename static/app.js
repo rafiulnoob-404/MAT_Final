@@ -338,8 +338,10 @@ async function addCard(q,m){
  try{const added=await post('/api/cards',{body,color:CC[C.length%CC.length],subject});C.push(added);toast(`Added to ${CSUBJ[subject]||'General'} cards`,1);markDirty()}
  catch(e){toast('Card save failed: '+e)}}
 
-/* flashcards (never shuffled) */
+/* flashcards */
 let C=[],csb='all',deck=[],di=0,edId=null,edColor='#fff3a3',edSubj='general',edOrigSubj=null,twTimer=null,twStop=null;
+/* study session state: a shuffled deck, a review queue and simple counters */
+let studyShuf=localStorage.studyShuf!=='0',studyTotal=0,studyGot=0,studyAgain=0,againSeen=new Map();
 const CC=['#fff3a3','#ffd6e0','#d4f5dd','#d6e8ff','#ead9ff'];
 const BN_SEG=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('bn',{granularity:'grapheme'}):null;
 const graphemes=s=>BN_SEG?[...BN_SEG.segment(s)].map(x=>x.segment):[...s];
@@ -417,8 +419,17 @@ function typeCard(el,onDone){
 async function loadCards(){
  stopType();
  try{C=await getJSON('/api/cards')}catch(e){toast('Cards load failed: '+e.message)}
- $('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
-function cList(){return csb==='all'?C:C.filter(c=>(c.subject||'general')===csb)}
+ $('#t-cards').classList.remove('studying');$('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
+function cQuery(){const el=$('#c-q');return (el?el.value:'').trim().toLowerCase()}
+function cList(){
+ const q=cQuery();
+ return C.filter(c=>{
+  const sb=c.subject||'general';
+  if(csb!=='all'&&sb!==csb)return false;
+  if(!q)return true;
+  return (c.body||'').toLowerCase().includes(q)||sb.toLowerCase().includes(q)||(CSUBJ[sb]||'').toLowerCase().includes(q);
+ });
+}
 function csbUI(){
  const counts={all:C.length};
  Object.keys(CSUBJ).forEach(k=>counts[k]=0);
@@ -429,13 +440,15 @@ function csbUI(){
 function cardsUI(){
  csbUI();
  const list=cList();
- $('#ccnt').textContent=csb==='all'?`${C.length} cards`:`${list.length} / ${C.length} cards · ${CSUBJ[csb]||csb}`;
+ const q=cQuery();
+ $('#ccnt').textContent=q?`${list.length} matching · ${C.length} cards`
+  :csb==='all'?`${C.length} cards`:`${list.length} / ${C.length} cards · ${CSUBJ[csb]||csb}`;
  const newest=[...list].sort((a,b)=>b.id-a.id);
  $('#cg').innerHTML=newest.length?newest.map(c=>{
   const sb=c.subject||'general';
   const opts=Object.entries(CSUBJ).map(([k,v])=>`<option value="${k}"${k===sb?' selected':''}>${v}</option>`).join('');
   return `<div class="note" data-id="${c.id}" data-sb="${sb}" style="background:${c.color}"><div class="nh"><span class="nsb-wrap" title="Change subject"><select class="nsb" aria-label="Card subject">${opts}</select></span><span class="nid">#${c.id}</span></div><div class="nb md">${md(c.body,0,1)}</div><div class="na"><button data-a="f">AI format</button><button data-a="e">Edit</button><button data-a="d">Delete</button></div></div>`
- }).join(''):`<div class="mut">${C.length?'No cards in '+(CSUBJ[csb]||csb)+'.':'No cards yet. Tap "Add card".'}</div>`;
+ }).join(''):`<div class="mut">${q?`No cards match “${esc(q)}”.`:C.length?'No cards in '+(CSUBJ[csb]||csb)+'.':'No cards yet. Tap "Add card".'}</div>`;
  math($('#cg'));
  $('#cg').querySelectorAll('.nsb').forEach(sel=>sel.onchange=async()=>{
   const noteEl=sel.closest('.note'),id=+noteEl.dataset.id,oldSb=noteEl.dataset.sb||'general',newSb=sel.value;
@@ -457,24 +470,100 @@ function cardsUI(){
     await post('/api/cards/'+id,{body:r.body,color:c.color,subject:sb,source_subject:sb},'PUT');toast('Formatted',1);loadCards();markDirty()}
    catch(e){toast('AI failed: '+e);b.disabled=false;b.textContent='AI format'}}
   else if(await dlg({title:'Delete card?',msg:'This cannot be undone.',danger:1,ok:'Delete'})){try{await post('/api/cards/'+id+'?subject='+encodeURIComponent(sb),{},'DELETE');loadCards();markDirty()}catch(e){toast('Delete failed: '+e)}}})}
+function closeStudy(){stopType();$('#t-cards').classList.remove('studying');$('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
+function shufUI(){
+ const b=$('#shufb');if(!b)return;
+ b.textContent='Shuffle: '+(studyShuf?'on':'off');
+ b.setAttribute('aria-pressed',studyShuf?'true':'false');
+}
 function study(){
  const list=cList();
- if(!list.length)return toast(C.length?'No cards in this subject':'No cards yet');
- deck=[...list];di=0;$('#cg').hidden=true;$('#sv').hidden=false;deckUI()}
+ if(!list.length)return toast(cQuery()?'No cards match your search':C.length?'No cards in this subject':'No cards yet');
+ deck=studyShuf?shuf([...list]):[...list];
+ studyTotal=deck.length;studyGot=0;studyAgain=0;againSeen.clear();
+ di=0;$('#t-cards').classList.add('studying');$('#cg').hidden=true;$('#sv').hidden=false;deckUI();
+}
+function nextCard(){stopType();if(di<deck.length)di++;deckUI()}
+function gotCard(){if(di>=deck.length)return;studyGot++;nextCard()}
+function prevCard(){if(di<=0)return;stopType();di--;deckUI()}
+function againCard(){
+ if(di>=deck.length)return;
+ stopType();
+ const c=deck[di],k=(c.subject||'general')+'#'+c.id,seen=againSeen.get(k)||0;
+ if(seen>=2){toast('Seen twice already — moving on');di++;deckUI();return}
+ againSeen.set(k,seen+1);studyAgain++;deck.push(c);di++;deckUI();
+}
+function studyBody(){return $('#sv')&&$('#sv').querySelector('.note .nb')}
+function isTyping(){const b=studyBody();return !!(b&&b.classList.contains('typing'))}
+function revealCard(){const b=studyBody();if(b&&b.onclick){b.onclick();return true}return false}
 function deckUI(){
  stopType();
  const sv=$('#sv');
- if(di>=deck.length){sv.innerHTML=`<div class="card q">Round complete.<div class="acts"><button class="btn p" id="rs">Start again</button><button class="btn" id="cl">Close</button></div></div>`;$('#rs').onclick=study;$('#cl').onclick=loadCards;return}
- const c=deck[di],sb=c.subject||'general';
- sv.innerHTML=`<div class="qh" style="margin-top:16px"><span>${di+1} / ${deck.length} · ${CSUBJ[sb]||sb}</span><span class="mut" id="twhint">Tap card to show all</span></div><div class="note lg" style="background:${c.color}"><span class="nsb-tag">${CSUBJ[sb]||sb}</span><div class="nb md">${md(c.body,0,1)}</div></div><div class="acts" style="justify-content:center"><button class="btn p" id="dn">Next</button><button class="btn" id="cl">Close</button></div>`;
+ if(!deck.length){sv.innerHTML='';return}
+ if(di>=deck.length){
+  sv.innerHTML=`<div class="study-shell"><div class="card q study-done">
+   <h3>Round complete</h3>
+   <p class="mut">${studyTotal} card${studyTotal===1?'':'s'} in this round${studyShuf?' · shuffled order':' · in order'}.</p>
+   <div class="ugrid study-stats">
+    <div class="ustat inset"><span class="mut">Got it</span><b class="up">${studyGot}</b></div>
+    <div class="ustat inset"><span class="mut">Again</span><b class="sk">${studyAgain}</b></div>
+    <div class="ustat inset"><span class="mut">Cards</span><b>${studyTotal}</b></div>
+   </div>
+   <div class="acts"><button class="btn p" id="rs">Study again</button><button class="btn" id="back">Back to cards</button></div>
+   <p class="mut">${studyShuf?'The next round reshuffles automatically.':'Shuffle is off — the next round keeps card order.'}</p>
+  </div></div>`;
+  $('#rs').onclick=study;$('#back').onclick=closeStudy;return;
+ }
+ const c=deck[di],sb=c.subject||'general',total=deck.length,pct=(di+1)/total*100;
+ sv.innerHTML=`<div class="study-shell">
+  <div class="study-head"><span class="study-pos" aria-live="polite"><b>${di+1}</b> / ${total}</span><span class="mut">${studyShuf?'Shuffled':'In order'} · ${esc(CSUBJ[sb]||sb)}</span><button type="button" class="lnk" id="cl">✕ Close</button></div>
+  <div class="track study-track" role="progressbar" aria-label="Study progress" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${di+1}"><i id="sp-bar" style="width:${pct.toFixed(2)}%"></i></div>
+  <div class="note lg" id="study-note" style="background:${c.color}">
+   <span class="nsb-tag">${esc(CSUBJ[sb]||sb)}</span>
+   <div class="nb md">${md(c.body,0,1)}</div>
+  </div>
+  <div class="acts study-acts">
+   <button type="button" class="btn" id="pv"${di?'':' disabled'}>← Back</button>
+   <button type="button" class="btn" id="ag">Again</button>
+   <button type="button" class="btn p" id="gt">Got it</button>
+  </div>
+  <p class="mut study-keys">Tap the card to show it all · <kbd>Space</kbd> / <kbd>→</kbd> got it · <kbd>R</kbd> again · <kbd>←</kbd> back · <kbd>Esc</kbd> close</p>
+ </div>`;
  const bodyEl=sv.querySelector('.note .nb');
  math(bodyEl);
- const note=sv.querySelector('.note');
- typeCard(bodyEl,()=>{const h=$('#twhint');if(h)h.textContent='';note.classList.remove('typing');note.onclick=null});
+ const note=sv.querySelector('#study-note');
+ typeCard(bodyEl,()=>{note.classList.remove('typing');note.onclick=null});
  note.classList.add('typing');
  note.onclick=()=>{if(bodyEl.onclick)bodyEl.onclick()};
- $('#dn').onclick=()=>{stopType();di++;deckUI()};$('#cl').onclick=()=>{stopType();loadCards()}}
-$('#studyb').onclick=study;$('#addc').onclick=()=>openEd(null);
+ $('#pv').onclick=prevCard;
+ $('#ag').onclick=againCard;
+ $('#gt').onclick=gotCard;
+ $('#cl').onclick=closeStudy;
+}
+$('#studyb').onclick=study;
+$('#addc').onclick=()=>openEd(null);
+$('#shufb').onclick=()=>{studyShuf=!studyShuf;localStorage.studyShuf=studyShuf?'1':'0';shufUI();toast('Shuffle '+(studyShuf?'on':'off')+' for study',1)};
+let cqTimer=null;
+$('#c-q').oninput=()=>{clearTimeout(cqTimer);cqTimer=setTimeout(cardsUI,120)};
+shufUI();
+/* keyboard shortcuts for the study screen (ignored while typing in a field) */
+document.addEventListener('keydown',e=>{
+ if($('#t-cards').hidden||$('#sv').hidden)return;
+ if(!$('#ed').hidden||!$('#cmp').hidden||!$('#xe').hidden||!$('#dlg').hidden||!$('#tpl').hidden)return;
+ if($('#pad-panel')&&!$('#pad-panel').hidden)return;
+ const t=e.target||{};
+ if(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''))return;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key;
+ if((k===' '||k==='Enter')&&t.tagName==='BUTTON')return;
+ if(k===' '||k==='Enter'||k==='ArrowRight'){
+  e.preventDefault();
+  if(di>=deck.length)return;
+  if(isTyping())revealCard();else gotCard();
+ }else if(k==='ArrowLeft'){e.preventDefault();prevCard()}
+ else if(k==='r'||k==='R'){e.preventDefault();againCard()}
+ else if(k==='Escape'){e.preventDefault();closeStudy()}
+});
 
 /* editor */
 function edSbUI(){

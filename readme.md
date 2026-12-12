@@ -90,6 +90,26 @@ on the home page.
 - Flashcards are subject-wise Markdown files; KaTeX works in card content.
 - AI can generate/edit question explanations and format cards. Formatting
   policies are sent through Gemini's `systemInstruction` field.
+
+### Studying cards
+
+- **Study** opens the current subject — or just the cards matching the search
+  box — as a deck. The deck is shuffled on every round by default; the
+  **Shuffle: on/off** button on the Cards tab turns that off, and the choice is
+  remembered in the browser.
+- Each card types itself out; tap the card to reveal everything at once.
+- **Got it** moves on, **Again** puts the card back at the end of the round (a
+  card comes back at most twice), and **← Back** steps to the previous card
+  without losing your place. A progress bar and a card counter show where you
+  are in the round.
+- Keyboard: `Space` or `→` marks the card as known (or finishes the typing
+  animation first), `R` marks it again, `←` goes back, and `Esc` closes the
+  study screen. Shortcuts are ignored while a text field or the editing modal
+  has focus.
+- The round summary shows how many cards were reviewed, how many were marked
+  again and the deck size; **Study again** starts a freshly shuffled round.
+- The **Search cards…** box filters by card text, subject name or subject code,
+  and the counter above the list shows how many cards match.
 - Put `.ttf` files in `fonts/`, then refresh the app. They appear under
   **Settings → Font** and can be applied to the interface. The selected font
   is saved in browser settings.

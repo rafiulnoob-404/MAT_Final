@@ -177,9 +177,12 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 /* The pad shares the main UI palette: its accent is the UI accent, its paper is
    the UI surface. Ink and the floating button keep a hint of brand maroon so
    the pad still reads as "hand calculation", but mixed towards the UI navy. */
-:root{--pad-accent:#16315f;--pad-fab:#16315f;--pad-fab-hi:#1d3f75;
+:root{--pad-accent:var(--ac);--pad-fab:var(--ac);--pad-fab-hi:#0d1f3d;
  --pad-paper:#fffdf8;--pad-grid:rgba(22,49,95,.13);--pad-line:rgba(22,49,95,.28);
  --pad-bg:#eceff8;--pad-tx:#1b2440;--pad-s1:#cbd0e3;--pad-s2:#ffffff}
+@supports (color:color-mix(in srgb,#000,#fff)){
+ :root{--pad-fab-hi:color-mix(in srgb,var(--ac) 84%,#000)}
+}
 [data-theme=dark]{--pad-paper:#1b1f2e;--pad-grid:rgba(170,190,236,.17);--pad-line:rgba(170,190,236,.34);
  --pad-bg:#2a2e46;--pad-tx:#e8eaf6;--pad-s1:#22263a;--pad-s2:#3a3f5c}
 /* The backdrop is always in the DOM, so it must not swallow taps while the pad

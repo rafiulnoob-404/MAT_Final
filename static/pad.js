@@ -185,28 +185,56 @@
     ictx.lineWidth = s.w;
     ictx.lineCap = 'round';
     ictx.lineJoin = 'round';
+    ictx.miterLimit = 2;
   };
 
-  // Variable-flow ink: every segment is stroked on its own with the pen width
-  // scaled by the recorded force, so a quick flick thins out and a slow press
-  // swells. Segment-by-segment stroking also means a long scribble never has
-  // one huge path to rasterise, which is what made the pen hang.
+  // ---------------------------------------------------------------------------
+  // Smooth, variable-flow ink.
+  //
+  // Raw pointer samples are jagged: a fast diagonal arrives as visible corners.
+  // Instead of joining raw points with straight lines, each pair of samples is
+  // joined with a quadratic curve that bends through the midpoint of the next
+  // pair, so direction changes are rounded off (the classic midpoint-spline
+  // trick). Catmull-Rom control points would be smoother still, but they can
+  // overshoot on tight reversals, which looks like a wobble when signing.
+  //
+  // Width is still driven per segment by the recorded force, so the line swells
+  // and thins as before - it just does it along a curve now instead of a chain
+  // of straight ribs.
+  // ---------------------------------------------------------------------------
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
   const pathTail = (s, from) => {
     const p = s.p, pv = s.pv || [];
+    const base = s.w;
     if (p.length === 1) {
       ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
+      ictx.arc(p[0].x, p[0].y, Math.max(0.6, base / 2), 0, Math.PI * 2);
       ictx.fill();
       return;
     }
-    const base = s.w;
-    for (let i = Math.max(1, from); i < p.length; i++) {
-      const f = ((pv[i] == null ? 0.75 : pv[i]) + (pv[i - 1] == null ? 0.75 : pv[i - 1])) / 2;
+    const force = (i) => (pv[i] == null ? 0.75 : pv[i]);
+
+    // A stroke is a chain of short quadratic runs. Each run starts at the
+    // midpoint between the previous pair (or at the first point) and curves
+    // through point i to the midpoint between i and i+1.
+    // When repainting a tail we must start exactly where the previous frame
+    // stopped, otherwise the first run of the tail is drawn from the wrong
+    // midpoint and a sliver of the stroke goes missing every resize.
+    let i = Math.max(1, from);
+    let fromPt;
+    if (i === 1) fromPt = p[0];
+    else if (i === p.length - 1) fromPt = mid(p[i - 2], p[i - 1]);
+    else fromPt = mid(p[i - 1], p[i]);
+    for (; i < p.length; i++) {
+      const f = (force(i) + force(i - 1)) / 2;
       ictx.lineWidth = Math.max(0.6, base * (0.55 + f * 0.9));
+      const end = i === p.length - 1 ? p[i] : mid(p[i], p[i + 1]);
       ictx.beginPath();
-      ictx.moveTo(p[i - 1].x, p[i - 1].y);
-      ictx.lineTo(p[i].x, p[i].y);
+      ictx.moveTo(fromPt.x, fromPt.y);
+      ictx.quadraticCurveTo(p[i].x, p[i].y, end.x, end.y);
       ictx.stroke();
+      fromPt = end;
     }
   };
 

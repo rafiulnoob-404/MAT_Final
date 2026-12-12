@@ -177,97 +177,94 @@
   };
 
   /* ---------- ink ---------- */
-  const style = (s) => {
-    ictx.save();
-    ictx.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
-    ictx.strokeStyle = paintColor(s.c);
-    ictx.fillStyle = ictx.strokeStyle;
-    ictx.lineWidth = s.w;
-    ictx.lineCap = 'round';
-    ictx.lineJoin = 'round';
-    ictx.miterLimit = 2;
+  // Three bitmaps: paper, committed ink and the stroke currently under the pen.
+  // The live stroke is redrawn from scratch on every frame, and a whole stroke
+  // is one continuous path. The old code stitched one short stroke per input
+  // sample: every joint got round caps with a slightly different width, and the
+  // provisional straight run stayed behind when the curve changed shape, which
+  // looked ribbed and "spiky" on fast curves. Redrawing the live layer avoids
+  // both problems.
+  const liveLayer = document.createElement('canvas');
+  const lctx = liveLayer.getContext('2d');
+
+  const paintStyle = (c, s) => {
+    c.save();
+    c.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
+    c.strokeStyle = paintColor(s.c);
+    c.fillStyle = c.strokeStyle;
+    c.lineWidth = Math.max(0.6, s.w);
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
   };
 
-  // ---------------------------------------------------------------------------
-  // Smooth, variable-flow ink.
-  //
-  // Raw pointer samples are jagged: a fast diagonal arrives as visible corners.
-  // Instead of joining raw points with straight lines, each pair of samples is
-  // joined with a quadratic curve that bends through the midpoint of the next
-  // pair, so direction changes are rounded off (the classic midpoint-spline
-  // trick). Catmull-Rom control points would be smoother still, but they can
-  // overshoot on tight reversals, which looks like a wobble when signing.
-  //
-  // Width is still driven per segment by the recorded force, so the line swells
-  // and thins as before - it just does it along a curve now instead of a chain
-  // of straight ribs.
-  // ---------------------------------------------------------------------------
   const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-  const pathTail = (s, from) => {
-    const p = s.p, pv = s.pv || [];
-    const base = s.w;
-    if (p.length === 1) {
-      ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, base / 2), 0, Math.PI * 2);
-      ictx.fill();
-      return;
+  // Quadratic runs whose control point is a sample and whose endpoints are the
+  // midpoints between neighbouring samples. The result is C1-continuous, never
+  // overshoots on tight reversals, and follows the pen without lag.
+  const strokePath = (c, p) => {
+    c.beginPath();
+    c.moveTo(p[0].x, p[0].y);
+    for (let i = 1; i < p.length - 1; i++) {
+      const m = mid(p[i], p[i + 1]);
+      c.quadraticCurveTo(p[i].x, p[i].y, m.x, m.y);
     }
-    const force = (i) => (pv[i] == null ? 0.75 : pv[i]);
-
-    // A stroke is a chain of short quadratic runs. Each run starts at the
-    // midpoint between the previous pair (or at the first point) and curves
-    // through point i to the midpoint between i and i+1.
-    // When repainting a tail we must start exactly where the previous frame
-    // stopped, otherwise the first run of the tail is drawn from the wrong
-    // midpoint and a sliver of the stroke goes missing every resize.
-    let i = Math.max(1, from);
-    let fromPt;
-    if (i === 1) fromPt = p[0];
-    else if (i === p.length - 1) fromPt = mid(p[i - 2], p[i - 1]);
-    else fromPt = mid(p[i - 1], p[i]);
-    for (; i < p.length; i++) {
-      const f = (force(i) + force(i - 1)) / 2;
-      ictx.lineWidth = Math.max(0.6, base * (0.55 + f * 0.9));
-      const end = i === p.length - 1 ? p[i] : mid(p[i], p[i + 1]);
-      ictx.beginPath();
-      ictx.moveTo(fromPt.x, fromPt.y);
-      ictx.quadraticCurveTo(p[i].x, p[i].y, end.x, end.y);
-      ictx.stroke();
-      fromPt = end;
-    }
+    c.lineTo(p[p.length - 1].x, p[p.length - 1].y);
   };
 
-  const paint = (s) => {
+  const drawStroke = (c, s) => {
     const p = s.p;
     if (!p.length) return;
-    style(s);
+    paintStyle(c, s);
     if (p.length === 1) {
-      ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
-      ictx.fill();
+      c.beginPath();
+      c.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
+      c.fill();
     } else {
-      pathTail(s, 1);
+      strokePath(c, p);
+      c.stroke();
     }
-    ictx.restore();
+    c.restore();
   };
 
-  // Only the newest increment of a stroke is drawn again, so per-frame cost
-  // stays flat no matter how long a scribble (or eraser swipe) gets.
-  const TAIL = 16;
-  const segment = (s, from) => {
-    const p = s.p;
-    if (!p.length) return;
-    style(s);
-    if (p.length === 1) {
-      // a tap is a dot, not an empty tail
-      ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
-      ictx.fill();
-    } else {
-      pathTail(s, from >= TAIL ? p.length - TAIL : Math.max(0, from));
+  const paint = (s) => drawStroke(ictx, s);
+
+  /* boxes, in CSS pixels, around the live stroke and the eraser segment */
+  const strokeBox = (s) => {
+    const p = s.p, pad = s.w * 0.9 + 3;
+    let x0 = p[0].x, y0 = p[0].y, x1 = x0, y1 = y0;
+    for (let i = 1; i < p.length; i++) {
+      const q = p[i];
+      if (q.x < x0) x0 = q.x; else if (q.x > x1) x1 = q.x;
+      if (q.y < y0) y0 = q.y; else if (q.y > y1) y1 = q.y;
     }
-    ictx.restore();
+    return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+  };
+  const unionBox = (a, b) => (!a ? b : !b ? a : {
+    x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0),
+    x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1)
+  });
+  const pixelBox = (box) => {
+    if (!box) return null;
+    const x = Math.max(0, Math.floor(box.x0)), y = Math.max(0, Math.floor(box.y0));
+    const x2 = Math.min(w, Math.ceil(box.x1)), y2 = Math.min(h, Math.ceil(box.y1));
+    if (x2 <= x || y2 <= y) return null;
+    return {
+      sx: Math.floor(x * dpr), sy: Math.floor(y * dpr),
+      sw: Math.max(1, Math.ceil((x2 - x) * dpr)), sh: Math.max(1, Math.ceil((y2 - y) * dpr))
+    };
+  };
+
+  let livePrev = null;   // last painted live-stroke box (CSS px)
+  let dirty = null;      // eraser frame box (CSS px)
+
+  const composeArea = (b) => {
+    if (!b) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(b.sx, b.sy, b.sw, b.sh);
+    ctx.drawImage(paperLayer, b.sx, b.sy, b.sw, b.sh, b.sx, b.sy, b.sw, b.sh);
+    ctx.drawImage(inkLayer, b.sx, b.sy, b.sw, b.sh, b.sx, b.sy, b.sw, b.sh);
+    ctx.drawImage(liveLayer, b.sx, b.sy, b.sw, b.sh, b.sx, b.sy, b.sw, b.sh);
   };
 
   const compose = () => {
@@ -276,12 +273,30 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(paperLayer, 0, 0);
     ctx.drawImage(inkLayer, 0, 0);
+    ctx.drawImage(liveLayer, 0, 0);
   };
 
-  // While a stroke is being drawn only the pixels it can have touched are
-  // re-composited. Re-blitting the full canvas on every pointermove is what
-  // made the pen stutter; a dirty box keeps each frame tiny.
-  let dirty = null;   // {x0,y0,x1,y1} in CSS px
+  const clearLive = () => {
+    const b = pixelBox(livePrev);
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (b) lctx.clearRect(b.sx, b.sy, b.sw, b.sh);
+    else lctx.clearRect(0, 0, liveLayer.width, liveLayer.height);
+    livePrev = null;
+  };
+
+  const drawLive = () => {
+    if (!current || current.e || !w || !h) return;
+    const box = unionBox(livePrev, strokeBox(current));
+    const b = pixelBox(box);
+    if (!b) return;
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(b.sx, b.sy, b.sw, b.sh);
+    lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawStroke(lctx, current);
+    composeArea(b);
+    livePrev = strokeBox(current);
+  };
+
   const growDirty = (x, y, pad) => {
     if (!dirty) dirty = { x0: x - pad, y0: y - pad, x1: x + pad, y1: y + pad };
     else {
@@ -292,37 +307,48 @@
     }
   };
 
-  // mark the box a freshly drawn segment can have touched
-  const addDirty = (p, strokeW) => {
-    const pad = Math.max(3, strokeW * 1.4);
-    growDirty(p.x, p.y, pad);
-  };
-
-  let paintQueued = false;
   const flushDirty = () => {
-    paintQueued = false;
     if (!dirty || !w || !h) return;
-    const x = Math.max(0, Math.floor(dirty.x0));
-    const y = Math.max(0, Math.floor(dirty.y0));
-    const x2 = Math.min(w, Math.ceil(dirty.x1));
-    const y2 = Math.min(h, Math.ceil(dirty.y1));
+    const b = pixelBox(dirty);
     dirty = null;
-    if (x2 <= x || y2 <= y) return;
-    const sx = Math.floor(x * dpr), sy = Math.floor(y * dpr);
-    const sw = Math.max(1, Math.ceil((x2 - x) * dpr)), sh = Math.max(1, Math.ceil((y2 - y) * dpr));
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(sx, sy, sw, sh);
-    ctx.drawImage(paperLayer, sx, sy, sw, sh, sx, sy, sw, sh);
-    ctx.drawImage(inkLayer, sx, sy, sw, sh, sx, sy, sw, sh);
+    composeArea(b);
   };
 
-  // Coalesce pointer moves into one paint per animation frame. A 120 Hz stylus
-  // would otherwise run the whole draw path twice as often as the screen can
-  // even show it.
+  // One live redraw (or one eraser blit) per animation frame, even on a 240 Hz
+  // stylus.
+  let paintQueued = false;
   const schedulePaint = () => {
     if (paintQueued) return;
     paintQueued = true;
-    requestAnimationFrame(flushDirty);
+    requestAnimationFrame(() => {
+      paintQueued = false;
+      if (current && !current.e) drawLive();
+      else flushDirty();
+    });
+  };
+
+  const eraseDot = (p, width) => {
+    ictx.save();
+    ictx.globalCompositeOperation = 'destination-out';
+    ictx.fillStyle = '#000';
+    ictx.beginPath();
+    ictx.arc(p.x, p.y, Math.max(0.6, width / 2), 0, Math.PI * 2);
+    ictx.fill();
+    ictx.restore();
+  };
+
+  const eraseLine = (a, b, width) => {
+    ictx.save();
+    ictx.globalCompositeOperation = 'destination-out';
+    ictx.strokeStyle = '#000';
+    ictx.lineWidth = Math.max(0.6, width);
+    ictx.lineCap = 'round';
+    ictx.lineJoin = 'round';
+    ictx.beginPath();
+    ictx.moveTo(a.x, a.y);
+    ictx.lineTo(b.x, b.y);
+    ictx.stroke();
+    ictx.restore();
   };
 
   // The ink layer is reconciled from the stroke list. Pen strokes paint on top
@@ -331,19 +357,34 @@
   // interleaved. Without this an undo (or a resize) brought erased ink back.
   const rebuildInk = () => {
     // Re-assigning width/height CLEARS the canvas and resets its whole context
-    // state, so the transform and composite operation must be restored after.
-    if (inkLayer.width !== canvas.width || inkLayer.height !== canvas.height) {
-      inkLayer.width = canvas.width;
-      inkLayer.height = canvas.height;
+    // state, so the transforms and composite operation must be restored after.
+    const W = canvas.width, H = canvas.height;
+    if (inkLayer.width !== W || inkLayer.height !== H) {
+      inkLayer.width = W;
+      inkLayer.height = H;
+    }
+    if (liveLayer.width !== W || liveLayer.height !== H) {
+      liveLayer.width = W;
+      liveLayer.height = H;
     }
     ictx.setTransform(1, 0, 0, 1, 0, 0);
     ictx.globalCompositeOperation = 'source-over';
     ictx.globalAlpha = 1;
     ictx.clearRect(0, 0, inkLayer.width, inkLayer.height);
     ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(0, 0, liveLayer.width, liveLayer.height);
+    livePrev = null;
     strokes.filter(s => !s.e).forEach(paint);
     strokes.filter(s => s.e).forEach(paint);
-    if (current) paint(current);
+    if (current) {
+      if (current.e) paint(current);
+      else {
+        lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawStroke(lctx, current);
+        livePrev = strokeBox(current);
+      }
+    }
   };
 
   const repaint = () => { paintPaper(); rebuildInk(); compose(); };
@@ -353,7 +394,7 @@
     w: erasing ? eraserWidth() : penWidth(),
     e: erasing,
     p: [pt],
-    // per-point force (0.35..1) so a stroke can swell and thin like a real pen
+    // per-point force (kept with the stroke so a replay keeps its data)
     pv: [pt.v == null ? 0.75 : pt.v]
   });
 
@@ -363,6 +404,7 @@
     if (ops.length > MAX_UNDO) ops.shift();
     syncTools();
   };
+
 
   /* ---------- resize / paper size ---------- */
   const fit = () => {
@@ -576,10 +618,14 @@
     drawingId = e.pointerId;
     const start = position(e);
     current = newStroke(start);
-    segment(current, 0);
-    const rr = Math.max(3, current.w);
-    growDirty(start.x, start.y, rr);
-    flushDirty();
+    livePrev = null;
+    if (current.e) {
+      eraseDot(start, current.w);
+      growDirty(start.x, start.y, current.w);
+      flushDirty();
+    } else {
+      drawLive();
+    }
     syncTools();
   });
 
@@ -592,25 +638,34 @@
     for (const ev of list) {
       const p = position(ev);
       const last = current.p[current.p.length - 1];
-      if (Math.hypot(p.x - last.x, p.y - last.y) < minGap) continue;
-      // Pressure is real on a stylus and simulated from speed otherwise: quick
-      // flicks thin the line, slow careful strokes keep it full.
-      let v;
-      if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
-        v = 0.35 + Math.min(1, ev.pressure) * 0.65;
-      } else {
-        const dt = Math.max(1, ev.timeStamp - (current.t || ev.timeStamp - 16));
-        const speed = Math.hypot(p.x - last.x, p.y - last.y) / dt;  // px per ms
-        v = Math.max(0.3, Math.min(1, 1.05 - speed * 1.6));
-        current.t = ev.timeStamp;
+      const dist = Math.hypot(p.x - last.x, p.y - last.y);
+      if (dist < minGap) continue;
+      let pressure = 0.75;
+      if (!current.e) {
+        // Pressure is real on a stylus and simulated from speed otherwise.
+        if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
+          pressure = 0.35 + Math.min(1, ev.pressure) * 0.65;
+        } else {
+          const dt = Math.max(1, ev.timeStamp - (current.t || ev.timeStamp - 16));
+          const speed = dist / dt;  // px per ms
+          pressure = Math.max(0.3, Math.min(1, 1.05 - speed * 1.6));
+          current.t = ev.timeStamp;
+        }
+        // Change the width slowly instead of per segment. Because the whole
+        // stroke is repainted each frame this reads as ink swelling, not ribs.
+        const target = penWidth() * (0.82 + 0.34 * pressure);
+        current.w += (target - current.w) * 0.15;
       }
       current.p.push({ x: p.x, y: p.y });
-      current.pv.push(v);
-      addDirty(p, current.w);
+      current.pv.push(pressure);
+      if (current.e) {
+        eraseLine(last, p, current.w);
+        growDirty(last.x, last.y, current.w);
+        growDirty(p.x, p.y, current.w);
+      }
       added++;
     }
     if (!added) return;
-    segment(current, current.p.length - added - 1);
     schedulePaint();
   });
 
@@ -619,6 +674,13 @@
     try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
     drawingId = null;
     if (current) {
+      if (current.e) {
+        flushDirty();
+      } else {
+        // commit the finished stroke to the ink layer; the live copy goes away
+        drawStroke(ictx, current);
+        clearLive();
+      }
       addStroke(current);
       current = null;
     }

@@ -524,7 +524,11 @@
         fit();
         panel.focus({ preventScroll: true });
       });
-      if (window.matchMedia('(pointer: coarse)').matches) showTip('Drag two fingers to move and zoom', 3600);
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        showTip('Drag two fingers to move and zoom', 3600);
+      } else {
+        showTip('Ctrl + scroll to zoom · Space + drag to move', 3600);
+      }
     } else {
       abandonStroke();
       active.clear();

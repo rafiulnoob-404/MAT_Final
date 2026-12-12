@@ -70,6 +70,9 @@ opens a small grid-paper pad for quick working:
 - **Eraser** rubs out ink under the cursor, **undo** steps back (including
   undoing a clear), **clear** empties the sheet, and **✕** or **Escape**
   closes the pad. On touch screens a tap outside it closes the pad too.
+- The pad is mostly paper: a slim title bar, then the grid canvas filling about
+  three quarters of the panel, with compact colour/pen/eraser controls beneath.
+  A short usage hint appears on the paper once and fades away.
 - Ink stays on the pad while it is closed and re-opened, survives rotation and
   resizing, and the pen colour/width choice is remembered per browser. In the
   dark theme the paper turns dark and the ink brightens so it stays readable.

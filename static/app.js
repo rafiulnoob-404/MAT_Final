@@ -108,7 +108,13 @@ function dash(){
  $('#sb').innerHTML=Object.keys(SL).map(k=>{
   const L=IDX.filter(q=>sbk(q)===k),s=stats(L),f=new Set(L.map(q=>q.f)).size;
   return`<button class="card tile" data-k="${k}"><span class="rwrap">${ring(pc(s.c,s.c+s.i),84)}</span><b>${SL[k]}</b><span class="mut">${cnt(s.a)}/${cnt(s.t)} done · ${cnt(f)} files</span><div class="track"><i data-w="${pc(s.a,s.t)}" style="width:0%"></i></div></button>`}).join('');
- $('#sb').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;clearPracticeScope();F={co:'all',mo:'all',ph:k==='MT'?'MT':'all',sb:new Set(k==='MT'?[]:[k])};fUI();stc();tab('questions');build()});
+ $('#sb').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;clearPracticeScope();
+  F={co:'all',mo:'all',ph:k==='MT'?'MT':'all',sb:new Set(k==='MT'?[]:[k])};fUI();
+  // A subject whose questions have all been answered would otherwise open an
+  // empty round: fall back to every question in it and say why.
+  if(sv!=='all'&&!IDX.some(q=>okq(q))){sv='all';toast(`All ${SL[k]} questions are already attempted — practising all`,1)}
+  stc();tab('questions');build()});
  const root=$('#t-dash');
  const nums=[...root.querySelectorAll('.cnt-n')].map(el=>[el,+el.dataset.n]);
  const rings=[...root.querySelectorAll('.rp')].map(el=>[el,el.parentElement.querySelector('.rt'),+el.dataset.c,+el.dataset.p]);
@@ -179,6 +185,17 @@ function okq(q,status=sv){
   &&(!F.sb.size||(q.ph!=='MT'&&F.sb.has(q.sb)))&&(status==='all'||(status==='new'?!q.st:q.st===status));
 }
 function build(){queue=shuf(IDX.filter(q=>okq(q)));cur=0;sess={c:0,i:0,s:0};show()}
+// Restarting after a file round must not dead-end when every question in the
+// current status filter has just been answered: widen to all and say so.
+function restartRound(){
+ if(!IDX.some(q=>okq(q))){
+  sv='all';
+  if(practiceScope){practiceScope={...practiceScope,status:'all'};updatePracticeScope()}
+  stc();
+  toast('Nothing left with that status — practising all questions',1);
+ }
+ build();
+}
 
 function updatePracticeScope(){
  $('#practice-scope').hidden=!practiceScope;
@@ -229,7 +246,14 @@ async function show(){
   if(otherStatus)$('#show-all-status').onclick=()=>{sv='all';stc();build()};
   $('#cnt').textContent='';return
  }
- if(cur>=queue.length){$('#cnt').textContent='';$('#card').innerHTML=`<div class="card q">Round complete: ${sess.c} correct, ${sess.i} incorrect, ${sess.s} skipped.<div class="acts"><button class="btn p" id="again">Shuffle again</button></div></div>`;$('#again').onclick=build;return}
+ if(cur>=queue.length){
+  $('#cnt').textContent='';
+  const back=practiceScope&&practiceScope.file?`<button class="btn" id="again-back">Back to file</button>`:'';
+  $('#card').innerHTML=`<div class="card q">Round complete: ${sess.c} correct, ${sess.i} incorrect, ${sess.s} skipped.<div class="acts"><button class="btn p" id="again">Shuffle again</button>${back}</div>${back?`<p class="mut">Shuffle again resumes ${esc(fileLabel(practiceScope.file))}; it drops the status filter if nothing matches.</p>`:''}</div>`;
+  $('#again').onclick=restartRound;
+  if($('#again-back'))$('#again-back').onclick=()=>{const f=practiceScope.file;tab('files');openFile(f)};
+  return
+ }
  const r=queue[cur];
  $('#cnt').textContent=`${cur+1} / ${queue.length}`;
  let q=QC.get(key(r));
@@ -703,14 +727,14 @@ function filesUI(){
  let pick=candidates.find(e=>e.f===localStorage.lastFile)||[...candidates].sort((a,b)=>b.u-a.u||cName(a,b))[0];
  const cont=$('#f-cont');
  const showCont=pick&&!q&&FST==='all';
- cont.innerHTML=showCont?`<div class="card cont-card"><div class="cont-info"><span class="mut">Continue where you left off</span><b>${esc(pick.label)}</b><span class="mut">${pick.u} of ${pick.k.t} questions still unattempted</span></div><button type="button" class="btn p" id="cont-go">Practice new</button></div>`:'';
+ cont.innerHTML=showCont?`<div class="card cont-card"><div class="cont-info"><span class="mut">Continue where you left off</span><b>${esc(pick.label)}</b><span class="mut">${pick.u} of ${pick.k.t} questions still unattempted</span></div><button type="button" class="btn p" id="cont-go">Practice unattempted</button></div>`:'';
  if(showCont)$('#cont-go').onclick=()=>practiceFile(pick.f,null,'new');
  $('#fl').innerHTML=list.length?`<div class="file-list">`+list.map(e=>{
   const k=e.k,bits=[`${k.t} question${k.t===1?'':'s'}`,`${k.a} done`];
   if(e.u)bits.push(`${e.u} new`);
   if(k.i)bits.push(`${k.i} incorrect`);
   return `<button type="button" class="card tile" data-f="${e.f}"><b class="file-name">${esc(e.label)}</b><span class="mut">${bits.join(' · ')}</span><div class="track"><i style="width:${pc(k.a,k.t)}%"></i></div></button>`;
- }).join('')+`</div>`:`<div class="mut">${FILES.length?`No files match${q?` “${esc($('#f-q').value.trim())}”`:''} these filters.`:'No question files yet. Create one from the template to get started.'}</div>`;
+ }).join('')+`</div>`:`<div class="mut">${FILES.length?(q?`No files match “${esc($('#f-q').value.trim())}”.`:'No files match these filters.'):'No question files yet. Create one from the template to get started.'}</div>`;
  $('#fl').querySelectorAll('.tile').forEach(b=>b.onclick=()=>openFile(b.dataset.f))}
 $('#f-q').oninput=()=>{clearTimeout(fqTimer);fqTimer=setTimeout(filesUI,120)};
 $('#f-sort').onchange=e=>{FSORT=e.target.value;filesUI()};

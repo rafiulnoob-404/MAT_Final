@@ -32,6 +32,7 @@ u,ins{text-decoration-line:underline;text-decoration-color:currentColor;text-dec
 .file-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px}
 .file-info{min-width:0}
 .file-info h3{overflow-wrap:anywhere}
+.file-info .mut{display:block}
 .file-acts{display:flex;gap:10px;flex-wrap:wrap}
 .sortsel{width:auto;padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:700}
 .cont-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:2px 0 20px;padding:14px 18px;border-radius:20px}
@@ -128,9 +129,12 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .tw-h{display:none!important}
 .note.lg.typing{cursor:pointer}
 /* Card search and the shuffled study session. */
-.search{flex:1 1 220px;min-width:0;border:0;border-radius:999px;background:var(--bg);color:var(--tx);padding:10px 18px;font:inherit;font-weight:600;outline:none;box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2);-webkit-appearance:none;appearance:none}
+.search-field{display:flex;align-items:center;gap:9px;flex:1 1 240px;min-width:0;margin:0;padding:0 15px;background:var(--bg);border-radius:15px;color:var(--tx);font:inherit;font-size:inherit;font-weight:inherit;cursor:text;box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
+.search-field:focus-within{box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2),0 0 0 2px var(--ac)}
+.search-field svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.search{flex:1 1 auto;width:100%;min-width:0;border:0;background:none;color:var(--tx);padding:11px 0;font:inherit;font-weight:600;outline:none;box-shadow:none;-webkit-appearance:none;appearance:none}
 .search::placeholder{color:var(--mut);font-weight:600}
-.search:focus{box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2),0 0 0 2px var(--ac)}
+.search:focus{box-shadow:none}
 #shufb[aria-pressed=true]{color:var(--ac);box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
 [data-theme=dark] #shufb[aria-pressed=true]{color:var(--tx)}
 .study-shell{max-width:620px;margin:0 auto}

@@ -5,11 +5,14 @@
  * grid grows with it so the writing stays comfortable. Five paper styles can be
  * swapped with one tap.
  *
- * Two offscreen layers keep it fast and safe:
+ * Three offscreen layers keep it fast and safe:
  *   paperLayer — paper colour + grid/pattern, redrawn only when it changes
- *   inkLayer   — the handwriting; the eraser cuts only this layer, so erasing
- *                can never damage the grid behind it
- * A frame is just two bitmap blits, which is cheap even mid-scribble.
+ *   inkLayer   — the committed handwriting; the eraser cuts only this layer,
+ *                so erasing can never damage the grid behind it
+ *   liveLayer  — the stroke under the pen, redrawn from scratch each frame so
+ *                it can keep reshaping without leaving anything behind
+ * A frame is a few bitmap blits of the region that changed, which stays cheap
+ * even mid-scribble.
  */
 (() => {
   const fab = document.getElementById('pad-fab');

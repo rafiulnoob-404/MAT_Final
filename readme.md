@@ -54,6 +54,20 @@ File names are `[Coaching]_[Mode]_[Phase]_[Subject]_[Number].md`, for example
 `U_OFF_P_B_3.md` (UNMESH/MAP, Offline, Paper Final, Biology, file 3) or
 `U_ON_MT_1.md` (UNMESH/MAP, Online, Model Test, file 1).
 
+## Hand-calculation pad
+
+A floating **হাতে হিসাব** button sits at the bottom-right of every screen
+(above the mobile bottom nav). It opens a small grid paper pad that works with
+touch, stylus and mouse: pick ink colour (six presets or the custom colour
+picker), choose a thin/medium/thick pen, switch to the eraser, undo, clear the
+whole sheet, or close with the ✕ button or **Escape**. Ink stays on the pad
+while it is closed and re-opened, survives window rotation/resizing, and the
+tool choice is remembered per browser. The pad is announced as a dialog and all
+controls are keyboard reachable.
+
+Storage changes sync to GitHub quietly in the background; there is no sync bar
+on the home page.
+
 ## Flashcards, AI and fonts
 
 - Flashcards are subject-wise Markdown files; KaTeX works in card content.

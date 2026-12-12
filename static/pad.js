@@ -5,11 +5,14 @@
  * grid grows with it so the writing stays comfortable. Five paper styles can be
  * swapped with one tap.
  *
- * Two offscreen layers keep it fast and safe:
+ * Three offscreen layers keep it fast and safe:
  *   paperLayer — paper colour + grid/pattern, redrawn only when it changes
- *   inkLayer   — the handwriting; the eraser cuts only this layer, so erasing
- *                can never damage the grid behind it
- * A frame is just two bitmap blits, which is cheap even mid-scribble.
+ *   inkLayer   — the committed handwriting; the eraser cuts only this layer,
+ *                so erasing can never damage the grid behind it
+ *   liveLayer  — the stroke under the pen, redrawn from scratch each frame so
+ *                it can keep reshaping without leaving anything behind
+ * A frame is a few bitmap blits of the region that changed, which stays cheap
+ * even mid-scribble.
  */
 (() => {
   const fab = document.getElementById('pad-fab');
@@ -36,6 +39,17 @@
   let open = false;
   let color = '#602031';
   let size = 4;
+  // Pen styles, as on a Galaxy Note: three solids plus a dashed and a dotted nib.
+  // The solid ones carry their own width; the patterned ones reuse the last one.
+  const STYLES = {
+    thin: { size: 2, pattern: 'solid' },
+    medium: { size: 4, pattern: 'solid' },
+    thick: { size: 7, pattern: 'solid' },
+    dashed: { pattern: 'dashed' },
+    dotted: { pattern: 'dotted' }
+  };
+  let penStyle = 'medium';
+  let straighten = false;
   let erasing = false;
   let paper = 'grid';
   let strokes = [];          // committed strokes in CSS pixels
@@ -58,13 +72,20 @@
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     if (typeof saved.color === 'string' && /^#[0-9a-f]{6}$/i.test(saved.color)) color = saved.color;
-    if ([2, 4, 7].includes(saved.size)) size = saved.size;
+    if (STYLES[saved.style]) penStyle = saved.style;
+    if (STYLES[penStyle].size) size = STYLES[penStyle].size;
+    else if ([2, 4, 7].includes(saved.size)) size = saved.size;
+    if (typeof saved.straighten === 'boolean') straighten = saved.straighten;
     if (PAPERS.includes(saved.paper)) paper = saved.paper;
     if (Number.isInteger(saved.scale) && saved.scale >= 0 && saved.scale < SIZES.length) ladderIdx = saved.scale;
   } catch (_) { /* storage can be unavailable; defaults are fine */ }
 
   const savePrefs = () => {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ color, size, paper, scale: ladderIdx })); } catch (_) {}
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        color, size, paper, scale: ladderIdx, style: penStyle, straighten
+      }));
+    } catch (_) {}
   };
 
   /* ---------- theme ---------- */
@@ -90,6 +111,7 @@
   const effScale = () => (baseH && h ? h / baseH : 1);   // 100 % at the default size
   // Pen width follows the paper so bigger squares get a pen that matches them,
   // without ever turning into a slab on the smallest setting.
+  const pattern = () => STYLES[penStyle].pattern;
   const penWidth = () => size * Math.max(0.72, Math.min(1.45, Math.pow(effScale(), 0.5)));
   const eraserWidth = () => Math.max(12, size * 4) * Math.max(0.75, Math.min(1.25, Math.pow(effScale(), 0.35)));
 
@@ -177,97 +199,350 @@
   };
 
   /* ---------- ink ---------- */
-  const style = (s) => {
-    ictx.save();
-    ictx.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
-    ictx.strokeStyle = paintColor(s.c);
-    ictx.fillStyle = ictx.strokeStyle;
-    ictx.lineWidth = s.w;
-    ictx.lineCap = 'round';
-    ictx.lineJoin = 'round';
-    ictx.miterLimit = 2;
+  // Three bitmaps: paper, committed ink and the stroke currently under the pen.
+  // The live stroke is redrawn from scratch on every frame, so the line can keep
+  // reshaping while it is written.
+  //
+  // The ink itself is an S-Pen style band rather than a stroked polyline: the
+  // centreline is resampled every ~1.2 px, every sample carries a width taken
+  // from the force of the nib, and the outline of that width is filled as one
+  // closed polygon with round caps. That is what lets a stroke swell under
+  // pressure, thin into a fast flick, and taper at the ends — a single
+  // lineWidth could only ever draw one constant thickness.
+  const liveLayer = document.createElement('canvas');
+  const lctx = liveLayer.getContext('2d');
+
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+
+  const paintStyle = (c, s) => {
+    c.save();
+    c.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
+    c.fillStyle = paintColor(s.c);
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
   };
 
-  // ---------------------------------------------------------------------------
-  // Smooth, variable-flow ink.
-  //
-  // Raw pointer samples are jagged: a fast diagonal arrives as visible corners.
-  // Instead of joining raw points with straight lines, each pair of samples is
-  // joined with a quadratic curve that bends through the midpoint of the next
-  // pair, so direction changes are rounded off (the classic midpoint-spline
-  // trick). Catmull-Rom control points would be smoother still, but they can
-  // overshoot on tight reversals, which looks like a wobble when signing.
-  //
-  // Width is still driven per segment by the recorded force, so the line swells
-  // and thins as before - it just does it along a curve now instead of a chain
-  // of straight ribs.
-  // ---------------------------------------------------------------------------
   const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-  const pathTail = (s, from) => {
-    const p = s.p, pv = s.pv || [];
-    const base = s.w;
+  /* Width along a stroke. A real S-Pen line swells where the nib is pressed and
+     thins on a quick flick, so force drives the width here too; the eraser is
+     the one ink that keeps a constant width. */
+  const widthOf = (s, i) => {
+    if (s.e) return Math.max(0.6, s.w);
+    const v = s.pv && s.pv[i] != null ? clamp(s.pv[i], 0, 1) : 0.75;
+    // ~3x between a feather touch and a firm press, the range an S-Pen nib has
+    return Math.max(0.5, s.w * (0.45 + 1.05 * v));
+  };
+
+  /* Force changes are smoothed twice over, first across the samples and then
+     again while the spine is resampled, so the outline flows instead of
+     stepping at every sample. */
+  const smoothWidths = (s) => {
+    const n = s.p.length, wv = new Array(n);
+    for (let i = 0; i < n; i++) wv[i] = widthOf(s, i);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i < n - 1; i++) wv[i] = (wv[i - 1] + 2 * wv[i] + wv[i + 1]) / 4;
+    }
+    return wv;
+  };
+
+  /* The centreline is the same midpoint-quadratic spline as before, but it is
+     resampled every ~1.2 px and each sample carries a width. Dense samples are
+     what let the edges of the ink stay smooth even when the pointer only sent a
+     few far-apart points (a fast flick). */
+  const spineOf = (s) => {
+    const p = s.p, n = p.length;
+    const wv = smoothWidths(s);
+    const widthAt = (fi) => {
+      const i = clamp(Math.floor(fi), 0, n - 1), j = Math.min(n - 1, i + 1);
+      const t = clamp(fi - i, 0, 1);
+      return wv[i] * (1 - t) + wv[j] * t;
+    };
+    const out = [{ x: p[0].x, y: p[0].y, w: widthAt(0.5) }];
+    const pushQuad = (a, c, b, fi0, fi1) => {
+      const chord = Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
+      const steps = clamp(Math.ceil(chord / 1.2), 4, 72);
+      for (let k = 1; k <= steps; k++) {
+        const u = k / steps, iu = 1 - u;
+        out.push({
+          x: iu * iu * a.x + 2 * iu * u * c.x + u * u * b.x,
+          y: iu * iu * a.y + 2 * iu * u * c.y + u * u * b.y,
+          w: widthAt(fi0 + (fi1 - fi0) * u)
+        });
+      }
+    };
+    if (n === 2) {
+      pushQuad(p[0], mid(p[0], p[1]), p[1], 0, 1);
+      return out;
+    }
+    for (let i = 1; i <= n - 2; i++) {
+      const a = i === 1 ? p[0] : mid(p[i - 1], p[i]);
+      pushQuad(a, p[i], mid(p[i], p[i + 1]), i - 0.5, i + 0.5);
+    }
+    // the short tail from the last midpoint to the final sample
+    pushQuad(mid(p[n - 2], p[n - 1]), p[n - 1], p[n - 1], n - 1.5, n - 1);
+    return out;
+  };
+
+  /* A moving average over a fixed ~2.5 px of centreline: enough to swallow the
+     tremor of a slow hand and the stair-stepping of a mouse, small enough that a
+     deliberate sharp reversal still comes out sharp. */
+  const smoothSpine = (pts, reach = 2) => {
+    const n = pts.length;
+    if (n < 3) return pts;
+    const out = pts.map((q) => ({ ...q }));
+    for (let i = 1; i < n - 1; i++) {
+      let sx = 0, sy = 0, sw = 0, k = 0;
+      for (let j = Math.max(0, i - reach); j <= Math.min(n - 1, i + reach); j++) {
+        sx += pts[j].x; sy += pts[j].y; sw += pts[j].w; k++;
+      }
+      out[i] = { x: sx / k, y: sy / k, w: sw / k };
+    }
+    return out;
+  };
+
+  /* Nib pressure ramps in and out, so the very ends of a stroke are a little
+     finer than its body — the rounded, slightly tapered tip an S-Pen leaves. */
+  const taperSpine = (pts, base) => {
+    const n = pts.length;
+    if (n < 3) return pts;
+    const d = new Array(n).fill(0);
+    for (let i = 1; i < n; i++) {
+      d[i] = d[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    }
+    const len = d[n - 1];
+    if (len <= 0.01) return pts;
+    const tl = Math.min(3 * base, len * 0.4);
+    if (tl <= 0.01) return pts;
+    const ramp = (v) => 0.55 + 0.45 * Math.min(1, v / tl);
+    for (let i = 0; i < n; i++) pts[i].w *= Math.min(ramp(d[i]), ramp(len - d[i]));
+    return pts;
+  };
+
+  /* On a bend tighter than the nib is wide, the inside edge of the band folds
+     through itself and leaves a pinched notch. A real nib cannot lay a stroke
+     wider than the turn it is making either, so the width is capped by the local
+     turn radius and then smoothed again — the line narrows into the corner, the
+     way a pen does. */
+  const limitByCurvature = (pts) => {
+    const n = pts.length;
+    if (n < 3) return pts;
+    const cap = new Array(n).fill(Infinity);
+    for (let i = 1; i < n - 1; i++) {
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      const d1 = Math.hypot(b.x - a.x, b.y - a.y);
+      const d2 = Math.hypot(c.x - b.x, c.y - b.y);
+      if (d1 < 1e-4 || d2 < 1e-4) continue;
+      let turn = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x);
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      const radius = ((d1 + d2) / 2) / Math.max(1e-4, Math.abs(turn));
+      cap[i] = 1.9 * radius;
+    }
+    for (let i = 0; i < n; i++) pts[i].w = Math.min(pts[i].w, cap[i]);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i < n - 1; i++) {
+        pts[i].w = Math.min(pts[i].w, (pts[i - 1].w + 2 * pts[i].w + pts[i + 1].w) / 4);
+      }
+    }
+    for (let i = 0; i < n; i++) pts[i].w = Math.max(0.4, pts[i].w);
+    return pts;
+  };
+
+  /* The filled outline of the ink: one closed polygon, left edge forward, a
+     round cap, right edge back, a round cap. Filling (not stroking) is what
+     makes the width vary along the stroke instead of being one lineWidth. */
+  const bandPath = (c, pts) => {
+    const n = pts.length;
+    const L = [], R = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[i > 0 ? i - 1 : 0], b = pts[i < n - 1 ? i + 1 : n - 1];
+      let tx = b.x - a.x, ty = b.y - a.y;
+      const l = Math.hypot(tx, ty) || 1;
+      tx /= l; ty /= l;
+      const hw = pts[i].w / 2;
+      L.push({ x: pts[i].x - ty * hw, y: pts[i].y + tx * hw });
+      R.push({ x: pts[i].x + ty * hw, y: pts[i].y - tx * hw });
+    }
+    const ang = (c0, q) => Math.atan2(q.y - c0.y, q.x - c0.x);
+    c.beginPath();
+    c.moveTo(L[0].x, L[0].y);
+    for (let i = 1; i < n; i++) c.lineTo(L[i].x, L[i].y);
+    const e = pts[n - 1], hwE = e.w / 2, a0 = ang(e, L[n - 1]);
+    for (let k = 1; k <= 9; k++) {
+      const a = a0 - (Math.PI * k) / 9;
+      c.lineTo(e.x + Math.cos(a) * hwE, e.y + Math.sin(a) * hwE);
+    }
+    for (let i = n - 1; i >= 0; i--) c.lineTo(R[i].x, R[i].y);
+    const s0 = pts[0], hw0 = s0.w / 2, a1 = ang(s0, R[0]);
+    for (let k = 1; k <= 9; k++) {
+      const a = a1 - (Math.PI * k) / 9;
+      c.lineTo(s0.x + Math.cos(a) * hw0, s0.y + Math.sin(a) * hw0);
+    }
+    c.closePath();
+  };
+
+  /* Ramer-Douglas-Peucker: with "straighten lines" on, the samples are reduced
+     to the corners that actually matter, so a shaky hand-drawn rule lands as a
+     clean straight line while a genuine curve keeps its bend. */
+  const simplifyPoints = (p, tol) => {
+    if (p.length < 3) return p;
+    const keep = new Array(p.length).fill(false);
+    keep[0] = keep[p.length - 1] = true;
+    const stack = [[0, p.length - 1]];
+    while (stack.length) {
+      const [a, b] = stack.pop();
+      const dx = p[b].x - p[a].x, dy = p[b].y - p[a].y;
+      const len = Math.hypot(dx, dy) || 1;
+      let far = -1, best = tol;
+      for (let i = a + 1; i < b; i++) {
+        const d = Math.abs((p[i].x - p[a].x) * dy - (p[i].y - p[a].y) * dx) / len;
+        if (d > best) { best = d; far = i; }
+      }
+      if (far > 0) { keep[far] = true; stack.push([a, far], [far, b]); }
+    }
+    return p.filter((_, i) => keep[i]);
+  };
+
+  /* Evenly spaced round dots, for the dotted nib. */
+  const dotsAlong = (pts, step) => {
+    const out = [{ x: pts[0].x, y: pts[0].y, w: pts[0].w }];
+    let walked = 0, next = step;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < 1e-6) continue;
+      while (walked + d >= next) {
+        const t = (next - walked) / d;
+        out.push({
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          w: a.w + (b.w - a.w) * t
+        });
+        next += step;
+      }
+      walked += d;
+    }
+    return out;
+  };
+
+  /* Alternating runs of ink and paper along the centreline, for the dashed
+     nib. Each run is its own rounded band, so the dashes stay crisp no matter
+     how the stroke curves. */
+  const patternSlices = (pts, on, off) => {
+    const slices = [];
+    let cur = [pts[0]], drawing = true, left = on;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < 1e-6) { if (drawing) cur.push(b); continue; }
+      let used = 0;
+      while (used < d - 1e-6) {
+        const step = Math.min(left, d - used);
+        const t = (used + step) / d;
+        const q = {
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          w: a.w + (b.w - a.w) * t
+        };
+        if (drawing) cur.push(q);
+        used += step;
+        left -= step;
+        if (left <= 1e-6) {
+          if (drawing) { slices.push(cur); cur = null; }
+          drawing = !drawing;
+          left = drawing ? on : off;
+          if (drawing) cur = [q];
+        }
+      }
+    }
+    if (drawing && cur && cur.length > 1) slices.push(cur);
+    return slices;
+  };
+
+  const drawStroke = (c, s) => {
+    const p = s.p;
+    if (!p.length) return;
+    paintStyle(c, s);
     if (p.length === 1) {
-      ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, base / 2), 0, Math.PI * 2);
-      ictx.fill();
+      c.beginPath();
+      c.arc(p[0].x, p[0].y, Math.max(0.6, widthOf(s, 0) / 2), 0, Math.PI * 2);
+      c.fill();
+      c.restore();
       return;
     }
-    const force = (i) => (pv[i] == null ? 0.75 : pv[i]);
-
-    // A stroke is a chain of short quadratic runs. Each run starts at the
-    // midpoint between the previous pair (or at the first point) and curves
-    // through point i to the midpoint between i and i+1.
-    // When repainting a tail we must start exactly where the previous frame
-    // stopped, otherwise the first run of the tail is drawn from the wrong
-    // midpoint and a sliver of the stroke goes missing every resize.
-    let i = Math.max(1, from);
-    let fromPt;
-    if (i === 1) fromPt = p[0];
-    else if (i === p.length - 1) fromPt = mid(p[i - 2], p[i - 1]);
-    else fromPt = mid(p[i - 1], p[i]);
-    for (; i < p.length; i++) {
-      const f = (force(i) + force(i - 1)) / 2;
-      ictx.lineWidth = Math.max(0.6, base * (0.55 + f * 0.9));
-      const end = i === p.length - 1 ? p[i] : mid(p[i], p[i + 1]);
-      ictx.beginPath();
-      ictx.moveTo(fromPt.x, fromPt.y);
-      ictx.quadraticCurveTo(p[i].x, p[i].y, end.x, end.y);
-      ictx.stroke();
-      fromPt = end;
+    // straighten only narrows the sample list; the curve is still built from it
+    let view = s;
+    if (s.sr) {
+      const src = simplifyPoints(p, Math.max(5, s.w * 1.7));
+      const avg = s.pv && s.pv.length ? s.pv.reduce((a, b) => a + b, 0) / s.pv.length : 0.75;
+      view = { ...s, p: src, pv: src.map(() => avg) };
     }
+    const spine = smoothSpine(spineOf(view));
+    const nib = s.e ? 'solid' : (s.st || 'solid');
+    if (nib === 'dotted') {
+      const step = Math.max(4.2, s.w * 1.55);
+      for (const q of dotsAlong(spine, step)) {
+        c.beginPath();
+        c.arc(q.x, q.y, Math.max(0.55, q.w / 2), 0, Math.PI * 2);
+        c.fill();
+      }
+    } else if (nib === 'dashed') {
+      const on = Math.max(5.5, s.w * 2.4), off = Math.max(4, s.w * 1.7);
+      for (const sl of patternSlices(spine, on, off)) {
+        if (sl.length < 2) {
+          const q = sl[0];
+          if (q) { c.beginPath(); c.arc(q.x, q.y, Math.max(0.55, q.w / 2), 0, Math.PI * 2); c.fill(); }
+          continue;
+        }
+        bandPath(c, limitByCurvature(sl));
+        c.fill();
+      }
+    } else {
+      bandPath(c, limitByCurvature(taperSpine(spine, s.w)));
+      c.fill();
+    }
+    c.restore();
   };
 
-  const paint = (s) => {
-    const p = s.p;
-    if (!p.length) return;
-    style(s);
-    if (p.length === 1) {
-      ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
-      ictx.fill();
-    } else {
-      pathTail(s, 1);
+  const paint = (s) => drawStroke(ictx, s);
+
+  /* boxes, in CSS pixels, around the live stroke and the eraser segment */
+  const strokeBox = (s) => {
+    const p = s.p, pad = s.w * 0.9 + 3;
+    let x0 = p[0].x, y0 = p[0].y, x1 = x0, y1 = y0;
+    for (let i = 1; i < p.length; i++) {
+      const q = p[i];
+      if (q.x < x0) x0 = q.x; else if (q.x > x1) x1 = q.x;
+      if (q.y < y0) y0 = q.y; else if (q.y > y1) y1 = q.y;
     }
-    ictx.restore();
+    return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+  };
+  const unionBox = (a, b) => (!a ? b : !b ? a : {
+    x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0),
+    x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1)
+  });
+  const pixelBox = (box) => {
+    if (!box) return null;
+    const x = Math.max(0, Math.floor(box.x0)), y = Math.max(0, Math.floor(box.y0));
+    const x2 = Math.min(w, Math.ceil(box.x1)), y2 = Math.min(h, Math.ceil(box.y1));
+    if (x2 <= x || y2 <= y) return null;
+    return {
+      sx: Math.floor(x * dpr), sy: Math.floor(y * dpr),
+      sw: Math.max(1, Math.ceil((x2 - x) * dpr)), sh: Math.max(1, Math.ceil((y2 - y) * dpr))
+    };
   };
 
-  // Only the newest increment of a stroke is drawn again, so per-frame cost
-  // stays flat no matter how long a scribble (or eraser swipe) gets.
-  const TAIL = 16;
-  const segment = (s, from) => {
-    const p = s.p;
-    if (!p.length) return;
-    style(s);
-    if (p.length === 1) {
-      // a tap is a dot, not an empty tail
-      ictx.beginPath();
-      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
-      ictx.fill();
-    } else {
-      pathTail(s, from >= TAIL ? p.length - TAIL : Math.max(0, from));
-    }
-    ictx.restore();
+  let livePrev = null;   // last painted live-stroke box (CSS px)
+  let dirty = null;      // eraser frame box (CSS px)
+
+  const composeArea = (b) => {
+    if (!b) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(b.sx, b.sy, b.sw, b.sh);
+    ctx.drawImage(paperLayer, b.sx, b.sy, b.sw, b.sh, b.sx, b.sy, b.sw, b.sh);
+    ctx.drawImage(inkLayer, b.sx, b.sy, b.sw, b.sh, b.sx, b.sy, b.sw, b.sh);
+    ctx.drawImage(liveLayer, b.sx, b.sy, b.sw, b.sh, b.sx, b.sy, b.sw, b.sh);
   };
 
   const compose = () => {
@@ -276,12 +551,30 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(paperLayer, 0, 0);
     ctx.drawImage(inkLayer, 0, 0);
+    ctx.drawImage(liveLayer, 0, 0);
   };
 
-  // While a stroke is being drawn only the pixels it can have touched are
-  // re-composited. Re-blitting the full canvas on every pointermove is what
-  // made the pen stutter; a dirty box keeps each frame tiny.
-  let dirty = null;   // {x0,y0,x1,y1} in CSS px
+  const clearLive = () => {
+    const b = pixelBox(livePrev);
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (b) lctx.clearRect(b.sx, b.sy, b.sw, b.sh);
+    else lctx.clearRect(0, 0, liveLayer.width, liveLayer.height);
+    livePrev = null;
+  };
+
+  const drawLive = () => {
+    if (!current || current.e || !w || !h) return;
+    const box = unionBox(livePrev, strokeBox(current));
+    const b = pixelBox(box);
+    if (!b) return;
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(b.sx, b.sy, b.sw, b.sh);
+    lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawStroke(lctx, current);
+    composeArea(b);
+    livePrev = strokeBox(current);
+  };
+
   const growDirty = (x, y, pad) => {
     if (!dirty) dirty = { x0: x - pad, y0: y - pad, x1: x + pad, y1: y + pad };
     else {
@@ -292,37 +585,48 @@
     }
   };
 
-  // mark the box a freshly drawn segment can have touched
-  const addDirty = (p, strokeW) => {
-    const pad = Math.max(3, strokeW * 1.4);
-    growDirty(p.x, p.y, pad);
-  };
-
-  let paintQueued = false;
   const flushDirty = () => {
-    paintQueued = false;
     if (!dirty || !w || !h) return;
-    const x = Math.max(0, Math.floor(dirty.x0));
-    const y = Math.max(0, Math.floor(dirty.y0));
-    const x2 = Math.min(w, Math.ceil(dirty.x1));
-    const y2 = Math.min(h, Math.ceil(dirty.y1));
+    const b = pixelBox(dirty);
     dirty = null;
-    if (x2 <= x || y2 <= y) return;
-    const sx = Math.floor(x * dpr), sy = Math.floor(y * dpr);
-    const sw = Math.max(1, Math.ceil((x2 - x) * dpr)), sh = Math.max(1, Math.ceil((y2 - y) * dpr));
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(sx, sy, sw, sh);
-    ctx.drawImage(paperLayer, sx, sy, sw, sh, sx, sy, sw, sh);
-    ctx.drawImage(inkLayer, sx, sy, sw, sh, sx, sy, sw, sh);
+    composeArea(b);
   };
 
-  // Coalesce pointer moves into one paint per animation frame. A 120 Hz stylus
-  // would otherwise run the whole draw path twice as often as the screen can
-  // even show it.
+  // One live redraw (or one eraser blit) per animation frame, even on a 240 Hz
+  // stylus.
+  let paintQueued = false;
   const schedulePaint = () => {
     if (paintQueued) return;
     paintQueued = true;
-    requestAnimationFrame(flushDirty);
+    requestAnimationFrame(() => {
+      paintQueued = false;
+      if (current && !current.e) drawLive();
+      else flushDirty();
+    });
+  };
+
+  const eraseDot = (p, width) => {
+    ictx.save();
+    ictx.globalCompositeOperation = 'destination-out';
+    ictx.fillStyle = '#000';
+    ictx.beginPath();
+    ictx.arc(p.x, p.y, Math.max(0.6, width / 2), 0, Math.PI * 2);
+    ictx.fill();
+    ictx.restore();
+  };
+
+  const eraseLine = (a, b, width) => {
+    ictx.save();
+    ictx.globalCompositeOperation = 'destination-out';
+    ictx.strokeStyle = '#000';
+    ictx.lineWidth = Math.max(0.6, width);
+    ictx.lineCap = 'round';
+    ictx.lineJoin = 'round';
+    ictx.beginPath();
+    ictx.moveTo(a.x, a.y);
+    ictx.lineTo(b.x, b.y);
+    ictx.stroke();
+    ictx.restore();
   };
 
   // The ink layer is reconciled from the stroke list. Pen strokes paint on top
@@ -331,19 +635,34 @@
   // interleaved. Without this an undo (or a resize) brought erased ink back.
   const rebuildInk = () => {
     // Re-assigning width/height CLEARS the canvas and resets its whole context
-    // state, so the transform and composite operation must be restored after.
-    if (inkLayer.width !== canvas.width || inkLayer.height !== canvas.height) {
-      inkLayer.width = canvas.width;
-      inkLayer.height = canvas.height;
+    // state, so the transforms and composite operation must be restored after.
+    const W = canvas.width, H = canvas.height;
+    if (inkLayer.width !== W || inkLayer.height !== H) {
+      inkLayer.width = W;
+      inkLayer.height = H;
+    }
+    if (liveLayer.width !== W || liveLayer.height !== H) {
+      liveLayer.width = W;
+      liveLayer.height = H;
     }
     ictx.setTransform(1, 0, 0, 1, 0, 0);
     ictx.globalCompositeOperation = 'source-over';
     ictx.globalAlpha = 1;
     ictx.clearRect(0, 0, inkLayer.width, inkLayer.height);
     ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.clearRect(0, 0, liveLayer.width, liveLayer.height);
+    livePrev = null;
     strokes.filter(s => !s.e).forEach(paint);
     strokes.filter(s => s.e).forEach(paint);
-    if (current) paint(current);
+    if (current) {
+      if (current.e) paint(current);
+      else {
+        lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawStroke(lctx, current);
+        livePrev = strokeBox(current);
+      }
+    }
   };
 
   const repaint = () => { paintPaper(); rebuildInk(); compose(); };
@@ -352,8 +671,10 @@
     c: color,
     w: erasing ? eraserWidth() : penWidth(),
     e: erasing,
+    st: erasing ? 'solid' : pattern(),
+    sr: erasing ? false : straighten,
     p: [pt],
-    // per-point force (0.35..1) so a stroke can swell and thin like a real pen
+    // per-point force (kept with the stroke so a replay keeps its data)
     pv: [pt.v == null ? 0.75 : pt.v]
   });
 
@@ -363,6 +684,7 @@
     if (ops.length > MAX_UNDO) ops.shift();
     syncTools();
   };
+
 
   /* ---------- resize / paper size ---------- */
   const fit = () => {
@@ -456,7 +778,8 @@
   const scaleVal = document.getElementById('pad-scale-val');
   const tip = document.getElementById('pad-tip');
   const swatches = [...panel.querySelectorAll('.pad-sw')];
-  const sizeBtns = [...panel.querySelectorAll('.pad-sizes button')];
+  const styleBtns = [...panel.querySelectorAll('.pad-styles button')];
+  const straightenBox = document.getElementById('pad-straighten');
   const bgBtns = [...panel.querySelectorAll('.pad-bg')];
 
   const syncTools = () => {
@@ -464,6 +787,8 @@
     clearBtn.disabled = !strokes.length && !current;
     eraserBtn.setAttribute('aria-pressed', String(erasing));
     canvas.classList.toggle('pad-erasing', erasing);
+    styleBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === penStyle)));
+    if (straightenBox) straightenBox.checked = straighten;
     syncScale();
   };
 
@@ -477,10 +802,18 @@
     savePrefs();
   };
 
-  const selectSize = (s) => {
-    size = s;
-    if (erasing) syncTools();
-    sizeBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.size === s)));
+  const selectStyle = (key) => {
+    if (!STYLES[key]) return;
+    penStyle = key;
+    if (STYLES[key].size) size = STYLES[key].size;
+    erasing = false;               // picking a nib puts the pen back in your hand
+    syncTools();
+    savePrefs();
+  };
+
+  const setStraighten = (on) => {
+    straighten = !!on;
+    syncTools();
     savePrefs();
   };
 
@@ -497,9 +830,10 @@
   });
   custom.addEventListener('input', () => selectColor(custom.value, false));
 
-  sizeBtns.forEach(btn => {
-    btn.addEventListener('click', () => selectSize(+btn.dataset.size));
+  styleBtns.forEach(btn => {
+    btn.addEventListener('click', () => selectStyle(btn.dataset.style));
   });
+  if (straightenBox) straightenBox.addEventListener('change', () => setStraighten(straightenBox.checked));
 
   bgBtns.forEach(btn => {
     btn.addEventListener('click', () => selectPaper(btn.dataset.bg));
@@ -557,6 +891,18 @@
   };
   const isMouse = (e) => e.pointerType === 'mouse';
 
+  /* Force of the nib, 0..1. A stylus reports real pressure; a finger or mouse
+     gets the same feel simulated from speed, so a quick flick still thins. */
+  const forceOf = (ev, dist) => {
+    if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
+      return clamp(0.15 + 0.85 * Math.min(1, ev.pressure), 0, 1);
+    }
+    const dt = Math.max(1, ev.timeStamp - (current && current.t ? current.t : ev.timeStamp - 16));
+    const speed = (dist || 0) / dt;   // px per ms
+    if (current) current.t = ev.timeStamp;
+    return clamp(0.35 + 0.65 * clamp(1.05 - speed * 1.6, 0.25, 1), 0, 1);
+  };
+
   const abandonStroke = () => {
     if (current) {
       current = null;
@@ -575,11 +921,16 @@
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     drawingId = e.pointerId;
     const start = position(e);
+    start.v = forceOf(e, 0);
     current = newStroke(start);
-    segment(current, 0);
-    const rr = Math.max(3, current.w);
-    growDirty(start.x, start.y, rr);
-    flushDirty();
+    livePrev = null;
+    if (current.e) {
+      eraseDot(start, current.w);
+      growDirty(start.x, start.y, current.w);
+      flushDirty();
+    } else {
+      drawLive();
+    }
     syncTools();
   });
 
@@ -592,25 +943,19 @@
     for (const ev of list) {
       const p = position(ev);
       const last = current.p[current.p.length - 1];
-      if (Math.hypot(p.x - last.x, p.y - last.y) < minGap) continue;
-      // Pressure is real on a stylus and simulated from speed otherwise: quick
-      // flicks thin the line, slow careful strokes keep it full.
-      let v;
-      if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
-        v = 0.35 + Math.min(1, ev.pressure) * 0.65;
-      } else {
-        const dt = Math.max(1, ev.timeStamp - (current.t || ev.timeStamp - 16));
-        const speed = Math.hypot(p.x - last.x, p.y - last.y) / dt;  // px per ms
-        v = Math.max(0.3, Math.min(1, 1.05 - speed * 1.6));
-        current.t = ev.timeStamp;
-      }
+      const dist = Math.hypot(p.x - last.x, p.y - last.y);
+      if (dist < minGap) continue;
+      const pressure = current.e ? 0.75 : forceOf(ev, dist);
       current.p.push({ x: p.x, y: p.y });
-      current.pv.push(v);
-      addDirty(p, current.w);
+      current.pv.push(pressure);
+      if (current.e) {
+        eraseLine(last, p, current.w);
+        growDirty(last.x, last.y, current.w);
+        growDirty(p.x, p.y, current.w);
+      }
       added++;
     }
     if (!added) return;
-    segment(current, current.p.length - added - 1);
     schedulePaint();
   });
 
@@ -619,6 +964,13 @@
     try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
     drawingId = null;
     if (current) {
+      if (current.e) {
+        flushDirty();
+      } else {
+        // commit the finished stroke to the ink layer; the live copy goes away
+        drawStroke(ictx, current);
+        clearLive();
+      }
       addStroke(current);
       current = null;
     }
@@ -687,7 +1039,7 @@
 
   /* ---------- initial state ---------- */
   selectColor(color, swatches.some(b => b.dataset.color === color));
-  selectSize(size);
+  syncTools();
   bgBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === paper)));
   syncTools();
 })();

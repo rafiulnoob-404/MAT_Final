@@ -80,7 +80,18 @@ screen (above the mobile bottom nav; a round icon on very narrow phones). It
 opens a small grid-paper pad for quick working:
 
 - **Write** with a finger, stylus or mouse. Pick one of six ink colours or a
-  custom colour, and choose a thin, medium or thick pen.
+  custom colour, and one of five nibs — thin, medium, thick, dashed or dotted —
+  as in Samsung Notes.
+- **Straighten lines** is a switch beside the paper previews: with it on, the
+  wobble is taken out of a stroke, so a shaky hand-drawn rule lands as a clean
+  line while a real curve keeps its bend.
+- **S-Pen style ink.** A stroke is a filled band with a width of its own, not a
+  line of one thickness: it swells where the nib is pressed, thins on a fast
+  flick, tapers at the ends and closes its loops cleanly. The centreline is
+  resampled and lightly averaged, so fast loops and signatures stay smooth while
+  a deliberate sharp reversal still comes out sharp. Strokes are batched into
+  animation frames, so a 240 Hz stylus does not produce more work than the
+  screen can show.
 - **Resize the paper.** The `−` / `+` buttons in the title bar grow or shrink
   the sheet itself (about 67 %–129 %), and the grid, ruler or dots grow with it
   so the writing space always matches the squares. There is no zoom or panning

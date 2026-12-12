@@ -62,13 +62,13 @@ opens a small grid-paper pad for quick working:
 
 - **Write** with a finger, stylus or mouse. Pick one of six ink colours or a
   custom colour, and choose a thin, medium or thick pen.
-- **Move and zoom the paper.** Drag with two fingers to pan, pinch to zoom
-  (50 %–400 %). The `−` / `+` buttons zoom in on the writing — around the
-  middle of the ink, or where you last wrote — so nothing slides off the sheet;
-  the reset button returns to 100 %, and `Ctrl`/`⌘` + scroll zooms around the
-  pointer. On a desktop you can also hold **Space** and drag, or drag with the
-  middle mouse button. Grid and ink move together, so written maths stays
-  aligned, and pen width grows slightly with zoom so lines stay usable.
+- **Resize the paper.** The `−` / `+` buttons in the title bar grow or shrink
+  the sheet itself (about 67 %–129 %), and the grid, ruler or dots grow with it
+  so the writing space always matches the squares. There is no zoom or panning
+  to fight with — the handwriting stays exactly where it was put.
+- **Five paper styles.** Plain, squared, ruled, dotted and graph paper, picked
+  from the row of little previews under the tools. The choice is remembered,
+  and the handwriting carries over untouched when you change paper.
 - **Eraser** rubs out ink under the cursor, **undo** steps back (including
   undoing a clear), **clear** empties the sheet, and **✕** or **Escape**
   closes the pad. On touch screens a tap outside it closes the pad too.

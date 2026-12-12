@@ -1,9 +1,15 @@
 /* Hand Calculation — a small floating scratch pad for hand-written maths.
  *
- * Ink lives in "paper" coordinates so it survives resizing and can be panned
- * and zoomed. A viewport maps paper space to the screen:  screen = paper * s + o
- * The grid is painted on the same canvas each frame, so grid and ink move and
- * scale together. Two fingers pan/zoom; buttons and Ctrl+wheel also zoom.
+ * Deliberately simple: there is no zoom and no panning. The paper itself grows
+ * and shrinks with + and −, so there is always room for the next line, and the
+ * grid grows with it so the writing stays comfortable. Five paper styles can be
+ * swapped with one tap.
+ *
+ * Two offscreen layers keep it fast and safe:
+ *   paperLayer — paper colour + grid/pattern, redrawn only when it changes
+ *   inkLayer   — the handwriting; the eraser cuts only this layer, so erasing
+ *                can never damage the grid behind it
+ * A frame is just two bitmap blits, which is cheap even mid-scribble.
  */
 (() => {
   const fab = document.getElementById('pad-fab');
@@ -14,45 +20,51 @@
 
   const ctx = canvas.getContext('2d');
   const backdrop = document.getElementById('pad-backdrop');
+  const head = panel.querySelector('.pad-head');
+  const bar = panel.querySelector('.pad-bar');
   const STORE_KEY = 'pad.v1';
   const MAX_UNDO = 120;
-  const CELL = 22;          // minor grid spacing at 100 % zoom (paper px)
-  const MAJOR = 5;          // every 5th line is stronger
-  const MIN_ZOOM = 0.5;
-  const MAX_ZOOM = 4;
+
+  /* Paper size steps as a share of the tallest paper that still fits, so the
+     + / - buttons keep working on any screen instead of hitting a ceiling on
+     the first tap. The default sits close to the old fixed height. */
+  const SIZES = [0.5, 0.625, 0.75, 0.875, 0.97];
+  const BASE_INDEX = 2;
+  const REF = SIZES[BASE_INDEX];   // the size shown as 100 %
+  const PAPERS = ['plain', 'grid', 'ruled', 'dots', 'graph'];
 
   let open = false;
-  let color = '#7b1f2b';
+  let color = '#602031';
   let size = 4;
   let erasing = false;
-  let strokes = [];          // committed strokes in paper coordinates
+  let paper = 'grid';
+  let strokes = [];          // committed strokes in CSS pixels
   let ops = [];              // undo history: {type:'add'} | {type:'clear', strokes}
   let current = null;        // stroke being drawn
   let drawingId = null;      // pointer that owns the ink stroke
   let w = 0, h = 0, dpr = 1;
-  let raf = 0, fitTimer = 0;
-  let rectCache = null;
+  let baseH = 0;             // reference paper height (the 100 % level)
+  let maxH = 0;              // tallest the paper may get in this viewport
+  let ladderIdx = BASE_INDEX;
+  let raf = 0, fitTimer = 0, rectCache = null, tipTimer = 0;
 
-  /* viewport: paper -> screen */
-  let view = { s: 1, ox: 0, oy: 0 };
-  let spaceDown = false;
-  let tipTimer = 0;
-
-  /* existing pointers touching/held over the canvas (drawing, pinch, wheel) */
-  const active = new Map();
-  let pinch = null;
-  let panId = null;
-  let panStart = null;
+  /* offscreen layers, sized in device pixels like the visible canvas */
+  const paperLayer = document.createElement('canvas');
+  const inkLayer = document.createElement('canvas');
+  const pctx = paperLayer.getContext('2d');
+  const ictx = inkLayer.getContext('2d');
 
   /* ---------- prefs ---------- */
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     if (typeof saved.color === 'string' && /^#[0-9a-f]{6}$/i.test(saved.color)) color = saved.color;
     if ([2, 4, 7].includes(saved.size)) size = saved.size;
+    if (PAPERS.includes(saved.paper)) paper = saved.paper;
+    if (Number.isInteger(saved.scale) && saved.scale >= 0 && saved.scale < SIZES.length) ladderIdx = saved.scale;
   } catch (_) { /* storage can be unavailable; defaults are fine */ }
 
   const savePrefs = () => {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ color, size })); } catch (_) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ color, size, paper, scale: ladderIdx })); } catch (_) {}
   };
 
   /* ---------- theme ---------- */
@@ -69,117 +81,122 @@
     const mix = (v) => Math.round(v * 0.45 + 255 * 0.55);
     return '#' + [mix(r), mix(g), mix(b)].map(v => v.toString(16).padStart(2, '0')).join('');
   };
-  const gridColors = () => {
-    const css = getComputedStyle(stage);
-    const pick = (name) => css.getPropertyValue(name).trim() || 'rgba(0,0,0,.15)';
-    return { g1: pick('--pad-line'), g2: pick('--pad-grid') };
-  };
-  const refreshColors = () => render();
-
-  /* ---------- viewport maths ---------- */
-  const paperToScreen = (p, v = view) => ({ x: p.x * v.s + v.ox, y: p.y * v.s + v.oy });
-  const screenToPaper = (x, y, v = view) => ({ x: (x - v.ox) / v.s, y: (y - v.oy) / v.s });
-  const setView = (next) => {
-    view = {
-      s: Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next.s)),
-      ox: next.ox,
-      oy: next.oy
-    };
-    syncZoom();
-    render();
-  };
-  const zoomAt = (factor, cx, cy) => {
-    const nextS = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, view.s * factor));
-    const k = nextS / view.s;
-    setView({ s: nextS, ox: cx - (cx - view.ox) * k, oy: cy - (cy - view.oy) * k });
-  };
-  const zoomCenter = (factor) => zoomAt(factor, w / 2, h / 2);
-  const resetView = () => setView({ s: 1, ox: 0, oy: 0 });
-
-  /* ---------- canvas sizing ---------- */
-  const fit = () => {
-    if (!open) return;
-    const nextW = canvas.clientWidth, nextH = canvas.clientHeight;
-    if (!nextW || !nextH) return;
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 3);
-    if (nextW === w && nextH === h && nextDpr === dpr) return;
-    w = nextW; h = nextH; dpr = nextDpr;
-    canvas.width = Math.max(1, Math.round(w * dpr));
-    canvas.height = Math.max(1, Math.round(h * dpr));
-    rectCache = null;
-    render();
+  const cssVar = (name, fallback) => {
+    const v = getComputedStyle(stage).getPropertyValue(name).trim();
+    return v || fallback;
   };
 
-  const scheduleFit = () => {
-    rectCache = null;
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(fit);
-    // mobile browsers settle their visible height a moment after the panel opens
-    clearTimeout(fitTimer);
-    fitTimer = setTimeout(fit, 260);
-  };
+  /* ---------- geometry ---------- */
+  const effScale = () => (baseH && h ? h / baseH : 1);   // 100 % at the default size
+  // Pen width follows the paper so bigger squares get a pen that matches them,
+  // without ever turning into a slab on the smallest setting.
+  const penWidth = () => size * Math.max(0.72, Math.min(1.45, Math.pow(effScale(), 0.5)));
+  const eraserWidth = () => Math.max(12, size * 4) * Math.max(0.75, Math.min(1.25, Math.pow(effScale(), 0.35)));
 
-  /* ---------- painting ---------- */
-  const applyWorld = () => ctx.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.ox, dpr * view.oy);
+  /* ---------- paper ---------- */
+  const paintPaper = () => {
+    const W = canvas.width, H = canvas.height;
+    paperLayer.width = W;
+    paperLayer.height = H;
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    pctx.clearRect(0, 0, W, H);
+    pctx.fillStyle = cssVar('--pad-paper', '#fffdf8');
+    pctx.fillRect(0, 0, W, H);
+    if (paper === 'plain') return;
 
-  const drawGrid = () => {
-    // Clear and fill in true device pixels: the canvas context keeps its dpr
-    // scale between frames, and a CSS-sized fillRect would leave a tiled remnant.
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = getComputedStyle(stage).backgroundColor || '#fffdf8';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const minor = cssVar('--pad-grid', 'rgba(64,70,120,.16)');
+    const major = cssVar('--pad-line', 'rgba(64,70,120,.32)');
+    const accent = cssVar('--pad-accent', 'rgba(91,20,32,.34)');
+    const s = Math.max(0.5, effScale());
+    const cell = 22 * s;
 
-    const step = CELL * view.s;
-    if (step * MAJOR < 3) return; // too dense to be useful
-    const colors = gridColors();
-    const minor = step >= 5;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    // minor lines
-    if (minor) {
-      ctx.strokeStyle = colors.g2;
-      const x0 = view.ox % step, y0 = view.oy % step;
-      for (let x = x0; x < w; x += step) {
-        if (Math.round((x - view.ox) / step) % MAJOR === 0) continue;
-        ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, h);
+    pctx.lineWidth = 1;
+    const crisp = (v) => Math.round(v) + 0.5;
+
+    if (paper === 'grid') {
+      const big = cell * 5;
+      if (cell >= 5) {
+        pctx.strokeStyle = minor;
+        pctx.beginPath();
+        for (let x = cell; x < w; x += cell) { pctx.moveTo(crisp(x), 0); pctx.lineTo(crisp(x), h); }
+        for (let y = cell; y < h; y += cell) { pctx.moveTo(0, crisp(y)); pctx.lineTo(w, crisp(y)); }
+        pctx.stroke();
       }
-      for (let y = y0; y < h; y += step) {
-        if (Math.round((y - view.oy) / step) % MAJOR === 0) continue;
-        ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(w, Math.round(y) + 0.5);
-      }
-      ctx.stroke();
+      pctx.strokeStyle = major;
+      pctx.beginPath();
+      for (let x = big; x < w; x += big) { pctx.moveTo(crisp(x), 0); pctx.lineTo(crisp(x), h); }
+      for (let y = big; y < h; y += big) { pctx.moveTo(0, crisp(y)); pctx.lineTo(w, crisp(y)); }
+      pctx.stroke();
+      return;
     }
-    // major lines
-    const majorStep = step * MAJOR;
-    ctx.strokeStyle = colors.g1;
-    ctx.beginPath();
-    const mx0 = view.ox % majorStep, my0 = view.oy % majorStep;
-    for (let x = mx0; x < w; x += majorStep) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, h); }
-    for (let y = my0; y < h; y += majorStep) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(w, Math.round(y) + 0.5); }
-    ctx.stroke();
+
+    if (paper === 'ruled') {
+      // horizontal guide lines plus a single margin rule down the left side
+      const gap = 30 * s;
+      pctx.strokeStyle = minor;
+      pctx.beginPath();
+      for (let y = gap; y < h; y += gap) { pctx.moveTo(0, crisp(y)); pctx.lineTo(w, crisp(y)); }
+      pctx.stroke();
+      const mx = Math.round(34 * s) + 0.5;
+      pctx.strokeStyle = accent;
+      pctx.beginPath();
+      pctx.moveTo(mx, 0);
+      pctx.lineTo(mx, h);
+      pctx.stroke();
+      return;
+    }
+
+    if (paper === 'dots') {
+      const gap = 22 * s;
+      pctx.fillStyle = major;
+      const r = Math.max(0.8, Math.min(1.5, 1.05 * s));
+      for (let y = gap; y < h; y += gap) {
+        for (let x = gap; x < w; x += gap) {
+          pctx.beginPath();
+          pctx.arc(x, y, r, 0, Math.PI * 2);
+          pctx.fill();
+        }
+      }
+      return;
+    }
+
+    // graph: a fine square mesh with a stronger line every fifth row/column
+    const fine = Math.max(6, 11 * s);
+    const coarse = fine * 5;
+    pctx.strokeStyle = minor;
+    pctx.beginPath();
+    for (let x = fine; x < w; x += fine) { pctx.moveTo(crisp(x), 0); pctx.lineTo(crisp(x), h); }
+    for (let y = fine; y < h; y += fine) { pctx.moveTo(0, crisp(y)); pctx.lineTo(w, crisp(y)); }
+    pctx.stroke();
+    pctx.strokeStyle = accent;
+    pctx.beginPath();
+    for (let x = coarse; x < w; x += coarse) { pctx.moveTo(crisp(x), 0); pctx.lineTo(crisp(x), h); }
+    for (let y = coarse; y < h; y += coarse) { pctx.moveTo(0, crisp(y)); pctx.lineTo(w, crisp(y)); }
+    pctx.stroke();
   };
 
+  /* ---------- ink ---------- */
   const style = (s) => {
-    ctx.save();
-    ctx.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
-    ctx.strokeStyle = paintColor(s.c);
-    ctx.fillStyle = ctx.strokeStyle;
-    ctx.lineWidth = s.w;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
+    ictx.save();
+    ictx.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
+    ictx.strokeStyle = paintColor(s.c);
+    ictx.fillStyle = ictx.strokeStyle;
+    ictx.lineWidth = s.w;
+    ictx.lineCap = 'round';
+    ictx.lineJoin = 'round';
   };
 
   const pathTail = (p, from) => {
-    ctx.beginPath();
+    ictx.beginPath();
     if (p.length === 1) {
-      ctx.arc(p[0].x, p[0].y, 0.5, 0, Math.PI * 2);
-      ctx.fill();
+      ictx.arc(p[0].x, p[0].y, 0.5, 0, Math.PI * 2);
+      ictx.fill();
       return;
     }
-    ctx.moveTo(p[from].x, p[from].y);
-    for (let i = from + 1; i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
-    ctx.stroke();
+    ictx.moveTo(p[from].x, p[from].y);
+    for (let i = from + 1; i < p.length; i++) ictx.lineTo(p[i].x, p[i].y);
+    ictx.stroke();
   };
 
   const paint = (s) => {
@@ -187,16 +204,16 @@
     if (!p.length) return;
     style(s);
     if (p.length === 1) {
-      ctx.beginPath();
-      ctx.arc(p[0].x, p[0].y, s.w / 2, 0, Math.PI * 2);
-      ctx.fill();
+      ictx.beginPath();
+      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
+      ictx.fill();
     } else {
-      ctx.beginPath();
-      ctx.moveTo(p[0].x, p[0].y);
-      for (let i = 1; i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
-      ctx.stroke();
+      ictx.beginPath();
+      ictx.moveTo(p[0].x, p[0].y);
+      for (let i = 1; i < p.length; i++) ictx.lineTo(p[i].x, p[i].y);
+      ictx.stroke();
     }
-    ctx.restore();
+    ictx.restore();
   };
 
   // Only the newest increment of a stroke is drawn again, so per-frame cost
@@ -204,24 +221,50 @@
   const TAIL = 16;
   const segment = (s, from) => {
     const p = s.p;
-    if (p.length - from < 1) return;
+    if (!p.length) return;
     style(s);
-    pathTail(p, from >= TAIL ? p.length - TAIL : from);
-    ctx.restore();
+    if (p.length === 1) {
+      // a tap is a dot, not an empty tail
+      ictx.beginPath();
+      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
+      ictx.fill();
+    } else {
+      pathTail(p, from >= TAIL ? p.length - TAIL : Math.max(0, from));
+    }
+    ictx.restore();
   };
 
-  const render = () => {
+  const compose = () => {
     if (!w || !h) return;
-    drawGrid();
-    applyWorld();
-    strokes.forEach(paint);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(paperLayer, 0, 0);
+    ctx.drawImage(inkLayer, 0, 0);
+  };
+
+  // The ink layer is reconciled from the stroke list. Pen strokes paint on top
+  // of what is already there; eraser strokes cut into *everything* below, which
+  // is why the eraser is replayed as its own final pass instead of being
+  // interleaved. Without this an undo (or a resize) brought erased ink back.
+  const rebuildInk = () => {
+    // Re-assigning width/height CLEARS the canvas and resets its whole context
+    // state, so the transform and composite operation must be restored after.
+    if (inkLayer.width !== canvas.width || inkLayer.height !== canvas.height) {
+      inkLayer.width = canvas.width;
+      inkLayer.height = canvas.height;
+    }
+    ictx.setTransform(1, 0, 0, 1, 0, 0);
+    ictx.globalCompositeOperation = 'source-over';
+    ictx.globalAlpha = 1;
+    ictx.clearRect(0, 0, inkLayer.width, inkLayer.height);
+    ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    strokes.filter(s => !s.e).forEach(paint);
+    strokes.filter(s => s.e).forEach(paint);
     if (current) paint(current);
   };
 
-  // Pen width grows a little with zoom so lines stay usable on a zoomed sheet,
-  // while never turning into a slab when zoomed far in.
-  const penWidth = () => size * Math.max(0.7, Math.min(1.6, Math.pow(view.s, 0.35)));
-  const eraserWidth = () => Math.max(12, size * 4) * Math.max(0.75, Math.min(1.3, Math.pow(view.s, 0.25)));
+  const repaint = () => { paintPaper(); rebuildInk(); compose(); };
+
   const newStroke = (pt) => ({
     c: color,
     w: erasing ? eraserWidth() : penWidth(),
@@ -236,34 +279,107 @@
     syncTools();
   };
 
+  /* ---------- resize / paper size ---------- */
+  const fit = () => {
+    if (!open) return;
+    const nextW = canvas.clientWidth, nextH = canvas.clientHeight;
+    if (!nextW || !nextH) return;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 3);
+    if (nextW === w && nextH === h && nextDpr === dpr) return;
+    w = nextW; h = nextH; dpr = nextDpr;
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    rectCache = null;
+    repaint();
+  };
+
+  // Measure the title bar and the tool rows at their natural height. offsetHeight
+  // would be distorted by the stretched canvas inside the panel.
+  const chromeHeight = () => {
+    let total = 0;
+    for (const el of [head, bar]) {
+      if (!el) continue;
+      const r = el.getBoundingClientRect().height;
+      const cs = getComputedStyle(el);
+      total += r + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    }
+    return total;
+  };
+
+  // NOTE: this only ever *reads* geometry. The stage element it measures has
+  // flex-shrink:0, so writing a too-large height here would stretch the panel
+  // (and every later measurement) instead of being clamped.
+  const measureMax = () => {
+    const cs = getComputedStyle(panel);
+    const rect = panel.getBoundingClientRect();
+    let limit = parseFloat(cs.maxHeight);
+    if (!limit || Number.isNaN(limit)) limit = window.innerHeight - 16;
+    const padT = parseFloat(cs.paddingTop) || 0;
+    const padB = parseFloat(cs.paddingBottom) || 0;
+    const gap = parseFloat(cs.gap) || 0;
+    // bottom border box → content top: padding, borders and the gaps between the
+    // three rows (head, paper, tool rows)
+    const chrome = rect.height - canvas.getBoundingClientRect().height;
+    maxH = Math.max(160, Math.floor(limit - chrome));
+    baseH = Math.round(maxH * REF);
+  };
+
+  const paperHeight = () => {
+    const top = maxH || 1e4;
+    return Math.max(120, Math.min(top, Math.round(top * SIZES[ladderIdx])));
+  };
+
+  const syncScale = () => {
+    const pct = Math.round(SIZES[ladderIdx] / REF * 100);
+    scaleVal.textContent = pct + '%';
+    scaleVal.title = `Paper ${pct}% of the default size`;
+    scaleIn.disabled = ladderIdx >= SIZES.length - 1;
+    scaleOut.disabled = ladderIdx <= 0;
+  };
+
+  const applyScale = () => {
+    if (!maxH) return;
+    canvas.style.height = paperHeight() + 'px';
+    rectCache = null;
+    w = 0; h = 0;          // force fit() to rebuild both layers at the new size
+    fit();
+    syncScale();
+  };
+
+  const relayout = () => {
+    if (!open) return;
+    measureMax();
+    applyScale();
+  };
+
+  const scheduleFit = () => {
+    rectCache = null;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(fit);
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fit, 260);
+  };
+
   /* ---------- tools ---------- */
   const undoBtn = document.getElementById('pad-undo');
   const clearBtn = document.getElementById('pad-clear');
   const eraserBtn = document.getElementById('pad-eraser');
   const custom = document.getElementById('pad-custom');
   const customWrap = document.getElementById('pad-custom-wrap');
+  const scaleIn = document.getElementById('pad-scale-in');
+  const scaleOut = document.getElementById('pad-scale-out');
+  const scaleVal = document.getElementById('pad-scale-val');
+  const tip = document.getElementById('pad-tip');
   const swatches = [...panel.querySelectorAll('.pad-sw')];
   const sizeBtns = [...panel.querySelectorAll('.pad-sizes button')];
-  const zoomIn = document.getElementById('pad-zoom-in');
-  const zoomOut = document.getElementById('pad-zoom-out');
-  const zoomReset = document.getElementById('pad-zoom-reset');
-  const zoomVal = document.getElementById('pad-zoom-val');
-  const tip = document.getElementById('pad-tip');
-
-  const syncZoom = () => {
-    zoomVal.textContent = Math.round(view.s * 100) + '%';
-    zoomIn.disabled = view.s >= MAX_ZOOM - 0.001;
-    zoomOut.disabled = view.s <= MIN_ZOOM + 0.001;
-    const moved = view.s !== 1 || Math.abs(view.ox) > 0.5 || Math.abs(view.oy) > 0.5;
-    zoomReset.disabled = !moved;
-  };
+  const bgBtns = [...panel.querySelectorAll('.pad-bg')];
 
   const syncTools = () => {
     undoBtn.disabled = !ops.length;
     clearBtn.disabled = !strokes.length && !current;
     eraserBtn.setAttribute('aria-pressed', String(erasing));
     canvas.classList.toggle('pad-erasing', erasing);
-    syncZoom();
+    syncScale();
   };
 
   const selectColor = (c, fromSwatch) => {
@@ -283,6 +399,14 @@
     savePrefs();
   };
 
+  const selectPaper = (p) => {
+    paper = p;
+    bgBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === p)));
+    paintPaper();
+    compose();
+    savePrefs();
+  };
+
   swatches.forEach(btn => {
     btn.addEventListener('click', () => selectColor(btn.dataset.color, true));
   });
@@ -291,6 +415,20 @@
   sizeBtns.forEach(btn => {
     btn.addEventListener('click', () => selectSize(+btn.dataset.size));
   });
+
+  bgBtns.forEach(btn => {
+    btn.addEventListener('click', () => selectPaper(btn.dataset.bg));
+  });
+
+  const stepScale = (dir) => {
+    const next = Math.min(SIZES.length - 1, Math.max(0, ladderIdx + dir));
+    if (next === ladderIdx) return;
+    ladderIdx = next;
+    applyScale();
+    savePrefs();
+  };
+  scaleIn.addEventListener('click', () => stepScale(1));
+  scaleOut.addEventListener('click', () => stepScale(-1));
 
   eraserBtn.addEventListener('click', () => {
     erasing = !erasing;
@@ -302,7 +440,8 @@
     if (!op) return;
     if (op.type === 'add') strokes.pop();
     else if (op.type === 'clear') strokes = op.strokes;
-    render();
+    rebuildInk();
+    compose();
     syncTools();
   });
 
@@ -312,52 +451,13 @@
     if (ops.length > MAX_UNDO) ops.shift();
     strokes = [];
     current = null;
-    render();
+    rebuildInk();
+    compose();
     syncTools();
   });
 
-  /* ---------- view controls ---------- */
-  // Where the zoom buttons should grow/shrink from. Zooming around the canvas
-  // centre alone pushed writing near an edge off-screen and looked like zoom
-  // was "not working", so follow what the user is actually looking at:
-  // the middle of the ink, else the last place they wrote, else the page middle.
-  let lastPaperPoint = null;
-  const zoomAnchor = () => {
-    if (lastPaperPoint) return paperToScreen(lastPaperPoint);
-    if (strokes.length) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      for (const st of strokes) for (const pt of st.p) {
-        if (pt.x < minX) minX = pt.x;
-        if (pt.x > maxX) maxX = pt.x;
-        if (pt.y < minY) minY = pt.y;
-        if (pt.y > maxY) maxY = pt.y;
-      }
-      if (minX !== Infinity) return paperToScreen({ x: (minX + maxX) / 2, y: (minY + maxY) / 2 });
-    }
-    return { x: w / 2, y: h / 2 };
-  };
-  const zoomAround = (factor) => {
-    const a = zoomAnchor();
-    // keep the anchor inside the sheet so a stroke that grew past an edge still
-    // has a sensible place to zoom towards
-    zoomAt(factor, Math.min(w, Math.max(0, a.x)), Math.min(h, Math.max(0, a.y)));
-  };
-  zoomIn.addEventListener('click', () => zoomAround(1.25));
-  zoomOut.addEventListener('click', () => zoomAround(0.8));
-  zoomReset.addEventListener('click', () => {
-    lastPaperPoint = null;
-    resetView();
-  });
-
-  canvas.addEventListener('wheel', (e) => {
-    if (!(e.ctrlKey || e.metaKey)) return; // plain wheel keeps scrolling the page
-    e.preventDefault();
-    const r = rectCache || (rectCache = canvas.getBoundingClientRect());
-    zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top);
-  }, { passive: false });
-
   /* ---------- hint toast ---------- */
-  const showTip = (text, ms = 2400) => {
+  const showTip = (text, ms = 2600) => {
     if (!tip) return;
     tip.textContent = text;
     tip.classList.add('show');
@@ -370,174 +470,68 @@
     const r = rectCache || (rectCache = canvas.getBoundingClientRect());
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
-  const twoPts = () => [...active.values()];
-  const measure = (pts) => {
-    const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
-    return {
-      d: Math.hypot(dx, dy) || 1,
-      cx: (pts[0].x + pts[1].x) / 2,
-      cy: (pts[0].y + pts[1].y) / 2
-    };
-  };
-
-  // The drawing pointer holds pointer capture, which would hide later fingers
-  // from this canvas. When a gesture becomes a pinch (or a second finger lands
-  // mid-stroke) let the capture go so every finger still reports here.
-  const releaseCaptures = () => {
-    for (const id of active.keys()) {
-      try { canvas.releasePointerCapture(id); } catch (_) {}
-    }
-  };
+  const isMouse = (e) => e.pointerType === 'mouse';
 
   const abandonStroke = () => {
     if (current) {
       current = null;
-      render();
+      rebuildInk();
+      compose();
       syncTools();
     }
   };
 
-  const beginPinch = () => {
-    releaseCaptures();
-    abandonStroke();
-    panId = null;
-    drawingId = null;
-    if (panStart) { panStart = null; canvas.classList.remove('pad-moving'); }
-    const pts = twoPts();
-    if (pts.length < 2) return;
-    const m = measure(pts);
-    pinch = { d: m.d, cx: m.cx, cy: m.cy, s: view.s, ox: view.ox, oy: view.oy };
-    canvas.classList.add('pad-moving');
-  };
-
-  const doPinch = () => {
-    const pts = twoPts();
-    if (pts.length < 2 || !pinch) return;
-    const m = measure(pts);
-    const s = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, pinch.s * (m.d / pinch.d)));
-    const paperAtGesture = screenToPaper(pinch.cx, pinch.cy, { s: pinch.s, ox: pinch.ox, oy: pinch.oy });
-    setView({ s, ox: m.cx - paperAtGesture.x * s, oy: m.cy - paperAtGesture.y * s });
-  };
-
-  const endPinch = () => {
-    pinch = null;
-    canvas.classList.remove('pad-moving');
-  };
-
-  const isMouse = (e) => e.pointerType === 'mouse';
-
   canvas.addEventListener('pointerdown', (e) => {
-    if (isMouse(e) && e.button !== 0 && e.button !== 1) return; // only left/middle
+    if (isMouse(e) && e.button !== 0) return;
     e.preventDefault();
-    if (w === 0 || h === 0) fit();
+    if (!w || !h) fit();
     rectCache = null;
-    const pos = position(e);
-    active.set(e.pointerId, pos);
-    if (drawingId === null && panId === null) {
-      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-    }
-
-    // pen/touch must always be able to draw, so a second finger always pins
-    if (e.pointerType === 'pen' && active.size > 1) return;
-    if (active.size >= 2) { beginPinch(); return; }
-    if (spaceDown || (isMouse(e) && e.button === 1)) {
-      panId = e.pointerId;
-      panStart = { x: e.clientX, y: e.clientY, ox: view.ox, oy: view.oy };
-      canvas.classList.add('pad-moving');
-      return;
-    }
+    if (drawingId !== null) return;   // one pointer draws; extra fingers are ignored
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     drawingId = e.pointerId;
-    const paperPoint = screenToPaper(pos.x, pos.y);
-    current = newStroke(paperPoint);
-    if (!erasing) lastPaperPoint = paperPoint; // anchor for the zoom buttons
-    render();
+    current = newStroke(position(e));
+    segment(current, 0);
+    compose();
     syncTools();
   });
 
   canvas.addEventListener('pointermove', (e) => {
-    const pos = position(e);
-    if (active.has(e.pointerId)) active.set(e.pointerId, pos);
-
-    if (pinch) { doPinch(); return; }
-    if (panId === e.pointerId && panStart) {
-      setView({ s: view.s, ox: panStart.ox + (e.clientX - panStart.x), oy: panStart.oy + (e.clientY - panStart.y) });
-      return;
-    }
     if (e.pointerId !== drawingId || !current) return;
     const evts = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
     const list = evts && evts.length ? evts : [e];
     let added = 0;
-    const inv = 1 / view.s;
+    const minGap = Math.max(0.6, size * 0.28);
     for (const ev of list) {
       const p = position(ev);
       const last = current.p[current.p.length - 1];
-      const x = (p.x - view.ox) * inv, y = (p.y - view.oy) * inv;
-      if (Math.hypot(x - last.x, y - last.y) < 1 / view.s) continue;
-      current.p.push({ x, y });
+      if (Math.hypot(p.x - last.x, p.y - last.y) < minGap) continue;
+      current.p.push({ x: p.x, y: p.y });
       added++;
     }
-    if (added) segment(current, current.p.length - added - 1);
+    if (!added) return;
+    segment(current, current.p.length - added - 1);
+    compose();
   });
 
   const finish = (e) => {
-    const wasDrawing = e.pointerId === drawingId;
-    const wasPanning = e.pointerId === panId;
-    active.delete(e.pointerId);
-    // the canvas can end up with stray pointers (capture released mid-gesture,
-    // browser-synthesised cancels); a single released pointer must never wedge
-    // the pad, so treat zero-button moves as hover and prune on any end.
-    if (!active.size) pinch = null;
+    if (e.pointerId !== drawingId) return;
     try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-    if (wasDrawing && current) {
+    drawingId = null;
+    if (current) {
       addStroke(current);
       current = null;
     }
-    if (wasDrawing) drawingId = null;
-    if (wasPanning) {
-      panId = null;
-      panStart = null;
-      canvas.classList.remove('pad-moving');
-    }
-    if (pinch) {
-      if (active.size < 2) endPinch();
-      else beginPinch(); // keep following the remaining two fingers
-    }
-    if (!active.size) canvas.classList.remove('pad-moving');
-    render();
+    compose();
     syncTools();
   };
 
   canvas.addEventListener('pointerup', finish);
   canvas.addEventListener('pointercancel', finish);
-  // Hover (no button/contact) pointers must not be captured, otherwise the
-  // canvas stops seeing new fingers start a pinch.
-  canvas.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse' || active.has(e.pointerId)) return;
-    active.set(e.pointerId, position(e));
-  });
-  canvas.addEventListener('pointerleave', (e) => {
-    if (active.has(e.pointerId) && drawingId !== e.pointerId && panId !== e.pointerId) active.delete(e.pointerId);
-    if (e.pointerType === 'mouse') rectCache = null;
-  });
+  canvas.addEventListener('pointerleave', (e) => { if (isMouse(e)) rectCache = null; });
   // A stylus or finger resting on the paper must not scroll or zoom the page.
   canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-
-  /* hold Space + drag, or middle-drag, to move the paper with a mouse */
-  window.addEventListener('keydown', (e) => {
-    if (!open || e.code !== 'Space' || e.repeat) return;
-    const t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-    e.preventDefault();
-    spaceDown = true;
-    canvas.classList.add('pad-moving');
-  });
-  window.addEventListener('keyup', (e) => {
-    if (e.code !== 'Space') return;
-    spaceDown = false;
-    if (!panId) canvas.classList.toggle('pad-moving', !!pinch);
-  });
 
   /* ---------- open / close ---------- */
   let lastFocus = null;
@@ -549,27 +543,19 @@
     panel.hidden = !open;
     if (open) {
       lastFocus = document.activeElement;
-      refreshColors();
       // Dim the page behind the pad only where the pad is used like a sheet of
       // paper (touch-first screens); on desktop it stays a floating panel.
       if (backdrop && window.matchMedia('(pointer: coarse)').matches) backdrop.classList.add('show');
+      relayout();
       requestAnimationFrame(() => {
-        fit();
+        relayout();
         panel.focus({ preventScroll: true });
       });
-      if (window.matchMedia('(pointer: coarse)').matches) {
-        showTip('Drag two fingers to move and zoom', 3600);
-      } else {
-        showTip('Ctrl + scroll to zoom · Space + drag to move', 3600);
-      }
+      showTip('Tap + or − to resize the paper', 3000);
     } else {
       abandonStroke();
-      active.clear();
-      pinch = null;
-      panId = null;
-      panStart = null;
+      drawingId = null;
       rectCache = null;
-      canvas.classList.remove('pad-moving');
       if (backdrop) backdrop.classList.remove('show');
       syncTools();
       if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
@@ -590,16 +576,17 @@
     }
   });
 
-  window.addEventListener('resize', scheduleFit);
-  window.addEventListener('orientationchange', scheduleFit);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleFit(); });
+  window.addEventListener('resize', () => { scheduleFit(); relayout(); });
+  window.addEventListener('orientationchange', () => { scheduleFit(); relayout(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) relayout(); });
   if (window.ResizeObserver) new ResizeObserver(scheduleFit).observe(stage);
-  // re-evaluate the inverted grid when the theme or accent changes
-  new MutationObserver(() => { if (open) refreshColors(); })
+  // repaint paper and ink when the theme (or its CSS variables) changes
+  new MutationObserver(() => { if (open) repaint(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
   /* ---------- initial state ---------- */
   selectColor(color, swatches.some(b => b.dataset.color === color));
   selectSize(size);
+  bgBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === paper)));
   syncTools();
 })();

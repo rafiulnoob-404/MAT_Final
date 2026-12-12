@@ -80,7 +80,11 @@ screen (above the mobile bottom nav; a round icon on very narrow phones). It
 opens a small grid-paper pad for quick working:
 
 - **Write** with a finger, stylus or mouse. Pick one of six ink colours or a
-  custom colour, and choose a thin, medium or thick pen.
+  custom colour, and one of five nibs — thin, medium, thick, dashed or dotted —
+  as in Samsung Notes.
+- **Straighten lines** is a switch beside the paper previews: with it on, the
+  wobble is taken out of a stroke, so a shaky hand-drawn rule lands as a clean
+  line while a real curve keeps its bend.
 - **S-Pen style ink.** A stroke is a filled band with a width of its own, not a
   line of one thickness: it swells where the nib is pressed, thins on a fast
   flick, tapers at the ends and closes its loops cleanly. The centreline is

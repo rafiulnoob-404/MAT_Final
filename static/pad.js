@@ -39,6 +39,17 @@
   let open = false;
   let color = '#602031';
   let size = 4;
+  // Pen styles, as on a Galaxy Note: three solids plus a dashed and a dotted nib.
+  // The solid ones carry their own width; the patterned ones reuse the last one.
+  const STYLES = {
+    thin: { size: 2, pattern: 'solid' },
+    medium: { size: 4, pattern: 'solid' },
+    thick: { size: 7, pattern: 'solid' },
+    dashed: { pattern: 'dashed' },
+    dotted: { pattern: 'dotted' }
+  };
+  let penStyle = 'medium';
+  let straighten = false;
   let erasing = false;
   let paper = 'grid';
   let strokes = [];          // committed strokes in CSS pixels
@@ -61,13 +72,20 @@
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     if (typeof saved.color === 'string' && /^#[0-9a-f]{6}$/i.test(saved.color)) color = saved.color;
-    if ([2, 4, 7].includes(saved.size)) size = saved.size;
+    if (STYLES[saved.style]) penStyle = saved.style;
+    if (STYLES[penStyle].size) size = STYLES[penStyle].size;
+    else if ([2, 4, 7].includes(saved.size)) size = saved.size;
+    if (typeof saved.straighten === 'boolean') straighten = saved.straighten;
     if (PAPERS.includes(saved.paper)) paper = saved.paper;
     if (Number.isInteger(saved.scale) && saved.scale >= 0 && saved.scale < SIZES.length) ladderIdx = saved.scale;
   } catch (_) { /* storage can be unavailable; defaults are fine */ }
 
   const savePrefs = () => {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ color, size, paper, scale: ladderIdx })); } catch (_) {}
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        color, size, paper, scale: ladderIdx, style: penStyle, straighten
+      }));
+    } catch (_) {}
   };
 
   /* ---------- theme ---------- */
@@ -93,6 +111,7 @@
   const effScale = () => (baseH && h ? h / baseH : 1);   // 100 % at the default size
   // Pen width follows the paper so bigger squares get a pen that matches them,
   // without ever turning into a slab on the smallest setting.
+  const pattern = () => STYLES[penStyle].pattern;
   const penWidth = () => size * Math.max(0.72, Math.min(1.45, Math.pow(effScale(), 0.5)));
   const eraserWidth = () => Math.max(12, size * 4) * Math.max(0.75, Math.min(1.25, Math.pow(effScale(), 0.35)));
 
@@ -363,6 +382,84 @@
     c.closePath();
   };
 
+  /* Ramer-Douglas-Peucker: with "straighten lines" on, the samples are reduced
+     to the corners that actually matter, so a shaky hand-drawn rule lands as a
+     clean straight line while a genuine curve keeps its bend. */
+  const simplifyPoints = (p, tol) => {
+    if (p.length < 3) return p;
+    const keep = new Array(p.length).fill(false);
+    keep[0] = keep[p.length - 1] = true;
+    const stack = [[0, p.length - 1]];
+    while (stack.length) {
+      const [a, b] = stack.pop();
+      const dx = p[b].x - p[a].x, dy = p[b].y - p[a].y;
+      const len = Math.hypot(dx, dy) || 1;
+      let far = -1, best = tol;
+      for (let i = a + 1; i < b; i++) {
+        const d = Math.abs((p[i].x - p[a].x) * dy - (p[i].y - p[a].y) * dx) / len;
+        if (d > best) { best = d; far = i; }
+      }
+      if (far > 0) { keep[far] = true; stack.push([a, far], [far, b]); }
+    }
+    return p.filter((_, i) => keep[i]);
+  };
+
+  /* Evenly spaced round dots, for the dotted nib. */
+  const dotsAlong = (pts, step) => {
+    const out = [{ x: pts[0].x, y: pts[0].y, w: pts[0].w }];
+    let walked = 0, next = step;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < 1e-6) continue;
+      while (walked + d >= next) {
+        const t = (next - walked) / d;
+        out.push({
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          w: a.w + (b.w - a.w) * t
+        });
+        next += step;
+      }
+      walked += d;
+    }
+    return out;
+  };
+
+  /* Alternating runs of ink and paper along the centreline, for the dashed
+     nib. Each run is its own rounded band, so the dashes stay crisp no matter
+     how the stroke curves. */
+  const patternSlices = (pts, on, off) => {
+    const slices = [];
+    let cur = [pts[0]], drawing = true, left = on;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < 1e-6) { if (drawing) cur.push(b); continue; }
+      let used = 0;
+      while (used < d - 1e-6) {
+        const step = Math.min(left, d - used);
+        const t = (used + step) / d;
+        const q = {
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          w: a.w + (b.w - a.w) * t
+        };
+        if (drawing) cur.push(q);
+        used += step;
+        left -= step;
+        if (left <= 1e-6) {
+          if (drawing) { slices.push(cur); cur = null; }
+          drawing = !drawing;
+          left = drawing ? on : off;
+          if (drawing) cur = [q];
+        }
+      }
+    }
+    if (drawing && cur && cur.length > 1) slices.push(cur);
+    return slices;
+  };
+
   const drawStroke = (c, s) => {
     const p = s.p;
     if (!p.length) return;
@@ -371,8 +468,38 @@
       c.beginPath();
       c.arc(p[0].x, p[0].y, Math.max(0.6, widthOf(s, 0) / 2), 0, Math.PI * 2);
       c.fill();
+      c.restore();
+      return;
+    }
+    // straighten only narrows the sample list; the curve is still built from it
+    let view = s;
+    if (s.sr) {
+      const src = simplifyPoints(p, Math.max(5, s.w * 1.7));
+      const avg = s.pv && s.pv.length ? s.pv.reduce((a, b) => a + b, 0) / s.pv.length : 0.75;
+      view = { ...s, p: src, pv: src.map(() => avg) };
+    }
+    const spine = smoothSpine(spineOf(view));
+    const nib = s.e ? 'solid' : (s.st || 'solid');
+    if (nib === 'dotted') {
+      const step = Math.max(4.2, s.w * 1.55);
+      for (const q of dotsAlong(spine, step)) {
+        c.beginPath();
+        c.arc(q.x, q.y, Math.max(0.55, q.w / 2), 0, Math.PI * 2);
+        c.fill();
+      }
+    } else if (nib === 'dashed') {
+      const on = Math.max(5.5, s.w * 2.4), off = Math.max(4, s.w * 1.7);
+      for (const sl of patternSlices(spine, on, off)) {
+        if (sl.length < 2) {
+          const q = sl[0];
+          if (q) { c.beginPath(); c.arc(q.x, q.y, Math.max(0.55, q.w / 2), 0, Math.PI * 2); c.fill(); }
+          continue;
+        }
+        bandPath(c, limitByCurvature(sl));
+        c.fill();
+      }
     } else {
-      bandPath(c, limitByCurvature(taperSpine(smoothSpine(spineOf(s)), s.w)));
+      bandPath(c, limitByCurvature(taperSpine(spine, s.w)));
       c.fill();
     }
     c.restore();
@@ -544,6 +671,8 @@
     c: color,
     w: erasing ? eraserWidth() : penWidth(),
     e: erasing,
+    st: erasing ? 'solid' : pattern(),
+    sr: erasing ? false : straighten,
     p: [pt],
     // per-point force (kept with the stroke so a replay keeps its data)
     pv: [pt.v == null ? 0.75 : pt.v]
@@ -649,7 +778,8 @@
   const scaleVal = document.getElementById('pad-scale-val');
   const tip = document.getElementById('pad-tip');
   const swatches = [...panel.querySelectorAll('.pad-sw')];
-  const sizeBtns = [...panel.querySelectorAll('.pad-sizes button')];
+  const styleBtns = [...panel.querySelectorAll('.pad-styles button')];
+  const straightenBox = document.getElementById('pad-straighten');
   const bgBtns = [...panel.querySelectorAll('.pad-bg')];
 
   const syncTools = () => {
@@ -657,6 +787,8 @@
     clearBtn.disabled = !strokes.length && !current;
     eraserBtn.setAttribute('aria-pressed', String(erasing));
     canvas.classList.toggle('pad-erasing', erasing);
+    styleBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === penStyle)));
+    if (straightenBox) straightenBox.checked = straighten;
     syncScale();
   };
 
@@ -670,10 +802,18 @@
     savePrefs();
   };
 
-  const selectSize = (s) => {
-    size = s;
-    if (erasing) syncTools();
-    sizeBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.size === s)));
+  const selectStyle = (key) => {
+    if (!STYLES[key]) return;
+    penStyle = key;
+    if (STYLES[key].size) size = STYLES[key].size;
+    erasing = false;               // picking a nib puts the pen back in your hand
+    syncTools();
+    savePrefs();
+  };
+
+  const setStraighten = (on) => {
+    straighten = !!on;
+    syncTools();
     savePrefs();
   };
 
@@ -690,9 +830,10 @@
   });
   custom.addEventListener('input', () => selectColor(custom.value, false));
 
-  sizeBtns.forEach(btn => {
-    btn.addEventListener('click', () => selectSize(+btn.dataset.size));
+  styleBtns.forEach(btn => {
+    btn.addEventListener('click', () => selectStyle(btn.dataset.style));
   });
+  if (straightenBox) straightenBox.addEventListener('change', () => setStraighten(straightenBox.checked));
 
   bgBtns.forEach(btn => {
     btn.addEventListener('click', () => selectPaper(btn.dataset.bg));
@@ -898,7 +1039,7 @@
 
   /* ---------- initial state ---------- */
   selectColor(color, swatches.some(b => b.dataset.color === color));
-  selectSize(size);
+  syncTools();
   bgBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === paper)));
   syncTools();
 })();

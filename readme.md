@@ -54,6 +54,25 @@ File names are `[Coaching]_[Mode]_[Phase]_[Subject]_[Number].md`, for example
 `U_OFF_P_B_3.md` (UNMESH/MAP, Offline, Paper Final, Biology, file 3) or
 `U_ON_MT_1.md` (UNMESH/MAP, Online, Model Test, file 1).
 
+### Finding and practising files
+
+The **Files** tab lists every question file with its progress and can narrow a
+large library quickly:
+
+- **Search files…** matches the readable title (coaching, mode, phase, subject
+  and file number) or the raw filename.
+- **Status** chips filter by *Not started*, *In progress* and *Completed* — a
+  file is complete once every question has been answered, right or wrong — and
+  the chip counts follow the current search.
+- **Sort** by name, *Least done* first, or *Most questions*.
+- **Continue where you left off** offers the last file you opened (or the file
+  with the most unattempted questions) and starts a round of just its
+  unattempted questions.
+- Opening a file shows **Practice all**, **Practice unattempted (n)** and
+  **Review incorrect (n)**. Each starts a round for that selection, and the
+  banner above the question states what is being practised.
+- Per-question **Practice this question** works as before.
+
 ## Hand-calculation pad
 
 A floating **Hand Calculation** button sits at the bottom-right of every

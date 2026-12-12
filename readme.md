@@ -56,14 +56,26 @@ File names are `[Coaching]_[Mode]_[Phase]_[Subject]_[Number].md`, for example
 
 ## Hand-calculation pad
 
-A floating **হাতে হিসাব** button sits at the bottom-right of every screen
-(above the mobile bottom nav). It opens a small grid paper pad that works with
-touch, stylus and mouse: pick ink colour (six presets or the custom colour
-picker), choose a thin/medium/thick pen, switch to the eraser, undo, clear the
-whole sheet, or close with the ✕ button or **Escape**. Ink stays on the pad
-while it is closed and re-opened, survives window rotation/resizing, and the
-tool choice is remembered per browser. The pad is announced as a dialog and all
-controls are keyboard reachable.
+A floating **Hand Calculation** button sits at the bottom-right of every
+screen (above the mobile bottom nav; a round icon on very narrow phones). It
+opens a small grid-paper pad for quick working:
+
+- **Write** with a finger, stylus or mouse. Pick one of six ink colours or a
+  custom colour, and choose a thin, medium or thick pen.
+- **Move and zoom the paper.** Drag with two fingers to pan, pinch to zoom
+  (50 %–400 %). The `−` / `+` buttons zoom around the centre, the reset button
+  returns to 100 %, and `Ctrl`/`⌘` + scroll zooms around the pointer. On a
+  desktop you can also hold **Space** and drag, or drag with the middle mouse
+  button. Grid and ink move together, so written maths stays aligned.
+- **Eraser** rubs out ink under the cursor, **undo** steps back (including
+  undoing a clear), **clear** empties the sheet, and **✕** or **Escape**
+  closes the pad. On touch screens a tap outside it closes the pad too.
+- Ink stays on the pad while it is closed and re-opened, survives rotation and
+  resizing, and the pen colour/width choice is remembered per browser. In the
+  dark theme the paper turns dark and the ink brightens so it stays readable.
+
+All pad labels, tooltips and hints are in English. The pad is announced as a
+dialog.
 
 Storage changes sync to GitHub quietly in the background; there is no sync bar
 on the home page.

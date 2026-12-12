@@ -173,10 +173,12 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 .btn.dng{color:var(--bad)}
 [data-theme=dark] .stem img,[data-theme=dark] .opt img,[data-theme=dark] .sol img{filter:invert(1) hue-rotate(180deg);background:none}
 
-/* ---------- "হাতে হিসাব" hand-calculation pad ---------- */
+/* ---------- Hand-calculation pad ---------- */
 :root{--pad-maroon:#5b1420;--pad-maroon-hi:#6e1928;--pad-paper:#fffdf8;--pad-grid:rgba(123,31,43,.15);--pad-line:rgba(123,31,43,.3)}
-[data-theme=dark]{--pad-paper:#2b2f45;--pad-grid:rgba(233,185,193,.14);--pad-line:rgba(233,185,193,.3)}
-[data-theme=dark] #pad-canvas{filter:invert(1) hue-rotate(180deg)}
+[data-theme=dark]{--pad-paper:#1b1f2e;--pad-grid:rgba(236,205,210,.2);--pad-line:rgba(236,205,210,.4)}
+#pad-backdrop{position:fixed;inset:0;z-index:33;background:rgba(12,16,32,.38);opacity:0;transition:opacity .18s ease;-webkit-tap-highlight-color:transparent}
+#pad-backdrop.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#pad-backdrop{transition:none}}
 #pad-fab{position:fixed;right:18px;bottom:24px;z-index:34;display:inline-flex;align-items:center;gap:9px;
  border:0;border-radius:999px;padding:13px 20px 13px 17px;font:inherit;font-size:.95rem;font-weight:800;
  color:#fdf6f2;background:var(--pad-maroon);cursor:pointer;touch-action:manipulation;
@@ -202,7 +204,14 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 .pad-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #pad-panel h3{font-size:1rem;font-weight:800;margin:0;line-height:1.25}
 .pad-titlewrap .mut{font-size:.74rem;line-height:1.35;margin:0}
+.pad-titlewrap>div{min-width:0}
 .pad-headact{display:flex;align-items:center;gap:6px;flex:none}
+.pad-hint{margin:0;padding:6px 10px;border-radius:10px;background:rgba(91,20,32,.07);color:var(--mut);
+ font-size:.68rem;font-weight:600;line-height:1.45;display:flex;align-items:flex-start;gap:7px}
+.pad-hint span{min-width:0}
+.pad-hint svg{width:14px;height:14px;flex:none;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pad-hint b{color:var(--tx);font-weight:800}
+[data-theme=dark] .pad-hint{background:rgba(233,185,193,.10)}
 .pad-esc{font-size:.64rem;font-weight:800;letter-spacing:.04em;color:var(--mut);border:1px solid var(--track);border-radius:7px;padding:2px 6px}
 .pad-x{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--bg);color:var(--tx);cursor:pointer;box-shadow:3px 3px 7px var(--s1),-3px -3px 7px var(--s2)}
 .pad-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
@@ -213,23 +222,41 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 .pad-sw,.pad-custom{flex:none}
 .pad-sw{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:0 2px 5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)}
 .pad-sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+
 .pad-sw:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
 .pad-custom{position:relative;display:inline-flex;width:26px;height:26px;margin:0;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;background:conic-gradient(#7b1f2b,#1f4e8c,#1f7a4c,#b06a0c,#b42b2b,#7b1f2b);box-shadow:0 2px 5px rgba(0,0,0,.22)}
 .pad-custom::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg);pointer-events:none}
 .pad-custom[data-on=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tx)}
 .pad-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
 .pad-custom:focus-within{outline:2px solid var(--tx);outline-offset:3px}
-.pad-sheet{position:relative;--pad-cell:22px;border-radius:14px;overflow:hidden;background-color:var(--pad-paper);
- background-image:
-  repeating-linear-gradient(to right,var(--pad-line) 0 1px,transparent 1px calc(var(--pad-cell)*5)),
-  repeating-linear-gradient(to bottom,var(--pad-line) 0 1px,transparent 1px calc(var(--pad-cell)*5)),
-  repeating-linear-gradient(to right,var(--pad-grid) 0 1px,transparent 1px var(--pad-cell)),
-  repeating-linear-gradient(to bottom,var(--pad-grid) 0 1px,transparent 1px var(--pad-cell));
- box-shadow:inset 0 0 0 1px rgba(91,20,32,.16),0 4px 12px rgba(19,24,46,.12)}
+.pad-stage{position:relative;border-radius:14px;overflow:hidden;background-color:var(--pad-paper);
+ box-shadow:inset 0 0 0 1px rgba(91,20,32,.16),0 4px 12px rgba(19,24,46,.12);
+ touch-action:none}
 #pad-canvas{display:block;width:100%;height:clamp(240px,38dvh,340px);touch-action:none;cursor:crosshair;
- -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
 #pad-canvas.pad-erasing{cursor:cell}
-.pad-sheet::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 26px rgba(91,20,32,.06)}
+#pad-canvas.pad-moving{cursor:grabbing}
+.pad-stage::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 26px rgba(91,20,32,.06)}
+
+/* zoom controls float over the paper */
+.pad-zoombar{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:2px;padding:3px;
+ border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(91,20,32,.16);
+ box-shadow:0 3px 10px rgba(19,24,46,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pad-zoombar button{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;
+ background:transparent;color:var(--pad-maroon);cursor:pointer;padding:0}
+.pad-zoombar button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.pad-zoombar button:disabled{opacity:.3;cursor:not-allowed}
+.pad-zoombar button:active:not(:disabled){background:rgba(91,20,32,.10)}
+.pad-zoombar button:focus-visible{outline:2px solid var(--pad-maroon);outline-offset:1px}
+#pad-zoom-val{min-width:38px;text-align:center;font-size:.65rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pad-maroon)}
+[data-theme=dark] .pad-zoombar{background:rgba(38,42,64,.92);border-color:rgba(233,185,193,.22)}
+[data-theme=dark] .pad-zoombar button,[data-theme=dark] #pad-zoom-val{color:#e9b9c1}
+.pad-tip{position:absolute;left:50%;top:8px;transform:translateX(-50%);margin:0;max-width:calc(100% - 16px);
+ padding:4px 12px;border-radius:999px;background:rgba(27,36,64,.86);color:#fff;font-size:.66rem;font-weight:700;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:2}
+.pad-tip.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.pad-tip{transition:none}}
+@media(max-width:410px){.pad-tip{font-size:.6rem}}
 
 .pad-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pad-sizes{display:flex;align-items:center;gap:6px;padding:3px;border-radius:999px;background:var(--bg);box-shadow:inset 2px 2px 5px var(--s1),inset -2px -2px 5px var(--s2)}
@@ -266,6 +293,7 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 
 @media(max-height:560px){
  #pad-panel{inset:8px;width:auto;max-height:none;border-radius:18px}
- .pad-sheet{flex:1;display:flex;min-height:140px}
+ .pad-stage{flex:1;display:flex;min-height:140px}
  #pad-canvas{height:100%}
+ .pad-hint{display:none}
 }

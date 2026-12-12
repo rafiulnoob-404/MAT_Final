@@ -2069,7 +2069,7 @@ $S$ এর জারণ সংখ্যা $-2 \rightarrow 0$ (জারিত);
 
 ## status
 
-
+correct
 
 ### Q 85
 

@@ -182,8 +182,11 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
  --pad-bg:#eceff8;--pad-tx:#1b2440;--pad-s1:#cbd0e3;--pad-s2:#ffffff}
 [data-theme=dark]{--pad-paper:#1b1f2e;--pad-grid:rgba(170,190,236,.17);--pad-line:rgba(170,190,236,.34);
  --pad-bg:#2a2e46;--pad-tx:#e8eaf6;--pad-s1:#22263a;--pad-s2:#3a3f5c}
-#pad-backdrop{position:fixed;inset:0;z-index:33;background:rgba(12,16,32,.38);opacity:0;transition:opacity .18s ease;-webkit-tap-highlight-color:transparent}
-#pad-backdrop.show{opacity:1}
+/* The backdrop is always in the DOM, so it must not swallow taps while the pad
+   is closed: no pointer events until it is actually shown. */
+#pad-backdrop{position:fixed;inset:0;z-index:33;background:rgba(12,16,32,.38);opacity:0;
+ pointer-events:none;transition:opacity .18s ease;-webkit-tap-highlight-color:transparent}
+#pad-backdrop.show{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#pad-backdrop{transition:none}}
 #pad-fab{position:fixed;right:18px;bottom:24px;z-index:34;display:inline-flex;align-items:center;gap:9px;
  border:0;border-radius:999px;padding:13px 20px 13px 17px;font:inherit;font-size:.95rem;font-weight:800;

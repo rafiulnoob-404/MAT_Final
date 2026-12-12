@@ -961,7 +961,7 @@ ${P}_{{O}_{2}}=\frac{6}{6+14}\times 200=60\ mm$ .
 
 ## status
 
-
+correct
 
 ### Q 40
 

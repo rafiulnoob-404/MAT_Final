@@ -32,3 +32,29 @@
 **মেলিফ্লুয়াস শব্দার্থ**
 
 - **Mellifluous অর্থ:** সুরেলা, যা শুনতে অত্যন্ত মিষ্টি ও মধুর (Smooth and sweet-sounding)।
+
+### Card 121
+<!-- color: #ffd6e0 -->
+
+**Hunt for-এর অর্থ**
+
+- **অর্থ:** কোনো কিছুর অনুসন্ধান বা খোঁজ করা (Search for)।
+- **উদাহরণ:** তাই "hunt for traditional studies" সঠিক।
+
+### Card 122
+<!-- color: #d4f5dd -->
+
+**শব্দার্থ ও প্রিপোজিশন (Preposition)**
+
+- **Devoid অর্থ:** বর্জিত (devoid) বা ব্যতীত।
+- **সঠিক প্রিপোজিশন:** `devoid`-এর পর প্রিপোজিশন সবসময় `of` বসে।
+
+### Card 123
+<!-- color: #d6e8ff -->
+
+**Uncountable Noun এর ব্যবহার**
+
+- **Advice (উপদেশ):** এটি একটি uncountable noun (গণনা করা যায় না এমন বিশেষ্য)।
+- **Plural form:** এর কোনো plural form (বহুবচন রূপ) যেমন *advices* নেই।
+- **Advise (উপদেশ দেওয়া):** এটি একটি verb (ক্রিয়া)।
+- **শূন্যস্থান পূরণ:** বাক্যের শূন্যস্থানে noun হিসেবে সবসময় **advice** বসবে।

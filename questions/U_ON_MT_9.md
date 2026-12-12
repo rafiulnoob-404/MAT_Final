@@ -1863,7 +1863,7 @@ Everybody, Everyone, All ইত্যাদি যুক্ত assertive sentenc
 
 ## status
 
-
+correct
 
 ### Q 76
 

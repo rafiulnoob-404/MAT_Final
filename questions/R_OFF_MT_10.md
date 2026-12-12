@@ -380,7 +380,7 @@ RD-22; জাপান একটি দ্বীপরাষ্ট্র। জ�
 
 ## status
 
-
+correct
 
 ### Q 17
 
@@ -1124,7 +1124,7 @@ RD(II)-87; Naive এর বিপরীত শব্দ sophisticated
 
 ## status
 
-
+skipped
 
 ### Q 48
 

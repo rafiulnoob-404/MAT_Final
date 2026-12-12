@@ -1340,7 +1340,7 @@ Az-124; (Lobeo rohita-র বাহ্যিক গঠন); জোড় পা�
 
 ## status
 
-
+correct
 
 ### Q 57
 

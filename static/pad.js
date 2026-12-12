@@ -187,16 +187,27 @@
     ictx.lineJoin = 'round';
   };
 
-  const pathTail = (p, from) => {
-    ictx.beginPath();
+  // Variable-flow ink: every segment is stroked on its own with the pen width
+  // scaled by the recorded force, so a quick flick thins out and a slow press
+  // swells. Segment-by-segment stroking also means a long scribble never has
+  // one huge path to rasterise, which is what made the pen hang.
+  const pathTail = (s, from) => {
+    const p = s.p, pv = s.pv || [];
     if (p.length === 1) {
-      ictx.arc(p[0].x, p[0].y, 0.5, 0, Math.PI * 2);
+      ictx.beginPath();
+      ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
       ictx.fill();
       return;
     }
-    ictx.moveTo(p[from].x, p[from].y);
-    for (let i = from + 1; i < p.length; i++) ictx.lineTo(p[i].x, p[i].y);
-    ictx.stroke();
+    const base = s.w;
+    for (let i = Math.max(1, from); i < p.length; i++) {
+      const f = ((pv[i] == null ? 0.75 : pv[i]) + (pv[i - 1] == null ? 0.75 : pv[i - 1])) / 2;
+      ictx.lineWidth = Math.max(0.6, base * (0.55 + f * 0.9));
+      ictx.beginPath();
+      ictx.moveTo(p[i - 1].x, p[i - 1].y);
+      ictx.lineTo(p[i].x, p[i].y);
+      ictx.stroke();
+    }
   };
 
   const paint = (s) => {
@@ -208,10 +219,7 @@
       ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
       ictx.fill();
     } else {
-      ictx.beginPath();
-      ictx.moveTo(p[0].x, p[0].y);
-      for (let i = 1; i < p.length; i++) ictx.lineTo(p[i].x, p[i].y);
-      ictx.stroke();
+      pathTail(s, 1);
     }
     ictx.restore();
   };
@@ -229,7 +237,7 @@
       ictx.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
       ictx.fill();
     } else {
-      pathTail(p, from >= TAIL ? p.length - TAIL : Math.max(0, from));
+      pathTail(s, from >= TAIL ? p.length - TAIL : Math.max(0, from));
     }
     ictx.restore();
   };
@@ -240,6 +248,53 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(paperLayer, 0, 0);
     ctx.drawImage(inkLayer, 0, 0);
+  };
+
+  // While a stroke is being drawn only the pixels it can have touched are
+  // re-composited. Re-blitting the full canvas on every pointermove is what
+  // made the pen stutter; a dirty box keeps each frame tiny.
+  let dirty = null;   // {x0,y0,x1,y1} in CSS px
+  const growDirty = (x, y, pad) => {
+    if (!dirty) dirty = { x0: x - pad, y0: y - pad, x1: x + pad, y1: y + pad };
+    else {
+      if (x - pad < dirty.x0) dirty.x0 = x - pad;
+      if (y - pad < dirty.y0) dirty.y0 = y - pad;
+      if (x + pad > dirty.x1) dirty.x1 = x + pad;
+      if (y + pad > dirty.y1) dirty.y1 = y + pad;
+    }
+  };
+
+  // mark the box a freshly drawn segment can have touched
+  const addDirty = (p, strokeW) => {
+    const pad = Math.max(3, strokeW * 1.4);
+    growDirty(p.x, p.y, pad);
+  };
+
+  let paintQueued = false;
+  const flushDirty = () => {
+    paintQueued = false;
+    if (!dirty || !w || !h) return;
+    const x = Math.max(0, Math.floor(dirty.x0));
+    const y = Math.max(0, Math.floor(dirty.y0));
+    const x2 = Math.min(w, Math.ceil(dirty.x1));
+    const y2 = Math.min(h, Math.ceil(dirty.y1));
+    dirty = null;
+    if (x2 <= x || y2 <= y) return;
+    const sx = Math.floor(x * dpr), sy = Math.floor(y * dpr);
+    const sw = Math.max(1, Math.ceil((x2 - x) * dpr)), sh = Math.max(1, Math.ceil((y2 - y) * dpr));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(sx, sy, sw, sh);
+    ctx.drawImage(paperLayer, sx, sy, sw, sh, sx, sy, sw, sh);
+    ctx.drawImage(inkLayer, sx, sy, sw, sh, sx, sy, sw, sh);
+  };
+
+  // Coalesce pointer moves into one paint per animation frame. A 120 Hz stylus
+  // would otherwise run the whole draw path twice as often as the screen can
+  // even show it.
+  const schedulePaint = () => {
+    if (paintQueued) return;
+    paintQueued = true;
+    requestAnimationFrame(flushDirty);
   };
 
   // The ink layer is reconciled from the stroke list. Pen strokes paint on top
@@ -269,7 +324,9 @@
     c: color,
     w: erasing ? eraserWidth() : penWidth(),
     e: erasing,
-    p: [pt]
+    p: [pt],
+    // per-point force (0.35..1) so a stroke can swell and thin like a real pen
+    pv: [pt.v == null ? 0.75 : pt.v]
   });
 
   const addStroke = (s) => {
@@ -489,9 +546,12 @@
     if (drawingId !== null) return;   // one pointer draws; extra fingers are ignored
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     drawingId = e.pointerId;
-    current = newStroke(position(e));
+    const start = position(e);
+    current = newStroke(start);
     segment(current, 0);
-    compose();
+    const rr = Math.max(3, current.w);
+    growDirty(start.x, start.y, rr);
+    flushDirty();
     syncTools();
   });
 
@@ -500,17 +560,30 @@
     const evts = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
     const list = evts && evts.length ? evts : [e];
     let added = 0;
-    const minGap = Math.max(0.6, size * 0.28);
+    const minGap = Math.max(0.5, size * 0.22);
     for (const ev of list) {
       const p = position(ev);
       const last = current.p[current.p.length - 1];
       if (Math.hypot(p.x - last.x, p.y - last.y) < minGap) continue;
+      // Pressure is real on a stylus and simulated from speed otherwise: quick
+      // flicks thin the line, slow careful strokes keep it full.
+      let v;
+      if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
+        v = 0.35 + Math.min(1, ev.pressure) * 0.65;
+      } else {
+        const dt = Math.max(1, ev.timeStamp - (current.t || ev.timeStamp - 16));
+        const speed = Math.hypot(p.x - last.x, p.y - last.y) / dt;  // px per ms
+        v = Math.max(0.3, Math.min(1, 1.05 - speed * 1.6));
+        current.t = ev.timeStamp;
+      }
       current.p.push({ x: p.x, y: p.y });
+      current.pv.push(v);
+      addDirty(p, current.w);
       added++;
     }
     if (!added) return;
     segment(current, current.p.length - added - 1);
-    compose();
+    schedulePaint();
   });
 
   const finish = (e) => {

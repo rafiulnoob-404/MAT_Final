@@ -687,7 +687,7 @@ async function loadCustomFonts(){
   FONT_LIST=await getJSON('/api/fonts');
   let style=document.getElementById('custom-font-faces');
   if(!style){style=document.createElement('style');style.id='custom-font-faces';document.head.append(style)}
-  style.textContent=FONT_LIST.map(font=>`@font-face{font-family:"${font.family}";src:url("${font.url}") format("truetype");font-display:swap}`).join('\\n');
+  style.textContent=FONT_LIST.map(font=>`@font-face{font-family:"${font.family}";src:url("${font.url}") format("truetype");font-display:swap}`).join('\n');
   updateFontOptions();
  }catch(e){$('#font-hint').textContent='Custom fonts could not be loaded.'}
 }

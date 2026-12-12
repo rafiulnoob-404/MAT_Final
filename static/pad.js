@@ -181,38 +181,186 @@
 
   /* ---------- ink ---------- */
   // Three bitmaps: paper, committed ink and the stroke currently under the pen.
-  // The live stroke is redrawn from scratch on every frame, and a whole stroke
-  // is one continuous path. The old code stitched one short stroke per input
-  // sample: every joint got round caps with a slightly different width, and the
-  // provisional straight run stayed behind when the curve changed shape, which
-  // looked ribbed and "spiky" on fast curves. Redrawing the live layer avoids
-  // both problems.
+  // The live stroke is redrawn from scratch on every frame, so the line can keep
+  // reshaping while it is written.
+  //
+  // The ink itself is an S-Pen style band rather than a stroked polyline: the
+  // centreline is resampled every ~1.2 px, every sample carries a width taken
+  // from the force of the nib, and the outline of that width is filled as one
+  // closed polygon with round caps. That is what lets a stroke swell under
+  // pressure, thin into a fast flick, and taper at the ends — a single
+  // lineWidth could only ever draw one constant thickness.
   const liveLayer = document.createElement('canvas');
   const lctx = liveLayer.getContext('2d');
+
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
   const paintStyle = (c, s) => {
     c.save();
     c.globalCompositeOperation = s.e ? 'destination-out' : 'source-over';
-    c.strokeStyle = paintColor(s.c);
-    c.fillStyle = c.strokeStyle;
-    c.lineWidth = Math.max(0.6, s.w);
+    c.fillStyle = paintColor(s.c);
     c.lineCap = 'round';
     c.lineJoin = 'round';
   };
 
   const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-  // Quadratic runs whose control point is a sample and whose endpoints are the
-  // midpoints between neighbouring samples. The result is C1-continuous, never
-  // overshoots on tight reversals, and follows the pen without lag.
-  const strokePath = (c, p) => {
-    c.beginPath();
-    c.moveTo(p[0].x, p[0].y);
-    for (let i = 1; i < p.length - 1; i++) {
-      const m = mid(p[i], p[i + 1]);
-      c.quadraticCurveTo(p[i].x, p[i].y, m.x, m.y);
+  /* Width along a stroke. A real S-Pen line swells where the nib is pressed and
+     thins on a quick flick, so force drives the width here too; the eraser is
+     the one ink that keeps a constant width. */
+  const widthOf = (s, i) => {
+    if (s.e) return Math.max(0.6, s.w);
+    const v = s.pv && s.pv[i] != null ? clamp(s.pv[i], 0, 1) : 0.75;
+    // ~3x between a feather touch and a firm press, the range an S-Pen nib has
+    return Math.max(0.5, s.w * (0.45 + 1.05 * v));
+  };
+
+  /* Force changes are smoothed twice over, first across the samples and then
+     again while the spine is resampled, so the outline flows instead of
+     stepping at every sample. */
+  const smoothWidths = (s) => {
+    const n = s.p.length, wv = new Array(n);
+    for (let i = 0; i < n; i++) wv[i] = widthOf(s, i);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i < n - 1; i++) wv[i] = (wv[i - 1] + 2 * wv[i] + wv[i + 1]) / 4;
     }
-    c.lineTo(p[p.length - 1].x, p[p.length - 1].y);
+    return wv;
+  };
+
+  /* The centreline is the same midpoint-quadratic spline as before, but it is
+     resampled every ~1.2 px and each sample carries a width. Dense samples are
+     what let the edges of the ink stay smooth even when the pointer only sent a
+     few far-apart points (a fast flick). */
+  const spineOf = (s) => {
+    const p = s.p, n = p.length;
+    const wv = smoothWidths(s);
+    const widthAt = (fi) => {
+      const i = clamp(Math.floor(fi), 0, n - 1), j = Math.min(n - 1, i + 1);
+      const t = clamp(fi - i, 0, 1);
+      return wv[i] * (1 - t) + wv[j] * t;
+    };
+    const out = [{ x: p[0].x, y: p[0].y, w: widthAt(0.5) }];
+    const pushQuad = (a, c, b, fi0, fi1) => {
+      const chord = Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
+      const steps = clamp(Math.ceil(chord / 1.2), 4, 72);
+      for (let k = 1; k <= steps; k++) {
+        const u = k / steps, iu = 1 - u;
+        out.push({
+          x: iu * iu * a.x + 2 * iu * u * c.x + u * u * b.x,
+          y: iu * iu * a.y + 2 * iu * u * c.y + u * u * b.y,
+          w: widthAt(fi0 + (fi1 - fi0) * u)
+        });
+      }
+    };
+    if (n === 2) {
+      pushQuad(p[0], mid(p[0], p[1]), p[1], 0, 1);
+      return out;
+    }
+    for (let i = 1; i <= n - 2; i++) {
+      const a = i === 1 ? p[0] : mid(p[i - 1], p[i]);
+      pushQuad(a, p[i], mid(p[i], p[i + 1]), i - 0.5, i + 0.5);
+    }
+    // the short tail from the last midpoint to the final sample
+    pushQuad(mid(p[n - 2], p[n - 1]), p[n - 1], p[n - 1], n - 1.5, n - 1);
+    return out;
+  };
+
+  /* A moving average over a fixed ~2.5 px of centreline: enough to swallow the
+     tremor of a slow hand and the stair-stepping of a mouse, small enough that a
+     deliberate sharp reversal still comes out sharp. */
+  const smoothSpine = (pts, reach = 2) => {
+    const n = pts.length;
+    if (n < 3) return pts;
+    const out = pts.map((q) => ({ ...q }));
+    for (let i = 1; i < n - 1; i++) {
+      let sx = 0, sy = 0, sw = 0, k = 0;
+      for (let j = Math.max(0, i - reach); j <= Math.min(n - 1, i + reach); j++) {
+        sx += pts[j].x; sy += pts[j].y; sw += pts[j].w; k++;
+      }
+      out[i] = { x: sx / k, y: sy / k, w: sw / k };
+    }
+    return out;
+  };
+
+  /* Nib pressure ramps in and out, so the very ends of a stroke are a little
+     finer than its body — the rounded, slightly tapered tip an S-Pen leaves. */
+  const taperSpine = (pts, base) => {
+    const n = pts.length;
+    if (n < 3) return pts;
+    const d = new Array(n).fill(0);
+    for (let i = 1; i < n; i++) {
+      d[i] = d[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    }
+    const len = d[n - 1];
+    if (len <= 0.01) return pts;
+    const tl = Math.min(3 * base, len * 0.4);
+    if (tl <= 0.01) return pts;
+    const ramp = (v) => 0.55 + 0.45 * Math.min(1, v / tl);
+    for (let i = 0; i < n; i++) pts[i].w *= Math.min(ramp(d[i]), ramp(len - d[i]));
+    return pts;
+  };
+
+  /* On a bend tighter than the nib is wide, the inside edge of the band folds
+     through itself and leaves a pinched notch. A real nib cannot lay a stroke
+     wider than the turn it is making either, so the width is capped by the local
+     turn radius and then smoothed again — the line narrows into the corner, the
+     way a pen does. */
+  const limitByCurvature = (pts) => {
+    const n = pts.length;
+    if (n < 3) return pts;
+    const cap = new Array(n).fill(Infinity);
+    for (let i = 1; i < n - 1; i++) {
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      const d1 = Math.hypot(b.x - a.x, b.y - a.y);
+      const d2 = Math.hypot(c.x - b.x, c.y - b.y);
+      if (d1 < 1e-4 || d2 < 1e-4) continue;
+      let turn = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x);
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      const radius = ((d1 + d2) / 2) / Math.max(1e-4, Math.abs(turn));
+      cap[i] = 1.9 * radius;
+    }
+    for (let i = 0; i < n; i++) pts[i].w = Math.min(pts[i].w, cap[i]);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i < n - 1; i++) {
+        pts[i].w = Math.min(pts[i].w, (pts[i - 1].w + 2 * pts[i].w + pts[i + 1].w) / 4);
+      }
+    }
+    for (let i = 0; i < n; i++) pts[i].w = Math.max(0.4, pts[i].w);
+    return pts;
+  };
+
+  /* The filled outline of the ink: one closed polygon, left edge forward, a
+     round cap, right edge back, a round cap. Filling (not stroking) is what
+     makes the width vary along the stroke instead of being one lineWidth. */
+  const bandPath = (c, pts) => {
+    const n = pts.length;
+    const L = [], R = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[i > 0 ? i - 1 : 0], b = pts[i < n - 1 ? i + 1 : n - 1];
+      let tx = b.x - a.x, ty = b.y - a.y;
+      const l = Math.hypot(tx, ty) || 1;
+      tx /= l; ty /= l;
+      const hw = pts[i].w / 2;
+      L.push({ x: pts[i].x - ty * hw, y: pts[i].y + tx * hw });
+      R.push({ x: pts[i].x + ty * hw, y: pts[i].y - tx * hw });
+    }
+    const ang = (c0, q) => Math.atan2(q.y - c0.y, q.x - c0.x);
+    c.beginPath();
+    c.moveTo(L[0].x, L[0].y);
+    for (let i = 1; i < n; i++) c.lineTo(L[i].x, L[i].y);
+    const e = pts[n - 1], hwE = e.w / 2, a0 = ang(e, L[n - 1]);
+    for (let k = 1; k <= 9; k++) {
+      const a = a0 - (Math.PI * k) / 9;
+      c.lineTo(e.x + Math.cos(a) * hwE, e.y + Math.sin(a) * hwE);
+    }
+    for (let i = n - 1; i >= 0; i--) c.lineTo(R[i].x, R[i].y);
+    const s0 = pts[0], hw0 = s0.w / 2, a1 = ang(s0, R[0]);
+    for (let k = 1; k <= 9; k++) {
+      const a = a1 - (Math.PI * k) / 9;
+      c.lineTo(s0.x + Math.cos(a) * hw0, s0.y + Math.sin(a) * hw0);
+    }
+    c.closePath();
   };
 
   const drawStroke = (c, s) => {
@@ -221,11 +369,11 @@
     paintStyle(c, s);
     if (p.length === 1) {
       c.beginPath();
-      c.arc(p[0].x, p[0].y, Math.max(0.6, s.w / 2), 0, Math.PI * 2);
+      c.arc(p[0].x, p[0].y, Math.max(0.6, widthOf(s, 0) / 2), 0, Math.PI * 2);
       c.fill();
     } else {
-      strokePath(c, p);
-      c.stroke();
+      bandPath(c, limitByCurvature(taperSpine(smoothSpine(spineOf(s)), s.w)));
+      c.fill();
     }
     c.restore();
   };
@@ -602,6 +750,18 @@
   };
   const isMouse = (e) => e.pointerType === 'mouse';
 
+  /* Force of the nib, 0..1. A stylus reports real pressure; a finger or mouse
+     gets the same feel simulated from speed, so a quick flick still thins. */
+  const forceOf = (ev, dist) => {
+    if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
+      return clamp(0.15 + 0.85 * Math.min(1, ev.pressure), 0, 1);
+    }
+    const dt = Math.max(1, ev.timeStamp - (current && current.t ? current.t : ev.timeStamp - 16));
+    const speed = (dist || 0) / dt;   // px per ms
+    if (current) current.t = ev.timeStamp;
+    return clamp(0.35 + 0.65 * clamp(1.05 - speed * 1.6, 0.25, 1), 0, 1);
+  };
+
   const abandonStroke = () => {
     if (current) {
       current = null;
@@ -620,6 +780,7 @@
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     drawingId = e.pointerId;
     const start = position(e);
+    start.v = forceOf(e, 0);
     current = newStroke(start);
     livePrev = null;
     if (current.e) {
@@ -643,22 +804,7 @@
       const last = current.p[current.p.length - 1];
       const dist = Math.hypot(p.x - last.x, p.y - last.y);
       if (dist < minGap) continue;
-      let pressure = 0.75;
-      if (!current.e) {
-        // Pressure is real on a stylus and simulated from speed otherwise.
-        if (ev.pressure != null && ev.pressure > 0 && ev.pointerType === 'pen') {
-          pressure = 0.35 + Math.min(1, ev.pressure) * 0.65;
-        } else {
-          const dt = Math.max(1, ev.timeStamp - (current.t || ev.timeStamp - 16));
-          const speed = dist / dt;  // px per ms
-          pressure = Math.max(0.3, Math.min(1, 1.05 - speed * 1.6));
-          current.t = ev.timeStamp;
-        }
-        // Change the width slowly instead of per segment. Because the whole
-        // stroke is repainted each frame this reads as ink swelling, not ribs.
-        const target = penWidth() * (0.82 + 0.34 * pressure);
-        current.w += (target - current.w) * 0.15;
-      }
+      const pressure = current.e ? 0.75 : forceOf(ev, dist);
       current.p.push({ x: p.x, y: p.y });
       current.pv.push(pressure);
       if (current.e) {

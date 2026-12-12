@@ -183,7 +183,9 @@ function build(){queue=shuf(IDX.filter(q=>okq(q)));cur=0;sess={c:0,i:0,s:0};show
 function updatePracticeScope(){
  $('#practice-scope').hidden=!practiceScope;
  if(practiceScope){
-  const suffix=practiceScope.number===null?'all questions':`question ${practiceScope.number}`;
+  const suffix=practiceScope.number!==null?`question ${practiceScope.number}`
+   :practiceScope.status==='new'?'unattempted questions'
+   :practiceScope.status==='incorrect'?'incorrect questions':'all questions';
   $('#practice-scope-label').textContent=`Practising ${fileLabel(practiceScope.file)} · ${suffix}`;
  }
 }
@@ -192,12 +194,14 @@ function clearPracticeScope(){
  if(previousFilters){F=previousFilters.filter;sv=previousFilters.status;previousFilters=null}
  updatePracticeScope();
 }
-function practiceFile(file,number=null){
- if(!IDX.some(q=>q.f===file&&(number===null||q.n===number))){toast('No questions found in this file.');return}
+function practiceFile(file,number=null,status='all'){
+ const wanted=q=>(number===null||q.n===number)&&(status==='all'||(status==='new'?!q.st:q.st===status));
+ if(!IDX.some(q=>q.f===file&&wanted(q))){toast('No questions match this practice mode in the file.');return}
  if(!practiceScope)previousFilters={filter:{...F,sb:new Set(F.sb)},status:sv};
- practiceScope={file,number};
- // A direct practice action includes attempted questions and ignores unrelated filters.
- F={co:'all',mo:'all',ph:'all',sb:new Set()};sv='all';
+ practiceScope={file,number,status};
+ localStorage.lastFile=file;
+ // A direct practice action ignores the filters from the Questions tab.
+ F={co:'all',mo:'all',ph:'all',sb:new Set()};sv=status;
  updatePracticeScope();fUI();stc();tab('questions');build();
 }
 $('#scope-clear').onclick=()=>{clearPracticeScope();fUI();stc();build()};
@@ -669,14 +673,47 @@ function h2m(root){
  return node(root).replace(/\n{3,}/g,'\n\n').trim()}
 
 /* files (list is light; question bodies are paged in 25 at a time) */
-function filesUI(){
+let FST='all',FSORT='name',fqTimer=null;
+const FILE_STATUS=[['all','All'],['new','Not started'],['wip','In progress'],['done','Completed']];
+function fileEntries(){
  const byFile={};IDX.forEach(q=>{(byFile[q.f]=byFile[q.f]||[]).push(q)});
+ return FILES.map(f=>{
+  const k=stats(byFile[f.f]||[]);
+  return {f:f.f,label:fileLabel(f.f),k,u:Math.max(0,k.t-k.a)};
+ });
+}
+const fileStatus=e=>!e.k.t||!e.k.a?'new':e.k.a>=e.k.t?'done':'wip';
+function filesUI(){
  $('#fv').hidden=true;$('#newq-view').hidden=true;$('#files-list').hidden=false;
- $('#fl').innerHTML=FILES.length?`<div class="file-list">`+FILES.map(f=>{
-  const s=stats(byFile[f.f]||[]);
-  return `<button type="button" class="card tile" data-f="${f.f}"><b class="file-name">${esc(fileLabel(f.f))}</b><span class="mut">${s.t} questions · ${s.a} done</span><div class="track"><i style="width:${pc(s.a,s.t)}%"></i></div></button>`;
- }).join('')+`</div>`:'<div class="mut">No question files yet. Create one from the template to get started.</div>';
+ const all=fileEntries(),q=($('#f-q').value||'').trim().toLowerCase();
+ const cName=(a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true});
+ const searched=q?all.filter(e=>e.label.toLowerCase().includes(q)||e.f.toLowerCase().includes(q)):all;
+ const counts={all:searched.length,new:0,wip:0,done:0};
+ searched.forEach(e=>counts[fileStatus(e)]++);
+ seg('#f-st',FILE_STATUS.map(([k,v])=>[k,`${v}<span class="cnt-b">${counts[k]||0}</span>`]),FST,k=>{FST=k;filesUI()});
+ let list=searched.filter(e=>FST==='all'||fileStatus(e)===FST);
+ if(FSORT==='progress')list.sort((a,b)=>(a.k.t?a.k.a/a.k.t:1)-(b.k.t?b.k.a/b.k.t:1)||cName(a,b));
+ else if(FSORT==='size')list.sort((a,b)=>b.k.t-a.k.t||cName(a,b));
+ else list.sort(cName);
+ const sortSel=$('#f-sort');if(sortSel)sortSel.value=FSORT;
+ const shown=list.reduce((n,e)=>n+e.k.t,0);
+ $('#f-cnt').textContent=q?`${list.length} matching file${list.length===1?'':'s'} · ${shown} questions`
+  :`${list.length} of ${all.length} files · ${shown} questions`;
+ const candidates=all.filter(e=>e.u>0);
+ let pick=candidates.find(e=>e.f===localStorage.lastFile)||[...candidates].sort((a,b)=>b.u-a.u||cName(a,b))[0];
+ const cont=$('#f-cont');
+ const showCont=pick&&!q&&FST==='all';
+ cont.innerHTML=showCont?`<div class="card cont-card"><div class="cont-info"><span class="mut">Continue where you left off</span><b>${esc(pick.label)}</b><span class="mut">${pick.u} of ${pick.k.t} questions still unattempted</span></div><button type="button" class="btn p" id="cont-go">Practice new</button></div>`:'';
+ if(showCont)$('#cont-go').onclick=()=>practiceFile(pick.f,null,'new');
+ $('#fl').innerHTML=list.length?`<div class="file-list">`+list.map(e=>{
+  const k=e.k,bits=[`${k.t} question${k.t===1?'':'s'}`,`${k.a} done`];
+  if(e.u)bits.push(`${e.u} new`);
+  if(k.i)bits.push(`${k.i} incorrect`);
+  return `<button type="button" class="card tile" data-f="${e.f}"><b class="file-name">${esc(e.label)}</b><span class="mut">${bits.join(' · ')}</span><div class="track"><i style="width:${pc(k.a,k.t)}%"></i></div></button>`;
+ }).join('')+`</div>`:`<div class="mut">${FILES.length?`No files match${q?` “${esc($('#f-q').value.trim())}”`:''} these filters.`:'No question files yet. Create one from the template to get started.'}</div>`;
  $('#fl').querySelectorAll('.tile').forEach(b=>b.onclick=()=>openFile(b.dataset.f))}
+$('#f-q').oninput=()=>{clearTimeout(fqTimer);fqTimer=setTimeout(filesUI,120)};
+$('#f-sort').onchange=e=>{FSORT=e.target.value;filesUI()};
 /* new question file (hand-written KaTeX Markdown from the template) */
 let TPL=null;
 async function getTemplate(){
@@ -732,14 +769,23 @@ function fileCard(q){
   ${q.exp?`<div class="sol inset md">${md(q.exp,0,1)}</div>`:''}</div>`;
 }
 async function openFile(name){
- const items=IDX.filter(q=>q.f===name),s=stats(items);let offset=0;
+ const items=IDX.filter(q=>q.f===name),s=stats(items),u=Math.max(0,s.t-s.a);let offset=0;
+ localStorage.lastFile=name;
  $('#files-list').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
  $('#fv').innerHTML=`<div class="file-head"><button class="btn" id="fb">← Files</button>
-  <div class="file-info"><h3>${esc(fileLabel(name))}</h3><span class="mut">${s.t} questions · <span class="up">${s.c}</span> correct / <span class="dn">${s.i}</span> incorrect / <span class="sk">${s.s}</span> skipped</span></div>
-  <button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice this file</button></div>
+  <div class="file-info"><h3>${esc(fileLabel(name))}</h3>
+   <span class="mut">${s.t} questions · ${s.a} attempted · ${u} unattempted</span>
+   <span class="mut"><span class="up">${s.c} correct</span> · <span class="dn">${s.i} incorrect</span> · <span class="sk">${s.s} skipped</span></span></div>
+  <div class="file-acts">
+   <button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice all</button>
+   <button class="btn" id="practice-new" ${u?'':'disabled'}>Practice unattempted${u?' ('+u+')':''}</button>
+   <button class="btn" id="practice-wrong" ${s.i?'':'disabled'}>Review incorrect${s.i?' ('+s.i+')':''}</button>
+  </div></div>
   <div id="fq"></div><div class="acts" style="justify-content:center"><button class="btn p" id="fm" hidden>Load more</button></div>`;
  $('#fb').onclick=filesUI;
  $('#practice-file').onclick=()=>practiceFile(name);
+ $('#practice-new').onclick=()=>practiceFile(name,null,'new');
+ $('#practice-wrong').onclick=()=>practiceFile(name,null,'incorrect');
  const list=$('#fq'),moreButton=$('#fm');
  list.onclick=e=>{const button=e.target.closest('[data-practice-q]');if(button)practiceFile(name,Number(button.dataset.practiceQ))};
  scrollTo(0,0);

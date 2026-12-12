@@ -54,7 +54,14 @@
 </section>
 
 <section id="t-files" hidden>
- <div id="files-list"><div class="tools" style="margin-bottom:20px"><button class="btn" id="add-nq">+ New question file</button><button class="btn" id="tpl-btn">Template</button><span class="mut">Load a question file or write one by hand</span></div><div id="fl"></div></div>
+ <div id="files-list">
+  <div class="tools" style="margin-bottom:20px"><button class="btn" id="add-nq">+ New question file</button><button class="btn" id="tpl-btn">Template</button><span class="mut">Load a question file or write one by hand</span></div>
+  <div class="tools"><input type="search" id="f-q" class="search" placeholder="Search files…" aria-label="Search question files" autocomplete="off"></div>
+  <div class="frow"><span class="mut">Status</span><div class="chips" id="f-st"></div></div>
+  <div class="tools"><span class="mut">Sort</span><select id="f-sort" class="sortsel" aria-label="Sort files"><option value="name">Name</option><option value="progress">Least done</option><option value="size">Most questions</option></select><span class="mut" id="f-cnt"></span></div>
+  <div id="f-cont"></div>
+  <div id="fl"></div>
+ </div>
  <div id="fv" hidden></div>
  <div id="newq-view" hidden><div class="tools" style="margin-bottom:20px"><button class="btn" id="nq-back">← Files</button></div>
   <form class="card question-form" id="nq-form">

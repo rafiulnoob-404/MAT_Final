@@ -32,6 +32,15 @@ u,ins{text-decoration-line:underline;text-decoration-color:currentColor;text-dec
 .file-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px}
 .file-info{min-width:0}
 .file-info h3{overflow-wrap:anywhere}
+.file-acts{display:flex;gap:10px;flex-wrap:wrap}
+.sortsel{width:auto;padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:700}
+.cont-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:2px 0 20px;padding:14px 18px;border-radius:20px}
+.cont-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cont-info b{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:520px){
+ .cont-card .btn,.file-acts{width:100%}
+ .file-acts .btn{flex:1 1 100%}
+}
 .practice-scope{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--bg);box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
 .practice-scope .tools{margin-top:10px}
 .track{height:10px;width:100%;border-radius:6px;background:var(--bg);box-shadow:inset 2px 2px 5px var(--s1),inset -2px -2px 5px var(--s2);overflow:hidden}

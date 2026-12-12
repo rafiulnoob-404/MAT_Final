@@ -11,7 +11,6 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
 </head><body>
 <div class="shell">
-<div id="sync-banner"><span id="sync-banner-msg">Unsynced changes — <b>sync now</b> · auto-sync in 30s</span><button id="sync-now-btn">Sync now</button></div>
 <header>
   <div class="brand"><span class="t-animate" id="app-name">MAT FINAL</span><span id="app-tag" aria-live="polite"></span></div>
   <span class="mut" id="meta"></span>
@@ -134,6 +133,65 @@
  <pre id="tpl-raw"></pre>
  <div class="acts"><button class="btn p" id="tpl-copy">Copy template</button><button class="btn" id="tpl-close">Close</button></div>
 </div></div>
+
+<div id="pad-backdrop" aria-hidden="true"></div>
+<!-- Floating hand-calculation pad: small grid canvas for quick math notes. -->
+<section id="pad-panel" role="dialog" aria-modal="false" aria-labelledby="pad-title" tabindex="-1" hidden>
+ <div class="pad-head">
+  <h3 id="pad-title">Hand Calculation</h3>
+  <div class="pad-headact">
+   <div class="pad-scale" role="group" aria-label="Paper size">
+    <button type="button" id="pad-scale-out" title="Smaller paper" aria-label="Smaller paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <span id="pad-scale-val" aria-live="off">100%</span>
+    <button type="button" id="pad-scale-in" title="Bigger paper" aria-label="Bigger paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+   </div>
+   <button type="button" class="pad-x" id="pad-close" title="Close (Esc)" aria-label="Close the hand calculation pad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+ </div>
+ <div class="pad-stage">
+  <canvas id="pad-canvas" aria-label="Paper for handwriting"></canvas>
+  <p class="pad-tip" id="pad-tip" aria-live="polite"></p>
+ </div>
+ <div class="pad-bar">
+  <div class="pad-row">
+   <div class="pad-colors" role="group" aria-label="Ink colour">
+    <button type="button" class="pad-sw" data-color="#602031" style="--c:#602031" title="Maroon ink" aria-label="Maroon ink" aria-pressed="true"></button>
+    <button type="button" class="pad-sw" data-color="#1b2440" style="--c:#1b2440" title="Navy ink" aria-label="Navy ink" aria-pressed="false"></button>
+    <button type="button" class="pad-sw" data-color="#892931" style="--c:#892931" title="Red ink" aria-label="Red ink" aria-pressed="false"></button>
+    <button type="button" class="pad-sw" data-color="#1e4277" style="--c:#1e4277" title="Blue ink" aria-label="Blue ink" aria-pressed="false"></button>
+    <button type="button" class="pad-sw" data-color="#1e6249" style="--c:#1e6249" title="Green ink" aria-label="Green ink" aria-pressed="false"></button>
+    <button type="button" class="pad-sw" data-color="#86561b" style="--c:#86561b" title="Amber ink" aria-label="Amber ink" aria-pressed="false"></button>
+    <label class="pad-custom" id="pad-custom-wrap" title="Custom ink colour">
+     <input type="color" id="pad-custom" value="#602031" aria-label="Pick a custom ink colour">
+    </label>
+   </div>
+   <div class="pad-sizes" role="group" aria-label="Pen width" title="Pen width">
+    <button type="button" data-size="2" title="Thin pen" aria-label="Thin pen" aria-pressed="false"><i style="width:4px;height:4px" aria-hidden="true"></i></button>
+    <button type="button" data-size="4" title="Medium pen" aria-label="Medium pen" aria-pressed="true"><i style="width:7px;height:7px" aria-hidden="true"></i></button>
+    <button type="button" data-size="7" title="Thick pen" aria-label="Thick pen" aria-pressed="false"><i style="width:10px;height:10px" aria-hidden="true"></i></button>
+   </div>
+   <div class="pad-acts">
+    <button type="button" id="pad-eraser" title="Eraser" aria-label="Eraser" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5l4 4a2 2 0 0 1 0 2.8l-6.2 6.2H7.6l-3.1-3.1a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0z"/><path d="M8.4 9.6l6 6"/><path d="M4 20.5h16"/></svg></button>
+    <button type="button" id="pad-undo" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button type="button" id="pad-clear" title="Clear everything" aria-label="Clear everything"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M10 11v6M14 11v6"/></svg></button>
+   </div>
+  </div>
+  <div class="pad-bgs" role="group" aria-label="Paper background">
+   <span class="pad-bglab" aria-hidden="true">Paper</span>
+   <button type="button" class="pad-bg" data-bg="plain" title="Plain paper" aria-label="Plain paper" aria-pressed="false"><span class="pad-bgv"></span></button>
+   <button type="button" class="pad-bg" data-bg="grid" title="Squared paper" aria-label="Squared paper" aria-pressed="true"><span class="pad-bgv"></span></button>
+   <button type="button" class="pad-bg" data-bg="ruled" title="Ruled paper" aria-label="Ruled paper" aria-pressed="false"><span class="pad-bgv"></span></button>
+   <button type="button" class="pad-bg" data-bg="dots" title="Dotted paper" aria-label="Dotted paper" aria-pressed="false"><span class="pad-bgv"></span></button>
+   <button type="button" class="pad-bg" data-bg="graph" title="Graph paper" aria-label="Graph paper" aria-pressed="false"><span class="pad-bgv"></span></button>
+  </div>
+ </div>
+</section>
+<button id="pad-fab" type="button" aria-expanded="false" aria-controls="pad-panel" title="Hand Calculation">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 4.8l4 4-7.6 7.6-4.9 1 1-4.9z"/><path d="M13.4 6.6l4 4"/><path d="M4 20.5c2.6-.9 4.2-.9 6 .1"/></svg>
+ <span>Hand Calculation</span>
+</button>
+
 <div id="toast"></div>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='pad.js') }}"></script>
 </body></html>

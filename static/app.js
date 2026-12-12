@@ -29,12 +29,12 @@ const getJSON=async(u,options={})=>{
   throw new Error(`${u} returned ${html?'HTML instead of JSON':'a non-JSON response'} (HTTP ${r.status}). Check that the Flask app and /api routes are deployed at this URL.`)}
  const data=await r.json();if(!r.ok)throw new Error(data.error||`HTTP ${r.status}`);return data};
 const post=async(u,b,method='POST',h)=>getJSON(u,{method,headers:{'Content-Type':'application/json',...(h||{})},body:JSON.stringify(b||{})});
+// GitHub sync runs quietly in the background; there is no persistent sync bar.
 let syncPending=false,syncTimer=null;
-function syncBanner(show){const b=$('#sync-banner');if(!b)return;b.style.display=show?'flex':'none';document.body.classList.toggle('has-sync',!!show);if(!show)clearSyncTimer();}
 function clearSyncTimer(){clearTimeout(syncTimer);syncTimer=null;}
 function startSyncTimer(){clearSyncTimer();syncTimer=setTimeout(doSync,30000);}
-async function doSync(){clearSyncTimer();try{const r=await post('/api/sync');syncPending=false;syncBanner(false);toast((r.pending?r.pending+' file(s) pending':'Synced'),1)}catch(e){toast('Sync failed: '+e);syncBanner(true);startSyncTimer();}}
-function markDirty(){syncPending=true;syncBanner(true);startSyncTimer();}
+async function doSync(){clearSyncTimer();try{const r=await post('/api/sync');syncPending=false;toast((r.pending?r.pending+' file(s) pending':'Synced'),1)}catch(e){toast('Sync failed: '+e);startSyncTimer();}}
+function markDirty(){syncPending=true;startSyncTimer();}
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const sc=s=>s==='correct'?'up':s==='incorrect'?'dn':s==='skipped'?'sk':'';
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

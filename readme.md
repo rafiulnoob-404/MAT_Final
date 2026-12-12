@@ -54,6 +54,37 @@ File names are `[Coaching]_[Mode]_[Phase]_[Subject]_[Number].md`, for example
 `U_OFF_P_B_3.md` (UNMESH/MAP, Offline, Paper Final, Biology, file 3) or
 `U_ON_MT_1.md` (UNMESH/MAP, Online, Model Test, file 1).
 
+## Hand-calculation pad
+
+A floating **Hand Calculation** button sits at the bottom-right of every
+screen (above the mobile bottom nav; a round icon on very narrow phones). It
+opens a small grid-paper pad for quick working:
+
+- **Write** with a finger, stylus or mouse. Pick one of six ink colours or a
+  custom colour, and choose a thin, medium or thick pen.
+- **Resize the paper.** The `−` / `+` buttons in the title bar grow or shrink
+  the sheet itself (about 67 %–129 %), and the grid, ruler or dots grow with it
+  so the writing space always matches the squares. There is no zoom or panning
+  to fight with — the handwriting stays exactly where it was put.
+- **Five paper styles.** Plain, squared, ruled, dotted and graph paper, picked
+  from the row of little previews under the tools. The choice is remembered,
+  and the handwriting carries over untouched when you change paper.
+- **Eraser** rubs out ink under the cursor, **undo** steps back (including
+  undoing a clear), **clear** empties the sheet, and **✕** or **Escape**
+  closes the pad. On touch screens a tap outside it closes the pad too.
+- The pad is mostly paper: a slim title bar, then the grid canvas filling about
+  three quarters of the panel, with compact colour/pen/eraser controls beneath.
+  A short usage hint appears on the paper once and fades away.
+- Ink stays on the pad while it is closed and re-opened, survives rotation and
+  resizing, and the pen colour/width choice is remembered per browser. In the
+  dark theme the paper turns dark and the ink brightens so it stays readable.
+
+All pad labels, tooltips and hints are in English. The pad is announced as a
+dialog.
+
+Storage changes sync to GitHub quietly in the background; there is no sync bar
+on the home page.
+
 ## Flashcards, AI and fonts
 
 - Flashcards are subject-wise Markdown files; KaTeX works in card content.

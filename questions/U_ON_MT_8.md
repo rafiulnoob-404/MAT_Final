@@ -1738,7 +1738,7 @@ $R=\frac{ΔV}{ΔI}=\frac{0.4}{100\times {10}^{-3}}=4\ Ω$
 
 ## status
 
-
+incorrect
 
 ### Q 71
 

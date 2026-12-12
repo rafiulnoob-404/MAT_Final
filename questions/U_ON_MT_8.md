@@ -1926,9 +1926,11 @@ D
 
 ## explanation
 
-1. Subject দুটি (Capitalism and racism), তাই Plural Passive "were birthed"।
-2. এলাকা বা ভৌগোলিক সীমানায় "in the same area"।
-3. "will"-এর পর Base Verb হিসেবে "die" বসবে।
+- **Capitalism and racism** হলো দুটি ভিন্ন বিষয় (subject) যা conjunction **and** দ্বারা যুক্ত হয়ে একটি **plural subject** গঠন করেছে। সুতরাং, verb-টি plural হবে। অপশন A-তে আছে **has** (singular) এবং অপশন B-তে আছে **was** (singular), যা ভুল। 
+- ভৌগোলিক অবস্থান বা এলাকার ক্ষেত্রে সাধারণত preposition **in** ব্যবহৃত হয় ("in the same area")। অপশন A-তে **at** রয়েছে, যা এখানে বেমানান।
+- বাক্যের শেষ অংশের গঠন লক্ষ্য করলে দেখা যায়, "will one day $\_\_\_\_$" যেখানে modal auxiliary verb **will**-এর পর verb-এর **base form** বসে। অপশন C-তে **die** (base form) আছে, কিন্তু C-র প্রথম অংশ "have" ভুল কারণ এখানে ঘটনাটি অতীতের (past), তাই past tense **were** হবে। অপশন B-তে **destroy** (transitive verb, object ছাড়া অর্থ অসম্পূর্ণ থাকে) ভুল।
+
+> 💡 **Memory Tip:** একাধিক Subject **and** দিয়ে যুক্ত হলে Verb সাধারণত **Plural** হয়। তাই **Capitalism and racism** এর সাথে **were** এবং **die** ব্যবহার সঠিক।
 
 ## status
 

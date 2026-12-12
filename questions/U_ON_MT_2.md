@@ -488,7 +488,7 @@ A
 
 ## status
 
-
+correct
 
 ### Q 21
 
@@ -2048,7 +2048,7 @@ Utopia হচ্ছে একটি কাল্পনিক স্থান ব
 
 ## status
 
-
+incorrect
 
 ### Q 83
 
@@ -2123,7 +2123,7 @@ Correct spelling - se - par - ation = বিচ্ছেদ বা পৃথক�
 
 ## status
 
-
+incorrect
 
 ### Q 86
 

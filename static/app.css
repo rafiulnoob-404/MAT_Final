@@ -118,6 +118,31 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 @media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 .tw-h{display:none!important}
 .note.lg.typing{cursor:pointer}
+/* Card search and the shuffled study session. */
+.search{flex:1 1 220px;min-width:0;border:0;border-radius:999px;background:var(--bg);color:var(--tx);padding:10px 18px;font:inherit;font-weight:600;outline:none;box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2);-webkit-appearance:none;appearance:none}
+.search::placeholder{color:var(--mut);font-weight:600}
+.search:focus{box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2),0 0 0 2px var(--ac)}
+#shufb[aria-pressed=true]{color:var(--ac);box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
+[data-theme=dark] #shufb[aria-pressed=true]{color:var(--tx)}
+.study-shell{max-width:620px;margin:0 auto}
+#t-cards.studying>.frow,#t-cards.studying>.tools{display:none}
+.study-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.study-pos{font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums}
+.study-pos b{font-size:1.1rem;color:var(--ac)}
+[data-theme=dark] .study-pos b{color:var(--tx)}
+.study-head .lnk{margin-left:auto}
+.study-track{height:8px;margin-bottom:2px}
+.study-acts{justify-content:center}
+.study-keys{text-align:center;margin-top:12px;font-size:.78rem;line-height:1.9}
+.study-keys kbd{font:inherit;font-size:.72rem;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--bg);box-shadow:inset 1px 1px 3px var(--s1),inset -1px -1px 3px var(--s2);white-space:nowrap}
+.study-done .ugrid{max-width:440px;margin:14px 0}
+.study-done>.mut{margin-top:10px}
+@media(max-width:520px){
+ .study-keys{font-size:.72rem;line-height:2}
+ .study-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .study-acts #gt{grid-column:1/-1;order:-1}
+ .study-acts .btn{width:100%}
+}
 .na{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.na button{border:0;background:rgba(0,0,0,.08);border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;padding:3px 12px;cursor:pointer;color:#1b2440}
 .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .nsb-wrap{position:relative;display:inline-flex;align-items:center}

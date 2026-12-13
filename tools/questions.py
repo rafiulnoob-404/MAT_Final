@@ -10,8 +10,8 @@ FN = re.compile(r"(U|R)_(ON|OFF)_(?:(P|S)_(B|C|P|GK|E)|(MT))_(\d+)\.md", re.I)
 PH_ORDER = {"P": 0, "S": 1, "MT": 2}
 ST_CODE = {"correct": "c", "incorrect": "i", "skipped": "s", "": ""}
 HEAD = re.compile(r"^[ \t]*###\s*Q\s*(\d+)[^\n]*\n", re.I | re.M)
-SEC = re.compile(r"^[ \t]*##\s*(answer|explanation|status)[ \t]*:?[ \t]*([^\n]*)\n?", re.I | re.M)
-KEYMAP = {"answer": "ans", "explanation": "exp", "status": "st"}
+SEC = re.compile(r"^[ \t]*##\s*(answer|explanation|status|category)[ \t]*:?[ \t]*([^\n]*)\n?", re.I | re.M)
+KEYMAP = {"answer": "ans", "explanation": "exp", "status": "st", "category": "cat"}
 
 # Canonical KaTeX Markdown question template.  Every question file (PDF
 # imports, manual files and AI explanations) uses this layout:
@@ -40,6 +40,10 @@ KEYMAP = {"answer": "ans", "explanation": "exp", "status": "st"}
 #
 #   <correct|incorrect|skipped|empty>
 #
+#   ## category
+#
+#   <starred|empty>
+#
 # See question_template.md and readme.md for the canonical layout and examples.
 TEMPLATE = """### Q 1
 
@@ -62,6 +66,8 @@ A
 ব্যাখ্যা এখানে লিখুন। প্রয়োজনে $...$ inline বা $$...$$ display KaTeX ব্যবহার করুন।
 
 ## status
+
+## category
 
 """
 
@@ -88,6 +94,8 @@ Is-763; (9.7-স্থির তরঙ্গ); স্থির তরঙ্গ�
 
 ## status
 
+## category
+
 """
 
 
@@ -112,7 +120,7 @@ def parse(text):
     for i, match in enumerate(matches):
         block = text[match.end(): matches[i + 1].start() if i + 1 < len(matches) else len(text)]
         parts = SEC.split(block)
-        question = {"n": int(match.group(1)), "stem": [], "opts": [], "ans": "", "exp": "", "st": ""}
+        question = {"n": int(match.group(1)), "stem": [], "opts": [], "ans": "", "exp": "", "st": "", "cat": ""}
         # Stem lines before the first option (blank lines are kept as ""
         # so multi-paragraph stems survive a parse/serialize round-trip).
         # Lines after the first option that are not a new ``*``/``-`` item
@@ -136,6 +144,8 @@ def parse(text):
         question["st"] = ("incorrect" if re.search("incorrect|wrong", status) else
                           "correct" if "correct" in status else
                           "skipped" if "skip" in status else "")
+        cat = (question.get("cat") or "").strip().lower()
+        question["cat"] = "starred" if "star" in cat else ""
         questions.append(question)
     return head, questions
 
@@ -151,8 +161,10 @@ def serialize(head, questions):
         stem = "\n".join(question["stem"]) + "\n\n" if question["stem"] else ""
         options = "\n\n".join("* " + option for option in question["opts"])
         out.append(f"### Q {question['n']}\n\n{stem}{options}\n\n## answer\n\n{question['ans']}\n\n"
-                   f"## explanation\n\n{question['exp']}\n\n## status\n\n{question['st']}\n")
-    return head + "\n".join(out)
+                   f"## explanation\n\n{question['exp']}\n\n## status\n\n{question['st']}\n\n"
+                   f"## category\n\n{question.get('cat', '')}\n")
+    # an empty status/category leaves a run of blank lines; keep exactly one
+    return head + re.sub(r"\n{3,}", "\n\n", "\n".join(out))
 
 
 def ans_index(question):
@@ -217,7 +229,8 @@ class QuestionService:
         if cached and cached[0] == signature:
             return cached[1]
         _, questions = self.read(name)
-        value = [[question["n"], ST_CODE[question["st"]]] for question in questions]
+        value = [[question["n"], ST_CODE[question["st"]], 1 if question.get("cat") else 0]
+                 for question in questions]
         self.summaries[name] = (signature, value)
         return value
 
@@ -241,7 +254,7 @@ class QuestionService:
     def as_dict(name, question):
         return {"file": name, "n": question["n"], "stem": "\n".join(question["stem"]),
                 "opts": question["opts"], "ans": ans_index(question),
-                "exp": question["exp"], "st": question["st"]}
+                "exp": question["exp"], "st": question["st"], "cat": question.get("cat", "")}
 
     def clear_caches(self):
         self.names_cache.clear()
@@ -341,6 +354,19 @@ def create_blueprint(service, save_new=None, warm=None):
             _, questions = service.read(name)
             return jsonify(total=len(questions),
                            items=[service.as_dict(name, q) for q in questions[offset:offset + limit]])
+
+    @bp.post("/api/category")
+    def category_route():
+        body = request.get_json(silent=True)
+        body = body if isinstance(body, dict) else {}
+        cat = str(body.get("category") or "").strip().lower()
+        if cat not in ("", "starred"):
+            return jsonify(error="bad category"), 400
+        try:
+            service.update(body.get("file"), int(body.get("n")), cat=cat)
+        except (ValueError, TypeError) as error:
+            return jsonify(error=str(error)), 400
+        return jsonify(ok=True)
 
     @bp.post("/api/status")
     def status():

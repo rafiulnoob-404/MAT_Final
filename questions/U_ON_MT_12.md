@@ -275,6 +275,8 @@ Direct speech এর Tense Present Indefinite হওয়া Indirect speech �
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 12
@@ -377,6 +379,8 @@ D
 [হাজারী স্যার-২০২৬, পৃ-৫০৯; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১০৮]
 
 ## status
+
+correct
 
 ## category
 
@@ -501,6 +505,8 @@ C
 [গুহ স্যার-২০২৬, পৃ-৭৭৯; উন্মেষ মেডিট্রিক্স, পৃ-২২৮]
 
 ## status
+
+incorrect
 
 ## category
 

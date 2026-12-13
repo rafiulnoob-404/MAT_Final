@@ -467,6 +467,8 @@ B
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 20
@@ -2408,6 +2410,8 @@ $=3\times 9.8\times 3-\frac{1}{2}\times 9.8\times {3}^{2}=44.1\ m$
 [ইসহাক স্যার-২০২৬, পৃ-২৪১; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৪১]
 
 ## status
+
+correct
 
 ## category
 

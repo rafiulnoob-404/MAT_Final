@@ -548,7 +548,7 @@ RD(I)-291; money এর অভাব হলে poor; Etiquet এর অভাব
 
 ## status
 
-
+correct
 
 ### Q 24
 

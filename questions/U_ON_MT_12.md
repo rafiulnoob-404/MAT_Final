@@ -243,6 +243,8 @@ British English বানানে double "r" এবং "oe" থাকে- Diarr
 
 ## status
 
+correct
+
 ## category
 
 ### Q 11
@@ -341,6 +343,8 @@ $∴1g$ এ পরমাণু আছে $6.02\times {10}^{23}$ টি।
 [হাজারী স্যার-২০২৬, পৃ-২৫; উন্মেষ মেডিট্রিক্স, পৃ-৪২]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -910,6 +914,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 38
@@ -1084,6 +1090,8 @@ $∴F=\frac{9}{5}\times 30+32=86℉$
 [ইসহাক স্যার-২০২৬, পৃ-০৫; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৭১]
 
 ## status
+
+correct
 
 ## category
 
@@ -1991,6 +1999,8 @@ A
 [হাজারী স্যার-২০২৬, পৃ-১৬৭; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৭৪]
 
 ## status
+
+correct
 
 ## category
 

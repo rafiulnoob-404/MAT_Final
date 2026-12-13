@@ -872,6 +872,8 @@ Boisterous, noisy এর বিপরীত শব্দ Quiet বা Calm ব�
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 35
@@ -1478,6 +1480,8 @@ C
 [হাজারী স্যার-২০২৬, পৃ-১৫১; উন্মেষ মেডিট্রিক্স, পৃ-৫২]
 
 ## status
+
+correct
 
 ## category
 

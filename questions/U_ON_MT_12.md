@@ -251,6 +251,8 @@ $V=\frac{22.4\times 65}{48}=30.33L.$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 10
@@ -1481,6 +1483,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 56
@@ -1584,6 +1588,8 @@ C
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 60
@@ -1608,6 +1614,8 @@ A
 [আলীম স্যার-২০২৬, পৃ-০১; উন্মেষ মেডিট্রিক্স, পৃ-০৭]
 
 ## status
+
+correct
 
 ## category
 
@@ -1816,6 +1824,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 69
@@ -2009,6 +2019,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 76
@@ -2056,6 +2068,8 @@ D
 ## explanation
 
 ## status
+
+correct
 
 ## category
 

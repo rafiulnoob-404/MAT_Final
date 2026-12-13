@@ -46,6 +46,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 3
@@ -70,6 +72,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-২৭; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১১]
 
 ## status
+
+correct
 
 ## category
 
@@ -276,6 +280,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 12
@@ -408,6 +414,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 17
@@ -459,6 +467,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-২৯০; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৪৯]
 
 ## status
+
+correct
 
 ## category
 
@@ -962,6 +972,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 39
@@ -1195,6 +1207,8 @@ $\overline{A}\times \overline{B}=\overline{C}$
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 48
@@ -1218,6 +1232,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৩১৯; উন্মেষ মেডিট্রিক্স, পৃ-৫২]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1343,6 +1359,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-৯১; উন্মেষ মেডিট্রিক্স, পৃ-২৩]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1525,6 +1543,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 61
@@ -1549,6 +1569,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৩৪০; উন্মেষ মেডিট্রিক্স, পৃ-৫৬]
 
 ## status
+
+skipped
 
 ## category
 
@@ -1625,6 +1647,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 65
@@ -1649,6 +1673,8 @@ $F∝\frac{1}{{d}^{2}}$ $⇒\frac{{F}_{1}}{{F}_{2}}=\frac{{d}_{2}^{2}}{{d}_{1}^{
 [ইসহাক স্যার-২০২৬, পৃ-৫১১; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৮২]
 
 ## status
+
+correct
 
 ## category
 
@@ -1910,6 +1936,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 76
@@ -1933,6 +1961,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-৯১৩; উন্মেষ মেডিট্রিক্স, পৃ-১৫৩]
 
 ## status
+
+correct
 
 ## category
 
@@ -2117,6 +2147,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 84
@@ -2141,6 +2173,8 @@ C
 [তপন স্যার-২০২৬, পৃ-৭৮০, ৪৮১; উন্মেষ মেডিট্রিক্স, পৃ-১৫৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -2295,6 +2329,8 @@ D
 [ইসহাক স্যার-২০২৬, পৃ-২০৫; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৩৬]
 
 ## status
+
+correct
 
 ## category
 
@@ -2479,6 +2515,8 @@ $β=10{log}_{10}\ {\left(\frac{{10}^{-6}}{{10}^{-12}}\right)=}\ 60\ dB$
 [ইসহাক স্যার-২০২৬, পৃ-৮৩৫; উন্মেষ মেডিট্রিক্স, পৃ-১৪৬]
 
 ## status
+
+correct
 
 ## category
 

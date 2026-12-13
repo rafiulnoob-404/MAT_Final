@@ -1452,6 +1452,8 @@ Half of একটি fraction, তাই এর পরবর্তী subject �
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 54
@@ -1688,6 +1690,8 @@ C
 [আলীম স্যার-২০২৬, পৃ-৩৭৭; উন্মেষ মেডিট্রিক্স, পৃ-২৬৯]
 
 ## status
+
+correct
 
 ## category
 

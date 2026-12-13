@@ -8,15 +8,6 @@
 - **কৌণিক ভরবেগের পরিবর্তনের হার:** প্রযুক্ত টর্ক (Torque)-এর সমান।
 - **রৈখিক ভরবেগের পরিবর্তনের হার:** প্রযুক্ত বল (Force)-এর সমান।
 
-### Card 105
-<!-- color: #fff3a3 -->
-
-**দশা ও দশা পার্থক্য নির্ণয়**
-
-- **প্রথম সমীকরণ:** $x_1 = a \sin(\omega t + \pi)$
-- **দ্বিতীয় সমীকরণ রূপান্তর:** $\cos\theta = \sin\left(\theta + \frac{\pi}{2}\right)$ সূত্র ব্যবহার করে পাই, $x_2 = a \cos\left(\omega t + \frac{\pi}{3}\right) = a \sin\left(\omega t + \frac{\pi}{3} + \frac{\pi}{2}\right) = a \sin\left(\omega t + \frac{5\pi}{6}\right)$
-- **দশা পার্থক্য ($\Delta\phi$):** $\Delta\phi = \pi - \frac{5\pi}{6} = \frac{\pi}{6}$
-
 ### Card 107
 <!-- color: #d4f5dd -->
 

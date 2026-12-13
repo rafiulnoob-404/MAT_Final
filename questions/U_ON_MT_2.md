@@ -23,6 +23,8 @@ A
 
 correct
 
+## category
+
 ### Q 2
 
 সাইটোপ্লাজমকে দৃঢ়তা প্রদান করে কোনটি?
@@ -46,7 +48,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +73,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -95,7 +97,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -120,7 +122,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -145,7 +147,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -169,7 +171,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -193,7 +195,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -219,6 +221,8 @@ A
 
 correct
 
+## category
+
 ### Q 10
 
 নিচের কোনটি কুইনকানসিয়াল এস্টিভেশনের উদাহরণ?
@@ -241,7 +245,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -265,7 +269,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -290,7 +294,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -316,7 +320,7 @@ $=18+4+2=24ATP$
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -340,7 +344,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -364,7 +368,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -389,7 +393,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -414,7 +418,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -439,7 +443,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -464,7 +468,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -490,6 +494,8 @@ A
 
 correct
 
+## category
+
 ### Q 21
 
 পিত্তথলির সংকোচন ঘটায় কোন হরমোন?
@@ -513,7 +519,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -538,7 +544,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -563,7 +569,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -588,7 +594,9 @@ C
 
 ## status
 
+correct
 
+## category
 
 ### Q 25
 
@@ -612,7 +620,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -636,7 +644,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -661,7 +669,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -686,7 +694,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -710,7 +718,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -735,7 +743,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -760,7 +768,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -784,7 +792,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -812,7 +820,7 @@ $=\left(\frac{5.0\times 0.4}{1.0}\right)g=2.0g$ .
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -840,7 +848,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -864,7 +872,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -888,7 +896,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -914,7 +922,7 @@ $Na<Al<Mg<Si$
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -939,7 +947,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -964,7 +972,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -991,7 +999,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1016,7 +1024,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1041,7 +1049,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1067,7 +1075,7 @@ $∴1\ mol$ গ্যাসের গতিশক্তি $=\frac{3}{2}\ RT$
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1092,7 +1100,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1117,7 +1125,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1142,7 +1150,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1167,7 +1175,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1193,7 +1201,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1218,7 +1226,7 @@ $S=\frac{10x}{M}=\frac{10\times 10}{106}=0.94\ M$
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1242,7 +1250,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1267,7 +1275,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1292,7 +1300,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1317,7 +1325,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1342,7 +1350,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1367,7 +1375,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1392,7 +1400,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1417,7 +1425,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1443,7 +1451,7 @@ ${I}^{{'}}=\frac{1}{2}m{\left(\frac{r}{2}\right)}^{2}=\frac{1}{4}\times \frac{1}
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1468,7 +1476,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1493,7 +1501,7 @@ $η∝\sqrt{T}$
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1519,7 +1527,7 @@ $=10log\ {{10}^{4}}∴β=40\ dB$ .
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1545,7 +1553,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1569,7 +1577,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1595,7 +1603,7 @@ $=900\ cal$
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1619,7 +1627,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1646,7 +1654,7 @@ $∴$ অনুভূমিকের সাথে কোণ $=90^{\circ} -{sin}^
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1672,7 +1680,7 @@ $μ=tan\ {{i}_{p}=tan\ {60^{\circ} =√3.}\ }$
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1698,7 +1706,7 @@ $=\frac{2.989\times {10}^{-19}}{1.6\times {10}^{-19}}\ eV=1.869\ eV$
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1724,6 +1732,8 @@ A
 
 correct
 
+## category
+
 ### Q 70
 
 ট্রানজিস্টরের কোন অংশে বেশি পরিমাণে ডোপিং করা হয়?
@@ -1748,7 +1758,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1773,7 +1783,7 @@ Student - common gender; Chairman- masculine gender; Vixen - feminine gender; Ta
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1798,7 +1808,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1823,7 +1833,7 @@ Down and out (destitute) - নিঃস্ব।
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1848,7 +1858,7 @@ Home, abroad, overseas ইত্যাদি adverb হলে এদের প�
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1873,7 +1883,7 @@ Verb-কে কোথায় (where) দ্বারা প্রশ্ন ক
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1898,7 +1908,7 @@ Let + obj. + Main verb → Imperative sentence.
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1923,7 +1933,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1950,6 +1960,8 @@ V_{1} + object (Active) → Let + object + be + V_{3} (Passive).
 
 incorrect
 
+## category
+
 ### Q 79
 
 What is the correct indirect form of: He said, “You had better see a doctor”.
@@ -1973,7 +1985,7 @@ Reported speech এ had better উল্লেখ থাকলে তা দ্�
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1998,7 +2010,7 @@ Principal clause এর tense অনুযায়ী বাক্যের ten
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2023,7 +2035,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2050,6 +2062,8 @@ Utopia হচ্ছে একটি কাল্পনিক স্থান ব
 
 incorrect
 
+## category
+
 ### Q 83
 
 Mizan has a deep inclination ______ music.
@@ -2073,7 +2087,7 @@ Inclination to- কোন কিছু করার প্রবণতা বা
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2098,7 +2112,7 @@ Pernicious-ক্ষতিকর; Mellifluous-শ্রুতিমধুর; On
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2125,6 +2139,8 @@ Correct spelling - se - par - ation = বিচ্ছেদ বা পৃথক�
 
 incorrect
 
+## category
+
 ### Q 86
 
 সেন্টমার্টিন দ্বীপ কোন প্রকৃতির দ্বীপ?
@@ -2148,7 +2164,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2173,7 +2189,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2200,6 +2216,8 @@ C
 
 correct
 
+## category
+
 ### Q 89
 
 মুক্তিযুদ্ধের প্রথম শহীদ বুদ্ধিজীবী হিসেবে কাকে অভিহিত করা হয়?
@@ -2225,6 +2243,8 @@ B
 
 correct
 
+## category
+
 ### Q 90
 
 ‘সেপ্টেম্বর অন যশোর রোড’ কবিতাটির রচয়িতা কে?
@@ -2248,7 +2268,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2273,7 +2293,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2298,7 +2318,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2323,7 +2343,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2348,7 +2368,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2373,7 +2393,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2397,7 +2417,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2422,7 +2442,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2447,7 +2467,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2471,7 +2491,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2496,4 +2516,5 @@ C
 
 ## status
 
+## category
 

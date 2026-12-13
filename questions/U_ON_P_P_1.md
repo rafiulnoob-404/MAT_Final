@@ -125,6 +125,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 6
@@ -151,6 +153,8 @@ $=\sqrt{20}=2\sqrt{5}$
 [ইসহাক স্যার-২০২৬, পৃ-৯৪; উন্মেষ মেডিট্রিক্স, পৃ-২৯]
 
 ## status
+
+correct
 
 ## category
 
@@ -773,6 +777,8 @@ D
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 31
@@ -821,6 +827,8 @@ B
 [তপন স্যার-২০২৬, পৃ-৫৯০; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১১২]
 
 ## status
+
+correct
 
 ## category
 
@@ -1632,6 +1640,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 64
@@ -1737,6 +1747,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-৬১৫; উন্মেষ মেডিট্রিক্স, পৃ-১০২]
 
 ## status
+
+correct
 
 ## category
 

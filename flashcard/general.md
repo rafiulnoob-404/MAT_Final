@@ -163,18 +163,6 @@ RD(I)-26; ভারতীয় মুসলমানদের আধুনি�
 
 RD(I)-60; দুটি বিপরীতধর্মী ক্লজ (সাবলীল ফরাসি বলা এবং কখনো ফ্রান্সে না যাওয়া) যুক্ত করতে বিপরীতসূচক conjunction 'although' উপযুক্ত।
 
-### Card 109
-<!-- color: #ead9ff -->
-
-বাংলাদেশের জিডিপি তে কোন খাতের অবদান বেশি? — সেবা খাত
-
-RD(I)-188; বাংলাদেশের জিডিপিতে সবচেয়ে বেশি অবদান সেবা খাতের, যা দেশের মোট অর্থনীতির অর্ধেকেরও বেশি অংশ দখল করে আছে। বাংলাদেশ পরিসংখ্যান ব্যুরোর (বিবিএস) সর্বশেষ হিসাব অনুযায়ী, বাংলাদেশের জিডিপিতে সেবা খাতের একক অবদান ৫১.২৪%।
-
-### Card 110
-<!-- color: #fff3a3 -->
-
-Is-650; (7.18-স্পর্শ কোণ,অনু-18); 1. যেসব তরলের ঘনত্ব কঠিনের ঘনত্ব অপেক্ষা বেশি সেসব তরল কঠিনকে ভেজায় না, সেক্ষেত্রে স্পর্শকোণ $> 90^\circ$ ; 2. যেসব তরলের ঘনত্ব কঠিনের ঘনত্ব অপেক্ষা কম সেসব তরল কঠিনকে ভেজায়, সেক্ষেত্রে স্পর্শকোণ $< 90^\circ$ ।
-
 ### Card 111
 <!-- color: #ffd6e0 -->
 
@@ -185,9 +173,11 @@ RD(I)-71; যত... তত... (The... the...) গঠনমালায় তুল
 ### Card 114
 <!-- color: #ffd6e0 -->
 
-He said to me, "I know who killed the tiger". The correct indirect speech is- — He told me that he knew who had killed the tiger.
+**ন্যারেশন পরিবর্তন (Narration Change)**
 
-Direct speech এ Present indefinite থাকলে indirect speech এ Past indefinite এবং Past indefinite থাকলে Past perfect tense হয়। তাই এক্ষেত্রে know হবে knew এবং killed হবে had killed।
+- **ডাইরেক্ট থেকে ইনডাইরেক্ট স্পিচ (Direct to Indirect Speech):** ডাইরেক্ট স্পিচে (Direct speech) Present indefinite টেন্স থাকলে ইনডাইরেক্ট স্পিচে (Indirect speech) Past indefinite এবং Past indefinite টেন্স থাকলে Past perfect tense হয়।
+- **উদাহরণ প্রয়োগ:** He said to me, "I know who killed the tiger". সঠিক ইনডাইরেক্ট স্পিচ হলো— <mark>He told me that he knew who had killed the tiger</mark>।
+- **নিয়মের প্রয়োগ:** এক্ষেত্রে know পরিবর্তিত হয়ে <mark>knew</mark> এবং killed পরিবর্তিত হয়ে <mark>had killed</mark> হয়েছে।
 
 ### Card 115
 <!-- color: #d4f5dd -->

@@ -140,7 +140,7 @@ RD(I)-61; 'Hardly' বা 'Scarcely'-র সাথে সংযোজক হি�
 
 ## status
 
-
+correct
 
 ### Q 7
 
@@ -584,7 +584,7 @@ RD(I)-18; Singular number-এর শেষে '-um' থাকলে plural ক�
 
 ## status
 
-
+correct
 
 ### Q 24
 
@@ -1146,7 +1146,7 @@ D
 
 ## status
 
-
+incorrect
 
 ### Q 46
 
@@ -1266,7 +1266,7 @@ Ha-192; (ভাইরাসের অপকারিতা) ; ইনফ্লু
 
 ## status
 
-
+correct
 
 ### Q 51
 
@@ -1386,7 +1386,7 @@ Hz-08; (1.3.1-ল্যাবরেটরিতে ব্যবহৃত গ্�
 
 ## status
 
-
+correct
 
 ### Q 56
 
@@ -2390,7 +2390,7 @@ Hz-433; (3.6-মোলারিটিকে শতকরা ও ppm এককে
 
 ## status
 
-
+correct
 
 ### Q 95
 
@@ -2534,4 +2534,4 @@ RD(II)-91; যুক্তরাষ্ট্র, জাপান, ভারত �
 
 ## status
 
-
+correct

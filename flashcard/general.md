@@ -138,13 +138,6 @@ Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarro
 
 [মেডিকেল ফাইনাল টাচ, পৃ-২৬৫]
 
-### Card 96
-<!-- color: #fff3a3 -->
-
-**জেনেভা ঘোষণা (Declaration of Geneva)**
-
-- **গ্রহণের সাল:** ১৯৪৮ সালে ওয়ার্ল্ড মেডিকেল অ্যাসোসিয়েশন (World Medical Association - WMA) কর্তৃক <mark>জেনেভা ঘোষণা</mark> (Declaration of Geneva) গৃহীত হয়।
-
 ### Card 100
 <!-- color: #ead9ff -->
 

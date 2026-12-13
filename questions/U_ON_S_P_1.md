@@ -220,7 +220,7 @@ D
 
 ## status
 
-
+skipped
 
 ### Q 10
 

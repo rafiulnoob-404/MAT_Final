@@ -429,6 +429,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 18
@@ -478,6 +480,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-৪১৮; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৬৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -927,6 +931,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 38
@@ -1152,6 +1158,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 47
@@ -1275,6 +1283,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 52
@@ -1298,6 +1308,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৯০৭; উন্মেষ মেডিট্রিক্স, পৃ-১৫২]
 
 ## status
+
+correct
 
 ## category
 
@@ -1348,6 +1360,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-০৪; উন্মেষ মেডিট্রিক্স, পৃ-০৩]
 
 ## status
+
+correct
 
 ## category
 
@@ -1651,6 +1665,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 67
@@ -1751,6 +1767,8 @@ $W=ΔAT.$
 [ইসহাক স্যার-২০২৬, পৃ-৬৩৫; উন্মেষ মেডিট্রিক্স, পৃ-১০৫, ১১৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -2153,6 +2171,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 87
@@ -2516,6 +2536,8 @@ $∴ΔP=3{P}_{1}-{P}_{1}=2{P}_{1}$
 [ইসহাক স্যার-২০২৬, পৃ-৪৩৫; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৬৯]
 
 ## status
+
+correct
 
 ## category
 

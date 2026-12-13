@@ -302,6 +302,8 @@ $∴R=\frac{{v}^{2}}{g}=\frac{{v}^{2}}{2g}\times 2=2H$ .
 
 ## status
 
+correct
+
 ## category
 
 ### Q 13
@@ -351,6 +353,8 @@ ${E}_{k}=\frac{1}{2}I{ω}^{2}∴\frac{{E}_{k}}{I}∝{ω}^{2}$
 [ইসহাক স্যার-২০২৬, পৃ-৩৬২; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৫৫]
 
 ## status
+
+correct
 
 ## category
 
@@ -1032,6 +1036,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 42
@@ -1106,6 +1112,8 @@ $E=\frac{f}{2}KT=\frac{5}{2}KT$
 [ইসহাক স্যার-২০২৬, পৃ-৯৩৪; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৫৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -1387,6 +1395,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-২৩; উন্মেষ মেডিট্রিক্স, পৃ-০৮]
 
 ## status
+
+correct
 
 ## category
 
@@ -1823,6 +1833,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 73
@@ -1975,6 +1987,8 @@ B
 
 ## category
 
+starred
+
 ### Q 79
 
 নিচের কোন ভেক্টর রূপটি সঠিক?
@@ -2047,6 +2061,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 82
@@ -2071,6 +2087,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-৬০৫; উন্মেষ মেডিট্রিক্স, পৃ-৯৯]
 
 ## status
+
+correct
 
 ## category
 
@@ -2326,6 +2344,8 @@ $Ft=m\left(v-u\right)⇒F=\frac{10\times 40}{4}=100\ N$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 93
@@ -2430,6 +2450,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-৭১৬; উন্মেষ মেডিট্রিক্স, পৃ-১২৭]
 
 ## status
+
+correct
 
 ## category
 

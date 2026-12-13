@@ -246,7 +246,7 @@ Hz-278; (৩.২.২ p-ব্লকের মৌলসমূহের সাধ�
 **ব্যারোরিসেপ্টর (Baroreceptor)**
 
 - **উচ্চচাপ ব্যারোরিসেপ্টর (High Pressure Baroreceptor):** ধামনিক ব্যারোরিসেপ্টর (Arterial Baroreceptor)
-- **নিম্নচাপ ব্যারোরিসেপ্টর (Low Pressure Baroreceptor):** আয়তন রিসেপ্টর (Volume Receptor), কার্ডিওপালমোনারি ব্যারোরিসেপ্টর (Cardiopulmonary Baroreceptor)
+- **<mark>নিম্নচাপ</mark> ব্যারোরিসেপ্টর (Low Pressure Baroreceptor):** <mark>আয়তন</mark> রিসেপ্টর (Volume Receptor), <mark>কার্ডিওপালমোনারি</mark> ব্যারোরিসেপ্টর (Cardiopulmonary Baroreceptor)
 
 ### Card 187
 <!-- color: #ead9ff -->

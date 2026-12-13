@@ -96,3 +96,8 @@ Information একটি Uncountable Noun। তাই এর Plural form ‘inf
 <!-- color: #ead9ff -->
 
 "She takes after her mother" অর্থ সে তার মায়ের মতো দেখতে হওয়া বা সদৃশ হওয়া (Resemble)।
+
+### Card 180
+<!-- color: #d4f5dd -->
+
+RD(II)-23;Foreigner, Fulfillment, Fascination

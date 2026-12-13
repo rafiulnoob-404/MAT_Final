@@ -145,6 +145,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 6

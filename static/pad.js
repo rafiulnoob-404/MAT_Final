@@ -250,6 +250,38 @@
      resampled every ~1.2 px and each sample carries a width. Dense samples are
      what let the edges of the ink stay smooth even when the pointer only sent a
      few far-apart points (a fast flick). */
+  /* A deliberate corner — the pen changing direction by ~70 degrees or more
+     between two samples — has to survive. The midpoint spline otherwise cuts it
+     off across a whole sample spacing, which is what turns a written angle into
+     a soft blob. Corners split the stroke into separate spline runs, so the
+     curve meets the angle exactly. */
+  const cornerIndices = (p) => {
+    const n = p.length;
+    if (n < 5) return [];
+    // turn taken at every sample, then only spikes that stand out from their own
+    // neighbourhood count: constant curvature (a circle, a loop) is not a corner.
+    const turn = new Array(n).fill(0);
+    for (let i = 1; i < n - 1; i++) {
+      const a = Math.atan2(p[i].y - p[i - 1].y, p[i].x - p[i - 1].x);
+      const b = Math.atan2(p[i + 1].y - p[i].y, p[i + 1].x - p[i].x);
+      let t = b - a;
+      while (t > Math.PI) t -= Math.PI * 2;
+      while (t < -Math.PI) t += Math.PI * 2;
+      turn[i] = Math.abs(t);
+    }
+    const out = [];
+    let last = -99;
+    for (let i = 2; i < n - 2; i++) {
+      if (turn[i] < 0.85) continue;                      // < ~49 degrees: a bend
+      const around = Math.max((turn[i - 2] + turn[i - 1]) / 2, (turn[i + 1] + turn[i + 2]) / 2);
+      if (turn[i] < around * 2.2 + 0.35) continue;       // a curve, not a corner
+      if (i - last <= 2) { last = i; continue; }         // one corner per cluster
+      out.push(i);
+      last = i;
+    }
+    return out;
+  };
+
   const spineOf = (s) => {
     const p = s.p, n = p.length;
     const wv = smoothWidths(s);
@@ -258,7 +290,8 @@
       const t = clamp(fi - i, 0, 1);
       return wv[i] * (1 - t) + wv[j] * t;
     };
-    const out = [{ x: p[0].x, y: p[0].y, w: widthAt(0.5) }];
+    const out = [];
+    const pushPoint = (q, fi) => out.push({ x: q.x, y: q.y, w: widthAt(fi) });
     const pushQuad = (a, c, b, fi0, fi1) => {
       const chord = Math.hypot(c.x - a.x, c.y - a.y) + Math.hypot(b.x - c.x, b.y - c.y);
       const steps = clamp(Math.ceil(chord / 1.2), 4, 72);
@@ -271,17 +304,31 @@
         });
       }
     };
-    if (n === 2) {
-      pushQuad(p[0], mid(p[0], p[1]), p[1], 0, 1);
-      return out;
+    // one spline run between corners; `out` already ends on p[a]
+    const run = (a, b) => {
+      if (b - a === 1) {
+        pushQuad(p[a], mid(p[a], p[b]), p[b], a + 0.5, b);
+        return;
+      }
+      for (let i = a + 1; i <= b - 1; i++) {
+        const from = i === a + 1 ? p[a] : mid(p[i - 1], p[i]);
+        pushQuad(from, p[i], mid(p[i], p[i + 1]), i - 0.5, i + 0.5);
+      }
+      // the short tail from the last midpoint to the final sample of the run
+      pushQuad(mid(p[b - 1], p[b]), p[b], p[b], b - 0.5, b);
+    };
+    const stops = [0, ...cornerIndices(p), n - 1];
+    const breaks = [];
+    pushPoint(p[0], 0.5);
+    for (let r = 0; r < stops.length - 1; r++) {
+      const a = stops[r], b = stops[r + 1];
+      run(a, b);
+      if (b !== n - 1) {
+        breaks.push(out.length);           // index of the corner itself
+        pushPoint(p[b], b);
+      }
     }
-    for (let i = 1; i <= n - 2; i++) {
-      const a = i === 1 ? p[0] : mid(p[i - 1], p[i]);
-      pushQuad(a, p[i], mid(p[i], p[i + 1]), i - 0.5, i + 0.5);
-    }
-    // the short tail from the last midpoint to the final sample
-    pushQuad(mid(p[n - 2], p[n - 1]), p[n - 1], p[n - 1], n - 1.5, n - 1);
-    return out;
+    return { pts: out, breaks };
   };
 
   /* A moving average over a fixed ~2.5 px of centreline: enough to swallow the
@@ -292,6 +339,11 @@
     if (n < 3) return pts;
     const out = pts.map((q) => ({ ...q }));
     for (let i = 1; i < n - 1; i++) {
+      const a0 = pts[i - 1], b0 = pts[i], c0 = pts[i + 1];
+      let turn = Math.atan2(c0.y - b0.y, c0.x - b0.x) - Math.atan2(b0.y - a0.y, b0.x - a0.x);
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      if (Math.abs(turn) > 0.6) continue;   // never average a corner away
       let sx = 0, sy = 0, sw = 0, k = 0;
       for (let j = Math.max(0, i - reach); j <= Math.min(n - 1, i + reach); j++) {
         sx += pts[j].x; sy += pts[j].y; sw += pts[j].w; k++;
@@ -460,6 +512,29 @@
     return slices;
   };
 
+  /* Where the pen changes direction sharply the offset edges of the band cross:
+     the outside gets a flat bevel, the inside folds. A nib has a round shoulder,
+     so a circle of the local width is dropped on the corner — inside the same
+     path, so it is one extra fill for the stroke, not one per corner. */
+  const JOIN_TURN = 0.28;   // radians (~16 degrees) between samples
+  const joinCircles = (c, pts) => {
+    let any = false;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const a = pts[i - 1], b = pts[i], d = pts[i + 1];
+      const t1 = Math.atan2(b.y - a.y, b.x - a.x);
+      const t2 = Math.atan2(d.y - b.y, d.x - b.x);
+      let turn = t2 - t1;
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      if (Math.abs(turn) < JOIN_TURN) continue;
+      const r = Math.max(0.55, b.w / 2);
+      c.moveTo(b.x + r, b.y);
+      c.arc(b.x, b.y, r, 0, Math.PI * 2);
+      any = true;
+    }
+    return any;
+  };
+
   const drawStroke = (c, s) => {
     const p = s.p;
     if (!p.length) return;
@@ -478,7 +553,8 @@
       const avg = s.pv && s.pv.length ? s.pv.reduce((a, b) => a + b, 0) / s.pv.length : 0.75;
       view = { ...s, p: src, pv: src.map(() => avg) };
     }
-    const spine = smoothSpine(spineOf(view));
+    const built = spineOf(view);
+    const spine = smoothSpine(built.pts);
     const nib = s.e ? 'solid' : (s.st || 'solid');
     if (nib === 'dotted') {
       const step = Math.max(4.2, s.w * 1.55);
@@ -499,8 +575,18 @@
         c.fill();
       }
     } else {
-      bandPath(c, limitByCurvature(taperSpine(spine, s.w)));
-      c.fill();
+      const run = taperSpine(spine, s.w);
+      const cuts = built.breaks.filter((i) => i > 0 && i < run.length - 1);
+      let from = 0;
+      for (const cut of [...cuts, run.length - 1]) {
+        if (cut - from >= 1) {
+          bandPath(c, run.slice(from, cut + 1));
+          c.fill();
+        }
+        from = cut;
+      }
+      c.beginPath();
+      if (joinCircles(c, run)) c.fill();
     }
     c.restore();
   };

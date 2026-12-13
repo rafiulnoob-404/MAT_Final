@@ -88,10 +88,12 @@ opens a small grid-paper pad for quick working:
 - **S-Pen style ink.** A stroke is a filled band with a width of its own, not a
   line of one thickness: it swells where the nib is pressed, thins on a fast
   flick, tapers at the ends and closes its loops cleanly. The centreline is
-  resampled and lightly averaged, so fast loops and signatures stay smooth while
-  a deliberate sharp reversal still comes out sharp. Strokes are batched into
-  animation frames, so a 240 Hz stylus does not produce more work than the
-  screen can show.
+  resampled and lightly averaged, so fast loops and signatures stay smooth.
+  A deliberate corner is detected and kept: the stroke is built as separate runs
+  meeting exactly on the angle, each finished with a nib-round cap, so a written
+  corner is crisp and full width instead of being rounded into a blob or pinched
+  thin. Strokes are batched into animation frames, so a 240 Hz stylus does not
+  produce more work than the screen can show.
 - **Resize the paper.** The `−` / `+` buttons in the title bar grow or shrink
   the sheet itself (about 67 %–129 %), and the grid, ruler or dots grow with it
   so the writing space always matches the squares. There is no zoom or panning

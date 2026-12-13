@@ -71,6 +71,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 4
@@ -1383,6 +1385,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 55
@@ -2371,6 +2375,8 @@ C
 [হাসান স্যার-২০২৬, পৃ-১৮৯; উন্মেষ মেডিট্রিক্স, পৃ-১২৫]
 
 ## status
+
+correct
 
 ## category
 

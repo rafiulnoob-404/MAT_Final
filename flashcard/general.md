@@ -266,3 +266,10 @@ $∴1g$ এ পরমাণু আছে $6.02\times {10}^{23}$ টি।
 Change into negative form- He is too weak to walk. — He is so weak that he cannot walk.
 
 "Too weak to walk" রূপান্তর হয়ে "so weak that he cannot walk" হবে। Present tense হওয়ায় "cannot" বসেছে।
+
+### Card 166
+<!-- color: #d4f5dd -->
+
+ভারতীয় উপমহাদেশের প্রথম নারী মুসলিম চিকিৎসক কে? — ডা: কাজী জোহরা বেগম
+
+জেনে রাখো: ডা: কাজী জোহরা বেগম ঢাকা মেডিকেল কলেজে গাইনী বিভাগ প্রতিষ্ঠা করেন।

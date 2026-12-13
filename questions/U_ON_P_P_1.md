@@ -21,7 +21,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +71,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -96,7 +96,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -121,7 +121,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -148,7 +148,7 @@ $=\sqrt{20}=2\sqrt{5}$
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -173,7 +173,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -199,7 +199,7 @@ $⇒{A}^{2}={B}^{2}⇒A=B.$
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -224,7 +224,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -249,7 +249,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -274,7 +274,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -300,7 +300,7 @@ $∴R=\frac{{v}^{2}}{g}=\frac{{v}^{2}}{2g}\times 2=2H$ .
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -325,7 +325,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -350,7 +350,7 @@ ${E}_{k}=\frac{1}{2}I{ω}^{2}∴\frac{{E}_{k}}{I}∝{ω}^{2}$
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -377,6 +377,8 @@ B
 
 correct
 
+## category
+
 ### Q 16
 
 কৌণিক ভরবেগের পরিবর্তনের হার-
@@ -400,7 +402,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -425,7 +427,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -450,7 +452,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -475,7 +477,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -499,7 +501,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -524,7 +526,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -549,7 +551,7 @@ $F=-\frac{du}{dr}$
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -573,7 +575,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -597,7 +599,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -624,6 +626,8 @@ A
 
 correct
 
+## category
+
 ### Q 26
 
 ভূমির সাপেক্ষে স্থির কৃত্রিম উপগ্রহের বেগ কোন দিকে?
@@ -647,7 +651,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -671,7 +675,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -695,7 +699,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -720,7 +724,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -745,7 +749,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -769,7 +773,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -794,7 +798,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -819,7 +823,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -844,7 +848,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -868,7 +872,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -892,7 +896,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -917,7 +921,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -942,7 +946,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -966,7 +970,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -991,7 +995,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1016,7 +1020,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1041,7 +1045,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1066,7 +1070,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1091,7 +1095,7 @@ $E=\frac{f}{2}KT=\frac{5}{2}KT$
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1117,7 +1121,7 @@ $∴$ আপেক্ষিক আর্দ্রতা কম তাই, বা
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1142,7 +1146,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1169,7 +1173,7 @@ $\overline{A}\times \overline{B}=\overline{C}$
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1193,7 +1197,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1217,7 +1221,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1241,7 +1245,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1265,7 +1269,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1289,7 +1293,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1314,7 +1318,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1339,7 +1343,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1364,7 +1368,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1389,7 +1393,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1414,7 +1418,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1439,7 +1443,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1464,7 +1468,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1489,7 +1493,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1514,7 +1518,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1539,7 +1543,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1564,7 +1568,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1589,7 +1593,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1614,7 +1618,7 @@ $F∝\frac{1}{{d}^{2}}$ $⇒\frac{{F}_{1}}{{F}_{2}}=\frac{{d}_{2}^{2}}{{d}_{1}^{
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1639,7 +1643,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1664,7 +1668,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1689,7 +1693,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1714,7 +1718,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1740,7 +1744,7 @@ $W=ΔAT.$
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1768,6 +1772,8 @@ $∴$ আদর্শ দোলক ঘড়ির অর্ধদোলনক�
 
 correct
 
+## category
+
 ### Q 72
 
 সরল দোলন গতির সাহায্যে কোনটি নির্ণয় করা যায় না?
@@ -1791,7 +1797,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1816,7 +1822,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1841,7 +1847,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1866,7 +1872,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1890,7 +1896,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1916,7 +1922,7 @@ $∴\frac{5}{2}$ মোলের জন্য, $2PV=5RT$
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1941,7 +1947,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1965,7 +1971,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1990,7 +1996,7 @@ $T=2\pi\sqrt{\frac{L}{g}}⇒L=\frac{g{T}^{2}}{4{\pi}^{2}}=\frac{g{\times 2}^{2}}
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2015,7 +2021,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2040,7 +2046,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2065,7 +2071,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2090,7 +2096,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2115,7 +2121,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2139,7 +2145,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2165,6 +2171,8 @@ B
 
 correct
 
+## category
+
 ### Q 88
 
 কোনো গোলকের পরিমাপ্য ব্যাসার্ধ $\left(5±0.2\right)cm$ হলে এর ব্যাসার্ধ পরিমাপে ত্রুটি কত?
@@ -2188,7 +2196,9 @@ C
 
 ## status
 
+correct
 
+## category
 
 ### Q 89
 
@@ -2213,7 +2223,7 @@ $\frac{a}{9}=\frac{-3}{6}=\frac{5}{-10}\ ⇒a=-4.5$
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2238,7 +2248,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2263,7 +2273,7 @@ $T=\frac{2{v}_{0}sin{θ}_{0}}{g}=\frac{2\times 40\ sin30^{\circ} }{10}=4\ s$
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2288,7 +2298,7 @@ $Ft=m\left(v-u\right)⇒F=\frac{10\times 40}{4}=100\ N$
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2313,7 +2323,7 @@ $W=FScosθ=2\times 5\times cos60^{\circ} =5\ J$ .
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2343,7 +2353,7 @@ $∴h=2650\ km.$
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2368,7 +2378,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2393,7 +2403,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2418,7 +2428,7 @@ $β=10{log}_{10}\ {\left(\frac{{10}^{-6}}{{10}^{-12}}\right)=}\ 60\ dB$
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2443,7 +2453,7 @@ $\frac{{P}_{1}}{{T}_{1}}=\frac{{P}_{2}}{{T}_{2}}$ $⇒\frac{{P}_{1}}{308}=\frac{
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2468,7 +2478,7 @@ $I={MK}^{2}=0.02\times 12=0.02\ kg{m}^{2}$
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2499,4 +2509,5 @@ $∴ΔP=3{P}_{1}-{P}_{1}=2{P}_{1}$
 
 ## status
 
+## category
 

@@ -21,7 +21,7 @@ $\frac{1}{2}m{v}^{2}=mS∆θ\ ∴v=\sqrt{2S∆θ}$ .
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +71,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -96,7 +96,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -121,7 +121,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -146,7 +146,7 @@ $Eq=F=mg∴E=\frac{mg}{q}=\frac{mg}{e}$
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -171,7 +171,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -196,7 +196,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -220,7 +220,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -245,7 +245,9 @@ A
 
 ## status
 
+correct
 
+## category
 
 ### Q 11
 
@@ -269,7 +271,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -298,7 +300,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -323,7 +325,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -348,7 +350,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -375,6 +377,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 16
 
 পরিবর্তনশীল চৌম্বক ক্ষেত্র দ্বারা তড়িৎ প্রবাহ সৃষ্টি আবিষ্কার করেন–
@@ -398,7 +402,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -423,7 +427,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -448,7 +452,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -473,7 +477,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -498,7 +502,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -522,7 +526,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -547,7 +551,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -574,6 +578,8 @@ D
 
 correct
 
+## category
+
 ### Q 24
 
 ধ্বংসাত্মক ব্যতিচারের জন্য পথ পার্থক্য কী হবে?
@@ -597,7 +603,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -622,7 +628,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -647,7 +653,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -671,7 +677,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -695,7 +701,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -720,7 +726,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -745,7 +751,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -770,7 +776,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -797,6 +803,8 @@ A
 
 correct
 
+## category
+
 ### Q 33
 
 প্রকৃতিতে সর্বোচ্চ সংখ্যক প্রোটন সমৃদ্ধ স্থায়ী নিউক্লিয়াস কোনটি?
@@ -820,7 +828,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -845,7 +853,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -870,7 +878,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -895,7 +903,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -920,7 +928,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -945,7 +953,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -969,7 +977,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -994,7 +1002,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1019,7 +1027,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1044,7 +1052,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1069,7 +1077,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1094,7 +1102,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1118,7 +1126,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1142,7 +1150,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1167,7 +1175,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1191,7 +1199,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1215,7 +1223,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1240,7 +1248,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1264,7 +1272,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1288,7 +1296,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1316,7 +1324,7 @@ $-40℃$ এ সেলসিয়াস ও ফারেনহাইট স্�
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1343,6 +1351,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 55
 
 নিম্নের কোনটি অপ্রত্যাবর্তী প্রক্রিয়ার বৈশিষ্ট্য নয়?
@@ -1366,7 +1376,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1391,7 +1401,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1416,7 +1426,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1441,7 +1451,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1466,7 +1476,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1491,7 +1501,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1516,7 +1526,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1541,7 +1551,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1566,7 +1576,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1591,7 +1601,7 @@ ${N}_{s}>{N}_{p}\rightarrow$ আরোহী ট্রান্সফর্ম�
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1616,7 +1626,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1640,7 +1650,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1665,7 +1675,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1690,7 +1700,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1715,7 +1725,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1740,7 +1750,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1765,7 +1775,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1790,7 +1800,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1815,7 +1825,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1840,7 +1850,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1865,7 +1875,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1891,7 +1901,7 @@ $∴$ নিউট্রন = $\left(A-Z\right)=\left(75-33\right)=42$
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1918,7 +1928,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1943,7 +1953,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1968,7 +1978,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1993,7 +2003,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2018,7 +2028,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2043,7 +2053,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2069,7 +2079,7 @@ ${C}_{s}=\frac{C}{2}$ $∵\frac{{C}_{p}}{{C}_{s}}=\frac{2C}{\frac{C}{2}}$ $∴{C
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2094,7 +2104,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2119,7 +2129,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2144,7 +2154,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2171,7 +2181,7 @@ $∴\frac{{V}_{4}}{{v}_{2}}=\frac{2}{4}=\frac{1}{2}$
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2196,7 +2206,7 @@ $\frac{{Q}_{2}}{{T}_{2}}=\frac{{Q}_{1}}{{T}_{1}}⇒{Q}_{2}=250\ \times\frac{1000
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2221,7 +2231,7 @@ $E=\frac{σ}{{ε}_{0}K}=\frac{8.854\times {10}^{-12}}{8.85\times {10}^{-12}\time
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2246,7 +2256,7 @@ $P=Vi\ ∴i=\frac{P}{V}=\frac{20}{220}=\frac{1}{11}A$
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2272,7 +2282,7 @@ $=750\ Nm$ .
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2297,7 +2307,7 @@ $E=L\frac{dI}{dt}⇒L=\frac{E}{\frac{dI}{dt}}=\frac{50\times {10}^{-6}}{1\times 
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2323,7 +2333,7 @@ $\overset{\ }{\underset{g}{\begin{matrix}\\\end{matrix}}}{μ}_{w}=\frac{{μ}_{w}
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2348,7 +2358,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2374,7 +2384,7 @@ $=\frac{3}{5}\ {L}_{0}⇒L=0.6\ {L}_{0}$
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2403,7 +2413,7 @@ $∴$ ${E}_{1}\ :{E}_{2}=9\ :4$
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2428,7 +2438,7 @@ $α=\frac{∆{I}_{C}}{∆{I}_{E}}=\frac{0.80}{0.85}=0.94$
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2453,7 +2463,7 @@ ${R}_{s}=\frac{2\ GM}{{c}^{2}}=\frac{2\ \times\ 6.673\ \times\ {10}^{-11}\times\
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2478,7 +2488,7 @@ $\frac{{E}_{p}}{{E}_{s}}=\frac{{N}_{p}}{{N}_{s}}⇒\frac{200}{2000}=\frac{300}{{
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2504,4 +2514,5 @@ $\frac{1}{u}+\frac{1}{v}=\frac{1}{f}$ $⇒\frac{1}{u}+\frac{2}{v}=\frac{1}{f}⇒
 
 ## status
 
+## category
 

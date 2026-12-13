@@ -2104,6 +2104,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 86
@@ -2452,6 +2454,8 @@ A
 [আজমল স্যার-২০২৬, পৃ-২২৫; উন্মেষ মেডিট্রিক্স, পৃ-১৩৫]
 
 ## status
+
+correct
 
 ## category
 

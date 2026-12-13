@@ -20,7 +20,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -45,7 +45,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -70,7 +70,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -96,7 +96,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -122,7 +122,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -148,7 +148,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -176,6 +176,8 @@ A
 
 correct
 
+## category
+
 ### Q 8
 
 নিচের কোন তথ্যটি সঠিক?
@@ -199,7 +201,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -224,7 +226,7 @@ Ampere $\times$ Second = $I\times t=Q$ যা তড়িৎ আধানকে
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -249,7 +251,7 @@ ${I}_{s}=\frac{nE}{nr+R}=\frac{2E}{2r+R}$
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -273,7 +275,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -299,7 +301,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -327,7 +329,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -353,7 +355,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -378,7 +380,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -403,7 +405,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -428,7 +430,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -453,7 +455,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -479,7 +481,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -506,6 +508,8 @@ A
 
 correct
 
+## category
+
 ### Q 21
 
 নিচের কোন রং এর বিচ্যুতি সবচেয়ে বেশি?
@@ -529,7 +533,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -554,7 +558,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -579,7 +583,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -604,7 +608,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -628,7 +632,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -652,7 +656,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -676,7 +680,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -701,7 +705,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -726,7 +730,7 @@ $λ=\frac{h}{p};p=\sqrt{2mE};$ অর্থাৎ, $p∝\sqrt{E}$ এবং $λ�
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -750,7 +754,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -776,7 +780,7 @@ $∴$ নিউট্রন সংখ্যা, $n=40-20=20$
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -801,7 +805,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -826,7 +830,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -851,7 +855,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -876,7 +880,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -901,7 +905,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -926,7 +930,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -951,7 +955,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -976,7 +980,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -1001,7 +1005,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1025,7 +1029,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1049,7 +1053,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1074,7 +1078,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1100,6 +1104,8 @@ B
 
 correct
 
+## category
+
 ### Q 45
 
 নিচের বিক্রিয়ায় X কণাটি কী?
@@ -1124,7 +1130,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1149,7 +1155,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1173,7 +1179,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1199,7 +1205,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1224,7 +1230,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1249,7 +1255,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1273,7 +1279,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1297,7 +1303,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1327,6 +1333,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 54
 
 রুদ্ধতাপীয় পরিবর্তনের শর্ত কোনটি?
@@ -1350,7 +1358,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1376,7 +1384,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1401,7 +1409,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1426,7 +1434,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1453,6 +1461,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 59
 
 কোনো পরিবাহীর রোধ নিচের কোন বিষয়টির ওপর নির্ভর করে না?
@@ -1476,7 +1486,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1501,7 +1511,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1528,7 +1538,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1553,7 +1563,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1577,7 +1587,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1602,7 +1612,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1627,7 +1637,7 @@ $\frac{{I}_{p}}{{I}_{s}}=\frac{{n}_{s}}{{n}_{p}}∴I∝\frac{1}{n}$
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1652,7 +1662,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1676,7 +1686,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1701,7 +1711,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1726,7 +1736,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1751,7 +1761,7 @@ $C=\frac{1}{\sqrt{{μ}_{0}{ϵ}_{0}}};$ অর্থাৎ $\frac{1}{\sqrt{{μ}_{
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1776,7 +1786,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1801,7 +1811,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1826,7 +1836,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1851,7 +1861,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1875,7 +1885,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1900,7 +1910,7 @@ $r∝{n}^{2}$ তাই, ${r}_{1}:{r}_{2}:{r}_{3}={1}^{2}:{2}^{2}:{3}^{2}=1:4:9$
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1925,7 +1935,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1949,7 +1959,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1974,7 +1984,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1999,7 +2009,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2024,7 +2034,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2049,7 +2059,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2075,7 +2085,9 @@ B
 
 ## status
 
+incorrect
 
+## category
 
 ### Q 84
 
@@ -2102,7 +2114,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2126,7 +2138,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2150,7 +2162,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2177,6 +2189,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 88
 
 $327℃$ এবং $127℃$ তাপমাত্রার মধ্যে কর্মরত একটি কার্নো ইঞ্জিনের কর্মদক্ষতা কত?
@@ -2200,7 +2214,7 @@ $η=\left(1-\frac{{T}_{2}}{{T}_{1}}\right)\times 100\%=\left(1-\frac{400}{600}\r
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2227,7 +2241,7 @@ $\frac{1}{{C}_{s}}=\frac{1}{C}+\frac{1}{C}+\frac{1}{C}⇒\ {C}_{s}=\frac{C}{3};{
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2254,7 +2268,7 @@ $nP=VI⇒P=\frac{VI}{n}=\frac{8\times 200}{40}=40$ .
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2281,7 +2295,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2307,7 +2321,7 @@ $E=L.\frac{di}{dt}\ ⟹\frac{di}{dt}=\frac{E}{L}⟹\frac{10}{5}=2\ A{s}^{-1}$ .
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2332,7 +2346,7 @@ $P=2+\left(-3.5\right)=-1.5D$ .
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2358,7 +2372,7 @@ $δ=\frac{2\pi}{λ}\times x⇒δ=\frac{2\pi}{λ}\times \frac{5λ}{4}=\frac{5}{2}
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2383,7 +2397,7 @@ $P=\frac{h}{λ}=\frac{6.63\times {10}^{-34}}{600\times {10}^{-9}}=1.1\times {10}
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2409,7 +2423,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2435,7 +2449,7 @@ $\frac{Δ{I}_{c}}{Δ{I}_{E}}=α=\ 0.9;$ $β=\ \frac{α}{1-α}=\frac{0.9}{1-0.9}=
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2461,7 +2475,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2487,7 +2501,7 @@ $ω=\frac{2\pi}{T}\ \ ∴f=\frac{ω}{2\pi}=\frac{314}{2\times 3.14}=50\ Hz$
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2515,4 +2529,5 @@ $⇒u=\frac{3f}{2}=\frac{3\times 16}{2}=24\ cm.$
 
 ## status
 
+## category
 

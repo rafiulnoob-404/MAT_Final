@@ -273,3 +273,21 @@ Change into negative form- He is too weak to walk. — He is so weak that he can
 ভারতীয় উপমহাদেশের প্রথম নারী মুসলিম চিকিৎসক কে? — ডা: কাজী জোহরা বেগম
 
 জেনে রাখো: ডা: কাজী জোহরা বেগম ঢাকা মেডিকেল কলেজে গাইনী বিভাগ প্রতিষ্ঠা করেন।
+
+### Card 167
+<!-- color: #d6e8ff -->
+
+We must take decisions based on ____. — information
+
+Information একটি Uncountable Noun। তাই এর Plural form ‘informations’ হয় না। সঠিক উত্তর হবে শুধু "information"।
+
+### Card 168
+<!-- color: #ead9ff -->
+
+"She takes after her mother" অর্থ সে তার মায়ের মতো দেখতে হওয়া বা সদৃশ হওয়া (Resemble)।
+
+### Card 169
+<!-- color: #fff3a3 -->
+
+জেনে রাখো: $C{H}_{4}\rightarrow 109.5^{\circ} ;N{H}_{3}\rightarrow 107^{\circ} ;{H}_{2}O\rightarrow 104.5^{\circ}$
+[হাজারী স্যার-২০২৬, পৃ-৩৪০; উন্মেষ মেডিট্রিক্স, পৃ-১১৪]

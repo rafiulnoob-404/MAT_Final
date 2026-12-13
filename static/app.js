@@ -87,6 +87,10 @@ const sbk=q=>q.ph==='MT'?'MT':q.sb;
 
 let dashRaf=0;
 let dashStop=false;
+/* Stars are drawn, not typed: the Bangla webfonts we load have no U+2605, so a
+   text star came out as an empty box on some phones. */
+const starSVG=(size=14)=>`<svg class="ic-star" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4l2.98 6.04 6.67.97-4.83 4.7 1.14 6.64L12 17.62l-5.96 3.13 1.14-6.64-4.83-4.7 6.67-.97z"/></svg>`;
+
 function dash(){
  dashStop=false;
  cancelAnimationFrame(dashRaf);
@@ -102,12 +106,12 @@ function dash(){
   <div class="g2"><div class="card rc"><span class="rwrap">${ring(acc)}</span><div><div class="mut">Accuracy</div><div class="mut">${cnt(a.c)} / ${cnt(a.c+a.i)}</div></div></div>
   <div class="card rc"><span class="rwrap">${ring(att)}</span><div><div class="mut">Attempted</div><div class="mut">${cnt(a.a)} / ${cnt(a.t)}</div></div></div></div>
   <div class="g2">${coach}</div>
-  <div class="card click" id="gostar"><b>★ Practice starred</b><div class="mut">${cnt(starredCount())} starred question${starredCount()===1?'':'s'} across every file · practise just those</div></div>
+  <div class="card click" id="gostar"><b>${starSVG(15)}<span>Practice starred</span></b><div class="mut">${cnt(starredCount())} starred question${starredCount()===1?'':'s'} across every file · practise just those</div></div>
   <div class="card donut"><span class="rwrap" style="padding:12px"><svg width="124" height="124" viewBox="0 0 124 124"><circle r="${R}" cx="62" cy="62" fill="none" style="stroke:var(--track)" stroke-width="14"/>${arc(a.c,'--ok')}${arc(a.i,'--bad')}${arc(a.s,'--amb')}</svg></span>
   <div class="leg"><div><b class="up">${cnt(a.c)}</b> correct</div><div><b class="dn">${cnt(a.i)}</b> incorrect</div><div><b class="sk">${cnt(a.s)}</b> skipped</div><div><b>${cnt(a.t-a.a)}</b> unattempted</div></div></div>`;
  $('#gofiles').onclick=()=>tab('files');
  $('#gostar').onclick=()=>{
-  if(!starredCount()){toast('Star a question first — tap ★ on any question');return}
+  if(!starredCount()){toast('Star a question first — tap the star on any question');return}
   clearPracticeScope();
   F={co:'all',mo:'all',ph:'all',sb:new Set()};fUI();
   sv='starred';stc();tab('questions');build();
@@ -162,7 +166,7 @@ function dash(){
 
 /* Question filters. The default includes both finals and model tests. */
 const starredCount=()=>IDX.reduce((n,q)=>n+(q.star?1:0),0);
-const stfOptions=()=>{const n=starredCount();return [['starred',`★ Starred${n?` (${n})`:''}`],
+const stfOptions=()=>{const n=starredCount();return [['starred',`${starSVG(13)}Starred${n?` (${n})`:''}`],
  ['new','Unattempted'],['all','All questions'],['incorrect','Incorrect'],['skipped','Skipped'],['correct','Correct']]};
 const PHASES=[['P','Paper Final (P)'],['S','Subject Final (S)'],['MT','Model Test (MT)'],['all','All']];
 function seg(id,opts,curv,fn){
@@ -192,9 +196,9 @@ async function toggleStar(file,n,btn){
  const buttons=[btn,document.getElementById('star-btn')].filter(Boolean);
  buttons.forEach(b=>{if(b.dataset.n&&Number(b.dataset.n)!==n)return;b.classList.toggle('on',next);b.setAttribute('aria-pressed',String(next))});
  stc();
- toast(next?'Starred — practise it from ★ Starred':'Star removed',1);
+ toast(next?'Starred — practise it from the Starred filter':'Star removed',1);
 }
-const starBtn=(file,n,on)=>`<button type="button" class="star${on?' on':''}" ${file?`data-n="${n}" data-star="${esc(file)}"`:''} id="${file?'':'star-btn'}" aria-pressed="${on?true:false}" aria-label="Star this question" title="Starred questions can be practised on their own">★</button>`;
+const starBtn=(file,n,on)=>`<button type="button" class="star${on?' on':''}" ${file?`data-n="${n}" data-star="${esc(file)}"`:''} id="${file?'':'star-btn'}" aria-pressed="${on?true:false}" aria-label="Star this question" title="Starred questions can be practised on their own">${starSVG(15)}</button>`;
 $('#filter-toggle').onclick=()=>{
  const wrap=$('#filter-wrap'),button=$('#filter-toggle');
  wrap.hidden=!wrap.hidden;

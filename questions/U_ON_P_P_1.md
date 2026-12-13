@@ -2437,6 +2437,8 @@ $W=FScosθ=2\times 5\times cos60^{\circ} =5\ J$ .
 
 ## status
 
+correct
+
 ## category
 
 ### Q 94

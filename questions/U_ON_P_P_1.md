@@ -259,6 +259,8 @@ D
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 11
@@ -338,6 +340,8 @@ D
 [ইসহাক স্যার-২০২৬, পৃ-২৯০]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1010,6 +1014,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 40
@@ -1034,6 +1040,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৮৩৯; উন্মেষ মেডিট্রিক্স, পৃ-১৪১]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1509,7 +1517,11 @@ C
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 59
 

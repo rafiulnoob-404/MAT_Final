@@ -272,6 +272,8 @@ Ha-363; (নিষেকের পর গর্ভাশয় ও ডিম্ব�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 12
@@ -295,6 +297,8 @@ B
 Az-265; (মানুষের রেচনতন্ত্র); • মূত্রথলির ধারণ ক্ষমতা → ৭০০-৭৫০ ml • মূত্রত্যাগের ইচ্ছা জাগে → ২৮০-৩২০ মি.লি. মূত্র থলিতে জমা হলে।
 
 ## status
+
+correct
 
 ## category
 
@@ -344,6 +348,8 @@ Hz-270;(৩.২.১ s-ব্লক ধাতব মৌলসমূহের স�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 15
@@ -391,6 +397,8 @@ A
 RD-165;1st conditional: If + Present simple + present/future tense.
 
 ## status
+
+correct
 
 ## category
 
@@ -785,6 +793,8 @@ A
 RD(II)-23;Foreigner, Fulfillment, Fascination
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2281,6 +2291,8 @@ B
 Hz-587;(৫.২.১ প্রাকৃতিক ফুড প্রিজারভেটিভস বা প্রাকৃতিক খাদ্য সংরক্ষক) পচনশীল খাদ্যবস্তুকে খাদ্য লবণ ($NaCl$) বা এর গাঢ় দ্রবণ দ্বারা সংরক্ষণ প্রক্রিয়াকে কিউরিং বলা হয়।
 
 ## status
+
+correct
 
 ## category
 

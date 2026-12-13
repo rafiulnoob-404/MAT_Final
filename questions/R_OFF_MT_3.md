@@ -1316,7 +1316,7 @@ RD; (II)-60; 'cope with' ‘এঁটে উঠা’ অর্থে ব্য�
 
 ## status
 
-
+correct
 
 ### Q 56
 

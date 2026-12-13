@@ -21,7 +21,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -74,7 +74,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -99,7 +99,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -123,7 +123,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -147,7 +147,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -172,7 +172,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -197,7 +197,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -222,7 +222,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -246,7 +246,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -270,7 +270,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -294,7 +294,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -319,7 +319,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -344,7 +344,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -368,7 +368,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -395,6 +395,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 17
 
 নাকের পলিপের সাথে কোন রোগটি সংশ্লিষ্ট?
@@ -418,7 +420,11 @@ A
 
 ## status
 
+correct
 
+## category
+
+starred
 
 ### Q 18
 
@@ -442,7 +448,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -466,7 +472,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -491,7 +497,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -516,7 +522,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -541,7 +547,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -566,7 +572,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -591,7 +597,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -618,6 +624,8 @@ A
 
 incorrect
 
+## category
+
 ### Q 26
 
 ওপেন হার্ট সার্জারির কোন ধরণটি মিনিমালি ইনভেসিভ?
@@ -641,7 +649,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -665,7 +673,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -689,7 +697,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -714,7 +722,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -739,7 +747,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -764,7 +772,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -792,7 +800,7 @@ $⇒λ=\frac{16}{3{R}_{H}}$
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -817,7 +825,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -842,7 +850,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -867,7 +875,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -892,7 +900,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -916,7 +924,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -941,7 +949,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -965,7 +973,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -990,7 +998,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1014,7 +1022,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1039,7 +1047,7 @@ ${P}_{1}{V}_{1}={P}_{2}{V}_{2}⇒{V}_{2}=\frac{{P}_{1}{V}_{1}}{{P}_{2}}=\frac{2.
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1063,7 +1071,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1091,6 +1099,8 @@ $$ [হাজারী স্যার-২০২৬, পৃ-১৫; উন্ম
 
 correct
 
+## category
+
 ### Q 45
 
 ভিনেগার কিভাবে ব্যাকটেরিয়া ধ্বংস করে?
@@ -1116,6 +1126,8 @@ C
 
 correct
 
+## category
+
 ### Q 46
 
 0.01 M 250 mL ${H}_{2}S{O}_{4}$ দ্রবণের ঘনমাত্রা ppm এককে কত?
@@ -1139,7 +1151,7 @@ ppm এককে ঘনমাত্রা $=SM\times {10}^{3}=0.01\times 98\time
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1164,7 +1176,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1189,7 +1201,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1214,7 +1226,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1238,7 +1250,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1263,7 +1275,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1288,7 +1300,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1313,7 +1325,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1337,7 +1349,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1362,7 +1374,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1387,7 +1399,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1412,7 +1424,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1437,7 +1449,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1462,7 +1474,7 @@ ${E}_{k}=\frac{{P}^{2}}{2m}=\frac{{\left(60\right)}^{2}}{2\times 20}=\frac{60}{2
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1490,7 +1502,7 @@ $v=\frac{2{r}^{2}}{9}$ $\frac{(ρ-σ)}{η}\times g$
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1515,7 +1527,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1539,7 +1551,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1564,7 +1576,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1589,7 +1601,7 @@ $C=\frac{{ε}_{0}KA}{d}∴$ $C∝K;\ C∝A;\ \ C∝\frac{1}{d}$
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1614,7 +1626,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1639,7 +1651,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1664,7 +1676,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1700,6 +1712,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 69
 
 বিটা রশ্মির ধর্ম কোনটি?
@@ -1723,7 +1737,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1750,6 +1764,8 @@ $R=\frac{ΔV}{ΔI}=\frac{0.4}{100\times {10}^{-3}}=4\ Ω$
 
 incorrect
 
+## category
+
 ### Q 71
 
 What kind of noun is ‘journey’?
@@ -1772,7 +1788,7 @@ Travel হলো Uncountable Noun, কিন্তু Journey একটি গ�
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1796,7 +1812,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1820,7 +1836,7 @@ Report একটি Noun। Noun-এর পূর্বে বসে তাক�
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1844,7 +1860,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1868,7 +1884,7 @@ Short-এর সাথে suffix ‘-en’ যুক্ত হয়ে সঠ�
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1892,7 +1908,7 @@ Passive এ "wasn't brought" (Past Indefinite) থাকায় active-এ স
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1916,7 +1932,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1944,7 +1960,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1969,7 +1985,7 @@ prompt in doing something → চটপটে।
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1993,7 +2009,7 @@ Opaque শব্দের অর্থ অস্বচ্ছ, যার মধ�
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2017,7 +2033,7 @@ Supersede অর্থ হলো কোনো কিছুর জায়গা
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2041,7 +2057,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2065,7 +2081,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2089,7 +2105,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2113,7 +2129,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2137,7 +2153,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2161,7 +2177,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2185,7 +2201,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2209,7 +2225,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2233,7 +2249,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2257,7 +2273,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2281,7 +2297,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2307,6 +2323,8 @@ D
 
 correct
 
+## category
+
 ### Q 94
 
 বিশ্ব তামাকমুক্ত দিবস কবে?
@@ -2329,7 +2347,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2353,7 +2371,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2377,7 +2395,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2401,7 +2419,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2425,7 +2443,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2449,7 +2467,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2474,4 +2492,5 @@ A
 
 ## status
 
+## category
 

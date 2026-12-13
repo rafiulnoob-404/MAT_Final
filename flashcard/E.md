@@ -62,5 +62,16 @@
 ### Card 137
 <!-- color: #d4f5dd -->
 
-Correct spelling - se - par - ation = বিচ্ছেদ বা পৃথকীকরণ।
-[মেডিকেল ফাইনাল টাচ, পৃ-২৯৩]
+**সঠিক বানান**
+
+- **বানান:** $se - par - ation$
+- **অর্থ:** বিচ্ছেদ বা পৃথকীকরণ (Separation)
+
+### Card 147
+<!-- color: #ffd6e0 -->
+
+**গ্রুপ ভার্বস (Group Verbs)**
+
+- **Call over**: নাম ধরে ডাকা।
+- **Call up**: স্মরণ করা (Recall)।
+- **Call out**: চিৎকার করা।

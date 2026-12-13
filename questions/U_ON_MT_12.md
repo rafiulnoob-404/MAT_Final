@@ -795,6 +795,8 @@ Information একটি Uncountable Noun। তাই এর Plural form ‘inf
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 33
@@ -892,6 +894,8 @@ A
 "She takes after her mother" অর্থ সে তার মায়ের মতো দেখতে হওয়া বা সদৃশ হওয়া (Resemble)।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1122,6 +1126,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 46
@@ -1146,6 +1152,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 47
@@ -1169,6 +1177,8 @@ D
 [আজমল স্যার-২০২৬, পৃ-১৬২; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-২৫৬]
 
 ## status
+
+correct
 
 ## category
 
@@ -1711,6 +1721,8 @@ D
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 70
@@ -1882,6 +1894,8 @@ A
 [হাসান স্যার-২০২৬, পৃ-৪৩৮; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৬২]
 
 ## status
+
+correct
 
 ## category
 
@@ -2261,6 +2275,8 @@ D
 [হাজারী স্যার-২০২৬, পৃ-৩৪০; উন্মেষ মেডিট্রিক্স, পৃ-১১৪]
 
 ## status
+
+incorrect
 
 ## category
 

@@ -106,11 +106,6 @@ Ha-315; (সালোকসংশ্লেষনের প্রক্রিয�
 * **৮. প্রোস্টেট গ্রন্থি (<mark>Prostate gland</mark>):** এটি মূত্রথলির (<mark>Urinary bladder</mark>) নিচে অবস্থিত একটি **নাশপাতি আকৃতির** গ্রন্থি।
 * **৯. জরায়ু (<mark>Uterus</mark>):** এটি দেখতে **উল্টানো নাশপাতির মতো**, ফাঁপা (<mark>Hollow</mark>) ও মাংসল (<mark>Muscular</mark>) অঙ্গ।
 
-### Card 88
-<!-- color: #d6e8ff -->
-
-[হাজারী স্যার-২০২৬, পৃ-৬১; মেডিকেল ফাইনাল টাচ, পৃ-১০৪]
-
 ### Card 89
 <!-- color: #ead9ff -->
 
@@ -134,9 +129,13 @@ Ha-315; (সালোকসংশ্লেষনের প্রক্রিয�
 ### Card 93
 <!-- color: #d6e8ff -->
 
-Globalization $\rightarrow$Noun; Globalize $\rightarrow$Verb; Global $\rightarrow$Adjective; Globally $\rightarrow$Adverb; Globalism $\rightarrow$Noun.
+**শব্দের রূপান্তর (Word Transformation)**
 
-[মেডিকেল ফাইনাল টাচ, পৃ-২৬৫]
+- **Globalization (গ্লোবালাইজেশন):** বিশেষ্য (Noun)
+- **Globalize (গ্লোবালাইজ):** ক্রিয়া (Verb)
+- **Global (গ্লোবাল):** বিশেষণ (Adjective)
+- **Globally (গ্লোবালি):** ক্রিয়া বিশেষণ (Adverb)
+- **Globalism (গ্লোবালিজম):** বিশেষ্য (Noun)
 
 ### Card 100
 <!-- color: #ead9ff -->

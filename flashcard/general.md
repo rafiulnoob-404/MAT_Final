@@ -256,3 +256,13 @@ Is-132;(2.2.12 - তড়িৎ প্রাবল্য এবং তড়ি
 <!-- color: #d4f5dd -->
 
 RD(II)-23;Foreigner, Fulfillment, Fascination
+
+### Card 181
+<!-- color: #d6e8ff -->
+
+থোরিয়াম (Th) কোন ব্লকের মৌল? — d
+
+### Card 182
+<!-- color: #ead9ff -->
+
+HZ-683; (5.5.2- কাচ বা গ্লাস উৎপাদনের মূলনীতি); Hard glass → ব্যুারেট, পিপেট, বিকার ও রিএজেন্ট বোতল; Crookes glass → চশমার কাচ; Opal glass → বাতির শেড তৈরিতে।

@@ -49,6 +49,7 @@ u,ins{text-decoration-line:underline;text-decoration-color:currentColor;text-dec
 .cnt-n,.rt{font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
 .chip,.btn,select{background:var(--bg);border:0;color:var(--tx);border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:5px 5px 11px var(--s1),-5px -5px 11px var(--s2)}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .chip.on,.seg button.on{box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2);color:var(--ac);font-weight:800}
 [data-theme=dark] .chip.on,[data-theme=dark] .seg button.on{color:var(--tx)}
 .btn:active{box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
@@ -56,10 +57,16 @@ u,ins{text-decoration-line:underline;text-decoration-color:currentColor;text-dec
 .btn.p{background:var(--ac);color:#fff}
 .tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .q{margin-top:18px}
-.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:.88rem;margin-bottom:10px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:.88rem;margin-bottom:10px}
 .qh-r{display:flex;align-items:center;gap:8px;margin-left:auto}
 /* star a question; the tick is stored in the file next to its status */
-.star{border:0;background:transparent;color:var(--mut);font-size:1.02rem;line-height:1;padding:2px 3px;border-radius:8px;cursor:pointer}
+.star{border:0;background:transparent;color:var(--mut);line-height:0;padding:3px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ic-star{fill:currentColor;display:block;flex:none}
+
+/* dashboard: the starred-practice card is a full-width sibling of the grids,
+   so it needs the same gap every grid brings with it */
+#gostar{margin-bottom:18px}
+#gostar b{display:flex;align-items:center;gap:8px}
 .star:hover{background:rgba(0,0,0,.07)}
 .star.on{color:#eab308}
 [data-theme=dark] .star:hover{background:rgba(255,255,255,.09)}

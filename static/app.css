@@ -181,8 +181,18 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .chip .cnt-b{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:.72rem;background:rgba(128,136,170,.18);font-variant-numeric:tabular-nums}
 .modal{position:fixed;inset:0;background:rgba(10,12,25,.55);z-index:40;display:grid;place-items:center;padding:14px}
 .mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto}
-.tbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tbar button{border:0;background:var(--bg);color:var(--tx);font:inherit;font-weight:700;padding:6px 12px;border-radius:12px;cursor:pointer;box-shadow:3px 3px 7px var(--s1),-3px -3px 7px var(--s2)}
+.ed-modebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 10px}
+.ed-modes{display:inline-flex;gap:5px;padding:4px;border-radius:15px;background:var(--bg);box-shadow:inset 2px 2px 5px var(--s1),inset -2px -2px 5px var(--s2)}
+.ed-mode{border:0;background:transparent;color:var(--mut);font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.ed-mode.on{color:var(--ac);background:var(--bg);box-shadow:3px 3px 7px var(--s1),-3px -3px 7px var(--s2)}
+[data-theme=dark] .ed-mode.on{color:var(--tx)}
+.ed-mode-hint{flex:1 1 180px}
+.ed-md-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ed-md-pane{min-width:0}
+.ed-md-pane label,.ed-preview-title{display:block;margin:4px 0 6px;color:var(--mut);font-size:.88rem;font-weight:700}
+#edit-md{display:block;width:100%;min-height:280px;max-height:45vh;resize:vertical;border:0;border-radius:16px;padding:14px;background:var(--bg);color:var(--tx);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.65;outline:none;box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
+#edit-md:focus,#edit:focus{box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2),0 0 0 2px var(--ac)}
+.edit-preview{min-height:280px;max-height:45vh;overflow:auto;padding:14px;border-radius:16px;background:var(--bg);box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2);overflow-wrap:anywhere}
 #edit{min-height:220px;max-height:45vh;overflow:auto;padding:14px;border-radius:16px;background:var(--bg);color:var(--tx);outline:none;box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
 .csw{display:flex;gap:12px;margin-top:12px}
 .csw button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;box-shadow:2px 3px 6px rgba(0,0,0,.25)}
@@ -203,8 +213,19 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 #nq-text{width:100%;min-height:320px;resize:vertical;border:0;border-radius:16px;padding:14px;background:var(--bg);color:var(--tx);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;line-height:1.65;outline:none;box-shadow:inset 3px 3px 7px var(--s1),inset -3px -3px 7px var(--s2)}
 #tpl-raw{max-height:300px;overflow:auto;background:rgba(128,136,170,.14);padding:12px 14px;border-radius:12px;font-size:.8rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 #tpl-render{margin-top:10px}
+@media(max-width:720px){
+ .ed-md-grid{grid-template-columns:minmax(0,1fr)}
+ #edit-md,.edit-preview{min-height:180px;max-height:32vh}
+ .ed-mode-hint{flex-basis:100%;order:1}
+ #ed-ai{margin-left:auto}
+}
+@media(max-width:520px){
+ .ed-modebar{gap:8px}
+ .ed-mode{padding:6px 10px;font-size:.82rem}
+ #ed-ai{padding:7px 12px}
+ .g2{gap:14px}.card{padding:14px}.rc{flex-direction:column;text-align:center;gap:8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.big{font-size:1.6rem}
+}
 [hidden]{display:none!important}
-@media(max-width:520px){.g2{gap:14px}.card{padding:14px}.rc{flex-direction:column;text-align:center;gap:8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.big{font-size:1.6rem}}
 @media(max-width:820px){nav{position:fixed;left:12px;right:12px;bottom:12px;margin:0;z-index:20}}
 @media(min-width:821px){nav{max-width:620px;margin:0 auto 22px}.shell{padding-bottom:40px}#toast{bottom:24px}}
 

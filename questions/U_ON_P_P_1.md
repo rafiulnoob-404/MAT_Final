@@ -224,6 +224,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 10
@@ -599,6 +601,8 @@ B
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 25
@@ -650,6 +654,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-৫৫২; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৯১]
 
 ## status
+
+correct
 
 ## category
 
@@ -1467,6 +1473,8 @@ D
 [ইসহাক স্যার-২০২৬, পৃ-৩১০; উন্মেষ মেডিট্রিক্স, পৃ-৫৩]
 
 ## status
+
+correct
 
 ## category
 

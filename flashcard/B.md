@@ -469,25 +469,23 @@ Az-299; (নিম্নবাহু বা পশ্চাৎপদের অ�
 ### Card 157
 <!-- color: #ffd6e0 -->
 
-**### মানুষের করোটিক স্নায়ু ও স্নায়বিক নিয়ন্ত্রণ ($\text{Human Cranial Nerves and Nervous Control}$)**
+**মানুষের করোটিক স্নায়ু ও স্নায়বিক নিয়ন্ত্রণ ($\text{Human Cranial Nerves and Nervous Control}$)**
 
-**### মানুষের করোটিক স্নায়ু ($\text{Human Cranial Nerves}$)**
+**মানুষের করোটিক স্নায়ু ($\text{Human Cranial Nerves}$)**
 
 - **ট্রাইজেমিনাল স্নায়ু ($\text{Trigeminal nerve - CN V}$)**-এর শাখাগুলো:
-  - **অপথ্যালমিক শাখা ($\text{Ophthalmic - } V_1$)**
-  - **ম্যাক্সিলারি শাখা ($\text{Maxillary - } V_2$)**
-  - **ম্যান্ডিবুলার শাখা ($\text{Mandibular - } V_3$)**
-
+   - **অপথ্যালমিক শাখা ($\text{Ophthalmic - } V_1$)**
+   - **ম্যাক্সিলারি শাখা ($\text{Maxillary - } V_2$)**
+   - **ম্যান্ডিবুলার শাখা ($\text{Mandibular - } V_3$)**
 - **ফ্যাসিয়াল স্নায়ু ($\text{Facial nerve - CN VII}$)**-এর শাখাগুলো:
-  - **প্যালাটাইন শাখা ($\text{Palatine}$)**
-  - **হায়োম্যান্ডিবুলার শাখা ($\text{Hyomandibular}$)**
+   - **প্যালাটাইন শাখা ($\text{Palatine}$)**
+   - **হায়োম্যান্ডিবুলার শাখা ($\text{Hyomandibular}$)**
 
-**### স্নায়বিক নিয়ন্ত্রণ ($\text{Nervous Control of Respiration}$)**
+**স্নায়বিক নিয়ন্ত্রণ ($\text{Nervous Control of Respiration}$)**
 
 - **পনস ($\text{Pons}$):**
-  - **নিউমোট্যাক্সিক কেন্দ্র ($\text{Pneumotaxic center}$)**
-  - **অ্যাপনিউস্টিক কেন্দ্র ($\text{Apneustic center}$)**
-
+   - **নিউমোট্যাক্সিক কেন্দ্র ($\text{Pneumotaxic center}$)**
+   - **অ্যাপনিউস্টিক কেন্দ্র ($\text{Apneustic center}$)**
 - **মেডুলা ($\text{Medulla}$):**
-  - **প্রশ্বাসকেন্দ্র ($\text{Inspiratory center}$)**
-  - **নিঃশ্বাসকেন্দ্র ($\text{Expiratory center}$)**
+   - **প্রশ্বাসকেন্দ্র ($\text{Inspiratory center}$)**
+   - **নিঃশ্বাসকেন্দ্র ($\text{Expiratory center}$)**

@@ -400,7 +400,7 @@ async function addCard(q,m){
  catch(e){toast('Card save failed: '+e)}}
 
 /* flashcards */
-let C=[],csb='all',deck=[],di=0,edId=null,edColor='#fff3a3',edSubj='general',edOrigSubj=null,twTimer=null,twStop=null;
+let C=[],csb='all',deck=[],di=0,edId=null,edColor='#fff3a3',edSubj='general',edOrigSubj=null,edMode='markdown',twTimer=null,twStop=null;
 /* study session state: a shuffled deck, a review queue and simple counters */
 let studyShuf=localStorage.studyShuf!=='0',studyTotal=0,studyGot=0,studyAgain=0,againSeen=new Map();
 const CC=['#fff3a3','#ffd6e0','#d4f5dd','#d6e8ff','#ead9ff'];
@@ -632,23 +632,46 @@ function edSbUI(){
  $('#ed-sb').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{edSubj=b.dataset.k;edSbUI()})}
 function swUI(){$('#csw').innerHTML=CC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===edColor?'on':''}"></button>`).join('');
  $('#csw').querySelectorAll('button').forEach(b=>b.onclick=()=>{edColor=b.dataset.c;swUI()})}
+function renderEdPreview(){
+ const body=$('#edit-md').value;
+ const preview=$('#edit-preview');
+ preview.innerHTML=body.trim()?md(body,0,1):'<p class="mut">Your preview will appear here.</p>';
+ math(preview)}
+function edModeUI(mode,focus=true){
+ if(mode!==edMode){
+  if(mode==='visual'){
+   $('#edit').innerHTML=md($('#edit-md').value,0,1);math($('#edit'));
+  }else{
+   $('#edit-md').value=h2m($('#edit'));renderEdPreview();
+  }
+ }
+ edMode=mode;
+ const isMarkdown=mode==='markdown';
+ $('#ed-markdown-panel').hidden=!isMarkdown;
+ $('#ed-visual-panel').hidden=isMarkdown;
+ $('#ed-md-tab').classList.toggle('on',isMarkdown);
+ $('#ed-md-tab').setAttribute('aria-pressed',String(isMarkdown));
+ $('#ed-visual-tab').classList.toggle('on',!isMarkdown);
+ $('#ed-visual-tab').setAttribute('aria-pressed',String(!isMarkdown));
+ $('#ed-mode-hint').textContent=isMarkdown?'Write Markdown — the preview updates as you type.':'Use the formatting toolbar to edit visually.';
+ if(focus)(isMarkdown?$('#edit-md'):$('#edit')).focus()}
+$('#ed-md-tab').onclick=()=>edModeUI('markdown');
+$('#ed-visual-tab').onclick=()=>edModeUI('visual');
+$('#edit-md').oninput=renderEdPreview;
 function openEd(c){
  edId=c?c.id:null;edColor=c?c.color:CC[C.length%CC.length];
  edOrigSubj=c?(c.subject||'general'):null;
  edSubj=c?(c.subject||'general'):(csb!=='all'&&CSUBJ[csb]?csb:'general');
  $('#edt').textContent=c?'Edit card':'New card';
- $('#edit').innerHTML=c?md(c.body,0,1):'';
- edSbUI();swUI();$('#ed').hidden=false;$('#edit').focus();document.execCommand('styleWithCSS',false,false)}
+ const body=c?(c.body||''):'';
+ $('#edit-md').value=body;renderEdPreview();
+ $('#edit').innerHTML=md(body,0,1);math($('#edit'));
+ edMode='markdown';edModeUI('markdown',false);
+ edSbUI();swUI();$('#ed').hidden=false;$('#edit-md').focus();document.execCommand('styleWithCSS',false,false)}
 $('#ecancel').onclick=()=>$('#ed').hidden=true;
 $('#tbar').onmousedown=e=>e.preventDefault();
 $('#tbar').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;$('#edit').focus();
- if(c==='ai'){
-  const body=h2m($('#edit'));if(!body)return toast('Card is empty');
-  b.disabled=true;b.textContent='Formatting…';
-  try{const r=await post('/api/ai/format-card',{body,instructions:$('#ai-instr').value.trim()});$('#edit').innerHTML=md(r.body,0,1);math($('#edit'))}
-  catch(e){toast('AI failed: '+e)}
-  b.disabled=false;b.textContent='✨ AI format';return}
  if(c==='h')document.execCommand('formatBlock',false,document.queryCommandValue('formatBlock').toLowerCase()==='h3'?'div':'h3');
  else if(c==='quote'){
   const sel=getSelection(),n=sel.rangeCount?sel.getRangeAt(0).commonAncestorContainer:null;
@@ -672,9 +695,20 @@ $('#tbar').onclick=async e=>{
   document.execCommand('insertHTML',false,h+'</table><div><br></div>')}
  else if(c==='clear')document.execCommand('removeFormat');
  else document.execCommand(c)};
+$('#ed-ai').onclick=async()=>{
+ const body=(edMode==='markdown'?$('#edit-md').value:h2m($('#edit'))).trim();
+ if(!body)return toast('Card is empty');
+ const b=$('#ed-ai');b.disabled=true;b.textContent='Formatting…';
+ try{
+  const r=await post('/api/ai/format-card',{body,instructions:$('#ai-instr').value.trim()});
+  if(edMode==='markdown'){$('#edit-md').value=r.body||'';renderEdPreview()}
+  else{$('#edit').innerHTML=md(r.body||'',0,1);math($('#edit'))}
+  toast('Formatted',1)
+ }catch(e){toast('AI failed: '+e)}
+ finally{b.disabled=false;b.textContent='✨ AI format'}};
 $('#edit').onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
 $('#esave').onclick=async()=>{
- const body=h2m($('#edit'));
+ const body=(edMode==='markdown'?$('#edit-md').value:h2m($('#edit'))).trim();
  if(!body)return toast('Card is empty');
  try{edId?await post('/api/cards/'+edId,{body,color:edColor,subject:edSubj,source_subject:edOrigSubj},'PUT'):await post('/api/cards',{body,color:edColor,subject:edSubj});
   $('#ed').hidden=true;if(!$('#t-cards').hidden)loadCards();else toast('Card saved',1);markDirty()}

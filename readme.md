@@ -131,6 +131,8 @@ on the home page.
 ## Flashcards, AI and fonts
 
 - Flashcards are subject-wise Markdown files; KaTeX works in card content.
+- The card editor opens in raw Markdown mode with a live rendered preview; switch
+  to **Visual editor** if you prefer the formatting toolbar.
 - AI can generate/edit question explanations and format cards. Formatting
   policies are sent through Gemini's `systemInstruction` field.
 

@@ -541,6 +541,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 23
@@ -2153,6 +2155,8 @@ A
 "Too weak to walk" রূপান্তর হয়ে "so weak that he cannot walk" হবে। Present tense হওয়ায় "cannot" বসেছে।
 
 ## status
+
+incorrect
 
 ## category
 

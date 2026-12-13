@@ -102,9 +102,16 @@ function dash(){
   <div class="g2"><div class="card rc"><span class="rwrap">${ring(acc)}</span><div><div class="mut">Accuracy</div><div class="mut">${cnt(a.c)} / ${cnt(a.c+a.i)}</div></div></div>
   <div class="card rc"><span class="rwrap">${ring(att)}</span><div><div class="mut">Attempted</div><div class="mut">${cnt(a.a)} / ${cnt(a.t)}</div></div></div></div>
   <div class="g2">${coach}</div>
+  <div class="card click" id="gostar"><b>★ Practice starred</b><div class="mut">${cnt(starredCount())} starred question${starredCount()===1?'':'s'} across every file · practise just those</div></div>
   <div class="card donut"><span class="rwrap" style="padding:12px"><svg width="124" height="124" viewBox="0 0 124 124"><circle r="${R}" cx="62" cy="62" fill="none" style="stroke:var(--track)" stroke-width="14"/>${arc(a.c,'--ok')}${arc(a.i,'--bad')}${arc(a.s,'--amb')}</svg></span>
   <div class="leg"><div><b class="up">${cnt(a.c)}</b> correct</div><div><b class="dn">${cnt(a.i)}</b> incorrect</div><div><b class="sk">${cnt(a.s)}</b> skipped</div><div><b>${cnt(a.t-a.a)}</b> unattempted</div></div></div>`;
  $('#gofiles').onclick=()=>tab('files');
+ $('#gostar').onclick=()=>{
+  if(!starredCount()){toast('Star a question first — tap ★ on any question');return}
+  clearPracticeScope();
+  F={co:'all',mo:'all',ph:'all',sb:new Set()};fUI();
+  sv='starred';stc();tab('questions');build();
+ };
  $('#sb').innerHTML=Object.keys(SL).map(k=>{
   const L=IDX.filter(q=>sbk(q)===k),s=stats(L),f=new Set(L.map(q=>q.f)).size;
   return`<button class="card tile" data-k="${k}"><span class="rwrap">${ring(pc(s.c,s.c+s.i),84)}</span><b>${SL[k]}</b><span class="mut">${cnt(s.a)}/${cnt(s.t)} done · ${cnt(f)} files</span><div class="track"><i data-w="${pc(s.a,s.t)}" style="width:0%"></i></div></button>`}).join('');
@@ -154,7 +161,9 @@ function dash(){
  next()}
 
 /* Question filters. The default includes both finals and model tests. */
-const STF=[['new','Unattempted'],['all','All questions'],['incorrect','Incorrect'],['skipped','Skipped'],['correct','Correct']];
+const starredCount=()=>IDX.reduce((n,q)=>n+(q.star?1:0),0);
+const stfOptions=()=>{const n=starredCount();return [['starred',`★ Starred${n?` (${n})`:''}`],
+ ['new','Unattempted'],['all','All questions'],['incorrect','Incorrect'],['skipped','Skipped'],['correct','Correct']]};
 const PHASES=[['P','Paper Final (P)'],['S','Subject Final (S)'],['MT','Model Test (MT)'],['all','All']];
 function seg(id,opts,curv,fn){
  $(id).innerHTML=opts.map(([k,v])=>`<button type="button" class="chip${curv===k?' on':''}" data-k="${k}" aria-pressed="${curv===k}">${v}</button>`).join('');
@@ -167,7 +176,25 @@ function fUI(){
  $('#subject-note').hidden=F.ph!=='all'||!F.sb.size;
  $('#chips').innerHTML=Object.entries(SUBJ).map(([k,v])=>`<button type="button" class="chip${F.sb.has(k)?' on':''}" data-k="${k}" aria-pressed="${F.sb.has(k)}">${v}</button>`).join('');
  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F.sb.has(b.dataset.k)?F.sb.delete(b.dataset.k):F.sb.add(b.dataset.k);fUI();build()})}
-function stc(){seg('#stc',STF,sv,k=>{sv=k;stc();build()})}
+function stc(){seg('#stc',stfOptions(),sv,k=>{sv=k;stc();build()})}
+
+/* Star a question from wherever it is shown. The tick lives in the question
+   file (## category), next to its status, so it survives a reload and syncs
+   with the rest of the data. */
+async function toggleStar(file,n,btn){
+ const item=IDX.find(q=>q.f===file&&q.n===n);
+ const next=!(item&&item.star);
+ try{await post('/api/category',{file,n,category:next?'starred':''})}
+ catch(e){toast('Save failed: '+e);return}
+ if(item)item.star=next;
+ const cached=QC.get(file+'#'+n);if(cached)cached.cat=next?'starred':'';
+ queue.forEach(r=>{if(r.f===file&&r.n===n)r.star=next});
+ const buttons=[btn,document.getElementById('star-btn')].filter(Boolean);
+ buttons.forEach(b=>{if(b.dataset.n&&Number(b.dataset.n)!==n)return;b.classList.toggle('on',next);b.setAttribute('aria-pressed',String(next))});
+ stc();
+ toast(next?'Starred — practise it from ★ Starred':'Star removed',1);
+}
+const starBtn=(file,n,on)=>`<button type="button" class="star${on?' on':''}" ${file?`data-n="${n}" data-star="${esc(file)}"`:''} id="${file?'':'star-btn'}" aria-pressed="${on?true:false}" aria-label="Star this question" title="Starred questions can be practised on their own">★</button>`;
 $('#filter-toggle').onclick=()=>{
  const wrap=$('#filter-wrap'),button=$('#filter-toggle');
  wrap.hidden=!wrap.hidden;
@@ -182,7 +209,8 @@ function okq(q,status=sv){
  // Model tests do not have a single subject, so a subject selection excludes them.
  return (!practiceScope||(q.f===practiceScope.file&&(practiceScope.number===null||q.n===practiceScope.number)))
   &&(F.co==='all'||q.co===F.co)&&(F.mo==='all'||q.mo===F.mo)&&phaseMatches(q.ph)
-  &&(!F.sb.size||(q.ph!=='MT'&&F.sb.has(q.sb)))&&(status==='all'||(status==='new'?!q.st:q.st===status));
+  &&(!F.sb.size||(q.ph!=='MT'&&F.sb.has(q.sb)))
+  &&(status==='all'||(status==='new'?!q.st:status==='starred'?q.star:q.st===status));
 }
 function build(){queue=shuf(IDX.filter(q=>okq(q)));cur=0;sess={c:0,i:0,s:0};show()}
 // Restarting after a file round must not dead-end when every question in the
@@ -265,7 +293,7 @@ async function show(){
   if(!q){cur++;return show()}
  }
  answered=false;curQ=q;q.r=r;
- $('#card').innerHTML=`<div class="card q"><div class="qh"><span>${esc(fileLabel(q.file))} · Q${q.n}</span><span class="${sc(q.st)}">${q.st||'new'}</span></div>
+ $('#card').innerHTML=`<div class="card q"><div class="qh"><span>${esc(fileLabel(q.file))} · Q${q.n}</span><span class="qh-r"><span class="${sc(q.st)}">${q.st||'new'}</span>${starBtn('',q.n,!!r.star)}</span></div>
  <div class="stem">${md(q.stem)}</div>
  <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}</div>
  <div id="sol"></div>
@@ -273,6 +301,7 @@ async function show(){
   <div class="dd"><button class="btn p" id="atc">Add to card ▾</button><div class="menu" id="atm" hidden><button data-m="mcq">MCQ</button><button data-m="exp">Explanation</button><button data-m="both">Both</button></div></div></div>
  <div class="cd" id="cd" hidden><i></i></div></div>`;
  math($('#card'));
+ $('#star-btn').onclick=()=>toggleStar(q.file,q.n,$('#star-btn'));
  $('#opts').querySelectorAll('.opt').forEach(o=>o.onclick=()=>pick(+o.dataset.i));
  $('#skip').onclick=async()=>{if(!answered)await mark(q,'skipped');cur++;show()};
  $('#aib').onclick=()=>ai(q);
@@ -786,7 +815,7 @@ $('#tpl-copy').onclick=async()=>{
 };
 
 function fileCard(q){
- return `<div class="card q"><div class="qh"><span>Q${q.n}</span><span class="${sc(q.st)}">${q.st||'new'}</span></div>
+ return `<div class="card q"><div class="qh"><span>Q${q.n}</span><span class="qh-r"><span class="${sc(q.st)}">${q.st||'new'}</span>${starBtn(q.file,q.n,q.cat==='starred')}</span></div>
   <div class="stem">${md(q.stem)}</div>
   <div class="acts file-practice"><button type="button" class="btn" data-practice-q="${q.n}">Practice this question</button></div>
   ${q.opts.map((o,i)=>`<div class="opt done${i===q.ans?' ok':''}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}
@@ -811,7 +840,12 @@ async function openFile(name){
  $('#practice-new').onclick=()=>practiceFile(name,null,'new');
  $('#practice-wrong').onclick=()=>practiceFile(name,null,'incorrect');
  const list=$('#fq'),moreButton=$('#fm');
- list.onclick=e=>{const button=e.target.closest('[data-practice-q]');if(button)practiceFile(name,Number(button.dataset.practiceQ))};
+ list.onclick=e=>{
+  const button=e.target.closest('[data-practice-q]');
+  if(button){practiceFile(name,Number(button.dataset.practiceQ));return}
+  const star=e.target.closest('.star[data-star]');
+  if(star)toggleStar(name,Number(star.dataset.n),star);
+ };
  scrollTo(0,0);
  const more=async()=>{
   moreButton.disabled=true;
@@ -884,7 +918,7 @@ async function loadIndex(){
  if(!Array.isArray(d))throw new Error('Question index returned an invalid format.');
  FILES=d;QC.clear();
  if(!FILES.length)toast('No question files found. Check questions/ or configure DATA_REPO for GitHub storage.');
- IDX=d.flatMap(f=>f.q.map(([n,c])=>({f:f.f,n,st:ST[c]||'',co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
+ IDX=d.flatMap(f=>f.q.map(([n,c,s])=>({f:f.f,n,st:ST[c]||'',star:!!s,co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
  dash();fUI();stc();build();if(!$('#t-files').hidden && $('#newq-view').hidden)filesUI()}
 
 $('#go').onclick=build;

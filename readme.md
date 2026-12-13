@@ -44,7 +44,13 @@ C
 Explanation with $...$ inline or $$...$$ display math.
 
 ## status
+
+## category
 ```
+
+`## category` sits right after `## status`. Write `starred` to star the
+question (empty means unstarred); old files without the section simply read as
+unstarred.
 
 Use **Files → Template** to view/copy the template, or **New question file**
 to create a Markdown file. Existing files are not overwritten. Full blank
@@ -71,7 +77,12 @@ large library quickly:
 - Opening a file shows **Practice all**, **Practice unattempted (n)** and
   **Review incorrect (n)**. Each starts a round for that selection, and the
   banner above the question states what is being practised.
+- Every question row in a file also carries a **★** button; one tap stars it
+  (or clears the star) straight into the file's `## category` line.
 - Per-question **Practice this question** works as before.
+- **★ Starred** on the practice tab narrows the deck to starred questions (the
+  count sits in the chip), and the dashboard's **Practice starred** card starts
+  a round of every starred question across all files.
 
 ## Hand-calculation pad
 

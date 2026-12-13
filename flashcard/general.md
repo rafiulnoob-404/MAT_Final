@@ -239,3 +239,8 @@ Hz-278; (৩.২.২ p-ব্লকের মৌলসমূহের সাধ�
 > 💡 **Memory Trick:** 
 > - **C**ountable = **F**ew (CF জানালার কাঁচের মতো পরিষ্কার — দুটোই ছোট হাতের অক্ষর দিয়ে শুরু মনে রাখতে পারেন)।
 > - **U**ncountable = **L**ittle (UL).
+
+### Card 162
+<!-- color: #d6e8ff -->
+
+সময় নির্দেশ অর্থে since হয়েছে, তাই ১ম clause present perfect tense হওয়ায় ২য় clause past indefinite tense এ হবে।

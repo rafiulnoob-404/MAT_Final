@@ -79,7 +79,7 @@ A floating **Hand Calculation** button sits at the bottom-right of every
 screen (above the mobile bottom nav; a round icon on very narrow phones). It
 opens a small grid-paper pad for quick working:
 
-- **Write** with a finger, stylus or mouse. Pick one of six ink colours or a
+- **Write** with a finger, stylus or mouse. Pick one of seven ink colours or a
   custom colour, and one of five nibs — thin, medium, thick, dashed or dotted —
   as in Samsung Notes.
 - **Straighten lines** is a switch beside the paper previews: with it on, the

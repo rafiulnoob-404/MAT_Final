@@ -37,7 +37,7 @@
   const PAPERS = ['plain', 'grid', 'ruled', 'dots', 'graph'];
 
   let open = false;
-  let color = '#602031';
+  let color = '#111827';
   let size = 4;
   // Pen styles, as on a Galaxy Note: three solids plus a dashed and a dotted nib.
   // The solid ones carry their own width; the patterned ones reuse the last one.

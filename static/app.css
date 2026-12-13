@@ -293,7 +293,7 @@ input[type=text],input[type=password]{width:100%;border:0;background:var(--bg);c
 .pad-sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--c)}
 .pad-sw:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
 .pad-custom{position:relative;display:inline-flex;width:21px;height:21px;margin:0;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;
- background:conic-gradient(#602031,#1e4277,#1e6249,#86561b,#892931,#602031);box-shadow:0 1px 3px rgba(0,0,0,.22)}
+ background:conic-gradient(#E11D48,#F97316,#EAB308,#16A34A,#0EA5E9,#7C3AED,#E11D48);box-shadow:0 1px 3px rgba(0,0,0,.22)}
 .pad-custom::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg);pointer-events:none}
 .pad-custom[data-on=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--tx)}
 .pad-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}

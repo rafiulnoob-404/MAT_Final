@@ -75,3 +75,24 @@
 - **Call over**: নাম ধরে ডাকা।
 - **Call up**: স্মরণ করা (Recall)।
 - **Call out**: চিৎকার করা।
+
+### Card 165
+<!-- color: #ffd6e0 -->
+
+**নেগেটিভ বাক্যে রূপান্তর (Transformation into Negative)**
+
+- **মূল বাক্য:** He is too weak to walk.
+- **নেগেটিভ বাক্য:** He is so weak that he cannot walk.
+- **ব্যাখ্যা:** "Too weak to walk" রূপান্তর হয়ে "so weak that he cannot walk" হবে। Present tense হওয়ায় "cannot" বসেছে।
+
+### Card 167
+<!-- color: #d6e8ff -->
+
+We must take decisions based on ____. — information
+
+Information একটি Uncountable Noun। তাই এর Plural form ‘informations’ হয় না। সঠিক উত্তর হবে শুধু "information"।
+
+### Card 168
+<!-- color: #ead9ff -->
+
+"She takes after her mother" অর্থ সে তার মায়ের মতো দেখতে হওয়া বা সদৃশ হওয়া (Resemble)।

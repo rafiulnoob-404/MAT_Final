@@ -777,6 +777,8 @@ D
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 30
@@ -934,6 +936,8 @@ B
 [আজমল স্যার-২০২৬, পৃ-৪৩৩; উন্মেষ মেডিট্রিক্স, পৃ-২৮২]
 
 ## status
+
+correct
 
 ## category
 
@@ -1098,6 +1102,8 @@ A
 [আজমল স্যার-২০২৬, পৃ-২৮৩; উন্মেষ মেডিট্রিক্স, পৃ-১৭৬]
 
 ## status
+
+correct
 
 ## category
 
@@ -1309,6 +1315,8 @@ C
 "Alternative to" = বিকল্প। যেমন: There is no alternative to hard work.
 
 ## status
+
+correct
 
 ## category
 
@@ -1935,6 +1943,8 @@ A
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 74
@@ -2393,6 +2403,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 91
@@ -2444,6 +2456,8 @@ D
 [আজমল স্যার-২০২৬, পৃ-৫২৬; উন্মেষ মেডিট্রিক্স, পৃ-৩৩১]
 
 ## status
+
+correct
 
 ## category
 

@@ -920,6 +920,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 37
@@ -1075,6 +1077,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 43
@@ -1152,6 +1156,8 @@ $∴$ আপেক্ষিক আর্দ্রতা কম তাই, বা
 [ইসহাক স্যার-২০২৬, পৃ-৯৩৭; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৫৬]
 
 ## status
+
+correct
 
 ## category
 
@@ -1466,6 +1472,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 58
@@ -1778,6 +1786,8 @@ C
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 70
@@ -1885,6 +1895,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-৮০৫, ৮০৬; উন্মেষ মেডিট্রিক্স, পৃ-১৩২]
 
 ## status
+
+correct
 
 ## category
 

@@ -139,3 +139,15 @@ MCQ-তে `verb+ing` দেখে সেটি **Gerund (Noun)** নাকি *
 > **সতর্কতা (কনফিউশন ক্লিয়ার):**
 > * *He is **gardening**.* ➡️ এখানে সে কাজটি **করছে** (চলমান ক্রিয়া) = **Present Participle**।
 > * *My hobby is **gardening**.* ➡️ এখানে কাজটির **নাম** বোঝাচ্ছে = **Gerund**।
+
+### Card 207
+<!-- color: #fff3a3 -->
+
+Choose the correct sentence- — Let you and him be witnesses.
+
+### Card 209
+<!-- color: #d4f5dd -->
+
+The correct synonym of the word “bounty” - — generosity
+
+RD(II)-89; Bounty = generosity — উদারতা; familiar — পরিচিত, strange — অদ্ভুত।

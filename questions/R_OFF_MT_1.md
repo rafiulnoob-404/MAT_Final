@@ -20,7 +20,11 @@ Is-763; (9.7-স্থির তরঙ্গ); স্থির তরঙ্গ�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 2
 
@@ -139,6 +143,8 @@ C
 Is-452; (5.6.1-গতিশক্তির রাশিমালা প্রতিপাদন, সার-সংক্ষেপ); $E_k = \frac{p^2}{2m} \implies p = \sqrt{2mE_k} \implies p \propto \sqrt{m}$ $ \frac{p_1}{p_2} = \sqrt{\frac{m_1}{m_2}} = \sqrt\frac{9}{4} = 3 : 2$
 
 ## status
+
+incorrect
 
 ## category
 
@@ -357,6 +363,8 @@ D
 RD(I)-100; Grand এর noun form grandeur
 
 ## status
+
+incorrect
 
 ## category
 
@@ -621,6 +629,8 @@ C
 RD(I)-119; Verb কে কী/কে/কাকে দ্বারা প্রশ্ন করে যে clause উত্তর হিসেবে পাওয়া যায় সেটি noun clause.
 
 ## status
+
+correct
 
 ## category
 
@@ -982,6 +992,8 @@ Tp-749; (10.5-p-টাইপ ও n-টাইপ অর্ধপরিবাহ�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 42
@@ -1298,7 +1310,11 @@ Alim-395; (টিস্যু কালচার প্রযুক্তির 
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 55
 
@@ -1345,6 +1361,8 @@ A
 Az-124; (Lobeo rohita-র বাহ্যিক গঠন); জোড় পাখনা → বক্ষ পাখনা, শ্রোণি পাখনা; বিজোড় পাখনা → পৃষ্ঠ পাখনা, পায়ু পাখনা ও পুচ্ছ পাখনা।
 
 ## status
+
+correct
 
 ## category
 
@@ -1466,6 +1484,8 @@ Ha-229; (টেরিডোফাইটা); Pteris এর পাতাকে �
 
 ## status
 
+correct
+
 ## category
 
 ### Q 62
@@ -1489,6 +1509,8 @@ C
 Hz-312; (3.3-ইলেকট্রন আসক্তি); গ্রুপ 16 এর মৌলসমূহের ইলেকট্রন আসক্তির ক্রম: S>Se>Te>Po>O।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1827,6 +1849,8 @@ A
 Hz-297; (2.11.7-অ্যালডিহাইড ও কিটোন); অ্যালডিহাইড ও কিটোন পার্থক্যকরণে টলেন বিকারক ব্যবহৃত হয়; টলেন বিকারকের মূল উপাদান হলো [Ag(NH$_{3}$)$_{2}$]OH।
 
 ## status
+
+correct
 
 ## category
 
@@ -2242,6 +2266,8 @@ RD(I)-200; Who দ্বারা interrogative sentence শুরু হলে 
 
 ## status
 
+correct
+
 ## category
 
 ### Q 94
@@ -2315,6 +2341,8 @@ A
 Hz-701; (5.8- বায়ু-দূষণ নিয়ন্ত্রণের কৌশল); ETP বা Effluent treatment plant তরল দূষক বিশোধনের পদ্ধতি।
 
 ## status
+
+correct
 
 ## category
 

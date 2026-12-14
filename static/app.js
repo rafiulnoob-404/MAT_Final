@@ -248,7 +248,6 @@ function practiceFile(file,number=null,status='all'){
  if(!IDX.some(q=>q.f===file&&wanted(q))){toast('No questions match this practice mode in the file.');return}
  if(!practiceScope)previousFilters={filter:{...F,sb:new Set(F.sb)},status:sv};
  practiceScope={file,number,status};
- localStorage.lastFile=file;
  // A direct practice action ignores the filters from the Questions tab.
  F={co:'all',mo:'all',ph:'all',sb:new Set()};sv=status;
  updatePracticeScope();fUI();stc();tab('questions');build();
@@ -790,12 +789,6 @@ function filesUI(){
  const shown=list.reduce((n,e)=>n+e.k.t,0);
  $('#f-cnt').textContent=q?`${list.length} matching file${list.length===1?'':'s'} · ${shown} questions`
   :`${list.length} of ${all.length} files · ${shown} questions`;
- const candidates=all.filter(e=>e.u>0);
- let pick=candidates.find(e=>e.f===localStorage.lastFile)||[...candidates].sort((a,b)=>b.u-a.u||cName(a,b))[0];
- const cont=$('#f-cont');
- const showCont=pick&&!q&&FST==='all';
- cont.innerHTML=showCont?`<div class="card cont-card"><div class="cont-info"><span class="mut">Continue where you left off</span><b>${esc(pick.label)}</b><span class="mut">${pick.u} of ${pick.k.t} questions still unattempted</span></div><button type="button" class="btn p" id="cont-go">Practice unattempted</button></div>`:'';
- if(showCont)$('#cont-go').onclick=()=>practiceFile(pick.f,null,'new');
  $('#fl').innerHTML=list.length?`<div class="file-list">`+list.map(e=>{
   const k=e.k,bits=[`${k.t} question${k.t===1?'':'s'}`,`${k.a} done`];
   if(e.u)bits.push(`${e.u} new`);
@@ -861,7 +854,6 @@ function fileCard(q){
 }
 async function openFile(name){
  const items=IDX.filter(q=>q.f===name),s=stats(items),u=Math.max(0,s.t-s.a);let offset=0;
- localStorage.lastFile=name;
  $('#files-list').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
  $('#fv').innerHTML=`<div class="file-head"><button class="btn" id="fb">← Files</button>
   <div class="file-info"><h3>${esc(fileLabel(name))}</h3>

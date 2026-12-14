@@ -983,6 +983,8 @@ PANs এর উপাদান → $NO,\ NO_2,\ O_3$, হাইড্রোক�
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 40

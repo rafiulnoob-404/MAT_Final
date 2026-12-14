@@ -324,10 +324,8 @@ HZ-683; (5.5.2- কাচ বা গ্লাস উৎপাদনের মূ
 ### Card 203
 <!-- color: #ffd6e0 -->
 
-**শুষ্ককারক এবং নিরুদক পদার্থ (Drying and Dehydrating Agents)**
-
-- **কঠিন শুষ্ককারক (Solid Drying Agent):** অনার্দ্র $\text{CaCl}_2$, সিলিকা জেল ($\text{SiO}_2$), $\text{MgSO}_4$, $\text{KCl}$ এবং সাদা দানাদার $\text{P}_2\text{O}_5$।
-- **তরল শুষ্ককারক (Liquid Drying Agent):** গাঢ় $\text{H}_2\text{SO}_4$।
-- **কঠিন নিরুদক পদার্থ (Solid Dehydrating Agent):** অ্যালুমিনা ($\text{Al}_2\text{O}_3$) এবং অনার্দ্র $\text{KHSO}_4$।
-- **তরল নিরুদক পদার্থ (Liquid Dehydrating Agent):** গাঢ় $\text{H}_2\text{SO}_4$ এবং গাঢ় $\text{H}_3\text{PO}_4$।
-- **উভয় হিসেবে কাজ করে এমন পদার্থ:** <mark>গাঢ় $\text{H}_2\text{SO}_4$ এবং $\text{P}_2\text{O}_5$</mark> একই সাথে শুষ্ককারক ও নিরুদক উভয় হিসেবেই কাজ করতে পারে।
+- **কঠিন <mark>শুষ্ককারক </mark>:** অনার্দ্র $\text{CaCl}_2$, সিলিকা জেল ($\text{SiO}_2$), $\text{MgSO}_4$, $\text{KCl}$ এবং সাদা দানাদার $\text{P}_2\text{O}_5$।
+- **তরল <mark>শুষ্ককারক </mark>:** গাঢ় $\text{H}_2\text{SO}_4$।
+- **কঠিন <mark>নিরুদক </mark>পদার্থ :** অ্যালুমিনা ($\text{Al}_2\text{O}_3$) এবং অনার্দ্র $\text{KHSO}_4$।
+- **তরল <mark>নিরুদক </mark>পদার্থ :** গাঢ় $\text{H}_2\text{SO}_4$ এবং গাঢ় $\text{H}_3\text{PO}_4$।
+- **<mark>উভয় </mark>হিসেবে কাজ করে এমন পদার্থ :** <mark>গাঢ় $\text{H}_2\text{SO}_4$ এবং $\text{P}_2\text{O}_5$</mark> একই সাথে শুষ্ককারক ও নিরুদক উভয় হিসেবেই কাজ করতে পারে।

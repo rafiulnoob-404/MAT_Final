@@ -73,6 +73,8 @@ B
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 4
@@ -121,6 +123,8 @@ C
 [হাসান স্যার-২০২৬, পৃ-১৩৬; মেডিকেল ফাইনাল টাচ, পৃ-০৯]
 
 ## status
+
+correct
 
 ## category
 
@@ -245,6 +249,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 11
@@ -268,6 +274,8 @@ A
 [হাসান স্যার-২০২৬, পৃ-৪০৪; মেডিকেল ফাইনাল টাচ, পৃ-৩৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -669,6 +677,8 @@ B
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 28
@@ -847,6 +857,8 @@ A
 [কবীর স্যার-২০২৬, পৃ-৮৩; মেডিকেল ফাইনাল টাচ, পৃ-১০৯]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1299,6 +1311,8 @@ B
 [হাজারী স্যার-২০২৬, পৃ-৬১৯; মেডিকেল ফাইনাল টাচ, পৃ-১৫৮]
 
 ## status
+
+correct
 
 ## category
 
@@ -1883,6 +1897,8 @@ Verb-কে কোথায় (where) দ্বারা প্রশ্ন ক
 
 ## status
 
+correct
+
 ## category
 
 ### Q 76
@@ -2189,6 +2205,8 @@ C
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 88
@@ -2293,6 +2311,8 @@ B
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 92
@@ -2369,6 +2389,8 @@ A
 [মেডিকেল ফাইনাল টাচ, পৃ-৩৫৭]
 
 ## status
+
+correct
 
 ## category
 

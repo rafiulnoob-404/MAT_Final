@@ -22,6 +22,8 @@ D
 
 correct
 
+## category
+
 ### Q 2
 
 অ্যালকাইন-1 শনাক্তকরণে ব্যবহৃত বিকারক কোনটি?
@@ -44,7 +46,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -70,6 +72,8 @@ A
 
 incorrect
 
+## category
+
 ### Q 4
 
 1.008 g হাইড্রোজেনে কয়টি পরমাণু থাকে?
@@ -94,6 +98,8 @@ A
 
 correct
 
+## category
+
 ### Q 5
 
 কোনটিকে "Milk of Lime" বলে?
@@ -116,7 +122,7 @@ $CaO$ → Quicklime; $Ca(OH)_2$ এর জলীয় ঘোলা দ্রব
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -142,6 +148,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 7
 
 অ্যাসিটোন তৈরিতে কোন অ্যালকিনটির ওজনীকরণ করতে হবে?
@@ -165,6 +173,8 @@ C
 ## status
 
 incorrect
+
+## category
 
 ### Q 8
 
@@ -190,6 +200,8 @@ C
 
 correct
 
+## category
+
 ### Q 9
 
 0.1 M NaOH প্রস্তুত করতে 5000 mL পানিতে কত গ্রাম বিশুদ্ধ NaOH দ্রবীভূত করতে হবে?
@@ -212,7 +224,7 @@ $W = SMV = 0.1 \times 40 \times \frac{5000}{1000} = 20\ g$
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -236,7 +248,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -260,7 +272,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -303,6 +315,8 @@ A
 
 incorrect
 
+## category
+
 ### Q 13
 
 $C_4H_{10}O$ এর সমাণু কতটি?
@@ -325,7 +339,7 @@ $C_4H_{10}O$ এর মোট সমাণু ৭টি (৪টি অ্যা�
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -349,7 +363,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -377,7 +391,7 @@ $CH_4$ এর মোল সংখ্যা $= \frac{x}{16}$; $H_2$ এর মো
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -403,6 +417,8 @@ D
 
 correct
 
+## category
+
 ### Q 17
 
 কোনো তড়িৎ বিশ্লেষ্যের পরিবাহিতা ও আপেক্ষিক পরিবাহিতা কোন বিষয়ের উপর নির্ভর করে না?
@@ -425,7 +441,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -451,6 +467,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 19
 
 নিচের কোন এসিডটির $K_a$ এর মান সবচেয়ে বেশি?
@@ -473,7 +491,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -497,7 +515,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -521,7 +539,7 @@ $E^0_{cell} = E^0_{Zn/Zn^{2+}} + E^0_{Ag^+/Ag} = (+0.76 + 0.769)V = +1.529V$
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -547,6 +565,8 @@ B
 
 correct
 
+## category
+
 ### Q 23
 
 লোহাকে মরিচা পড়া থেকে রক্ষার জন্য কোন ধাতুর প্রলেপ দেয়া হয়?
@@ -569,7 +589,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -593,7 +613,7 @@ $Cr^{3+}$ এর চেয়ে $Cr^{6+}$ যৌগের বিষক্রি
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -617,7 +637,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -643,6 +663,8 @@ C
 
 correct
 
+## category
+
 ### Q 27
 
 কোন গ্যাসটির 'a' এর মান সর্বোচ্চ?
@@ -665,7 +687,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -689,7 +711,9 @@ A
 
 ## status
 
+skipped
 
+## category
 
 ### Q 29
 
@@ -713,7 +737,7 @@ $H_2$ ও $He$ উভয়ের ক্ষেত্রেই $Z > 1$; কিন
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -739,6 +763,8 @@ A
 
 correct
 
+## category
+
 ### Q 31
 
 নিচের কোনটি Antipyretic ও Painkiller হিসেবে ব্যবহৃত হয়?
@@ -761,7 +787,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -785,7 +811,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -811,6 +837,8 @@ $W = \frac{SMV}{1000} = \frac{0.01 \times 90 \times 250}{1000} = 0.225g$
 
 incorrect
 
+## category
+
 ### Q 34
 
 $LiAlH_4$ যৌগে হাইড্রোজেনের জারণ মান কত?
@@ -833,7 +861,7 @@ $(+1) + (+3) + S \times 4 = 0 \Rightarrow 4S = -4 \Rightarrow S = -1$
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -857,7 +885,7 @@ $CH_3CO-$ মূলকযুক্ত কার্বনিল যৌগ অথ�
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -881,7 +909,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -905,7 +933,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -931,6 +959,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 39
 
 $PANs$ নামে মিশ্র বায়ু দূষক এর উপাদান নয় কোনটি?
@@ -953,7 +983,7 @@ PANs এর উপাদান → $NO,\ NO_2,\ O_3$, হাইড্রোক�
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -977,7 +1007,9 @@ C
 
 ## status
 
+incorrect
 
+## category
 
 ### Q 41
 
@@ -1001,7 +1033,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1025,7 +1057,7 @@ $w = \frac{MIt}{nF} = \frac{108 \times 6 \times 2400}{1 \times 96500} = 16.1\ g$
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1049,7 +1081,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1073,7 +1105,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1097,7 +1129,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1121,7 +1153,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1145,7 +1177,7 @@ $S_N2$ তে জ্যামিতিক কাঠামো বিপরীত 
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1177,7 +1209,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1201,7 +1233,9 @@ B
 
 ## status
 
+skipped
 
+## category
 
 ### Q 50
 
@@ -1225,7 +1259,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1251,6 +1285,8 @@ C
 
 correct
 
+## category
+
 ### Q 52
 
 ফ্রি-রেডিকেলের ক্ষেত্রে নিচের কোনটি সত্য নয়?
@@ -1274,6 +1310,8 @@ C
 ## status
 
 correct
+
+## category
 
 ### Q 53
 
@@ -1299,6 +1337,8 @@ A
 
 correct
 
+## category
+
 ### Q 54
 
 ক্রিসল রেড ক্ষারীয় মাধ্যমে কোন বর্ণ ধারণ করে?
@@ -1322,6 +1362,8 @@ A
 ## status
 
 incorrect
+
+## category
 
 ### Q 55
 
@@ -1358,7 +1400,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1384,6 +1426,8 @@ C
 
 correct
 
+## category
+
 ### Q 57
 
 নির্দেশক কী?
@@ -1406,7 +1450,9 @@ D
 
 ## status
 
+correct
 
+## category
 
 ### Q 58
 
@@ -1432,6 +1478,8 @@ B
 
 correct
 
+## category
+
 ### Q 59
 
 আলকাতরার আংশিক পাতনে প্রাপ্ত পিচ অংশে নিচের কোনটি থাকে?
@@ -1454,7 +1502,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1492,6 +1540,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 61
 
 CFC ওজোনস্তর ধ্বংস করে কীভাবে?
@@ -1515,6 +1565,8 @@ UV রশ্মিতে CFC থেকে Cl ফ্রি র‍্যাডি�
 ## status
 
 incorrect
+
+## category
 
 ### Q 62
 
@@ -1540,6 +1592,8 @@ $CH_3-CH_2-OH \xrightarrow{PCl_5} CH_3-CH_2-Cl \xrightarrow[dry\ ether]{Na} CH_3
 
 incorrect
 
+## category
+
 ### Q 63
 
 $8.0\ g\ He$ গ্যাসের জন্য আদর্শ গ্যাস সমীকরণ কোনটি?
@@ -1562,7 +1616,7 @@ $4g\ He = 1\ mol$; $8g\ He = 2\ mol$; $\therefore PV = nRT = 2RT$
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1586,7 +1640,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1610,7 +1664,7 @@ $1\ atm = 760\ torr$।
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1634,7 +1688,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1660,6 +1714,8 @@ BTU = British Thermal Unit।
 
 incorrect
 
+## category
+
 ### Q 68
 
 একটি পাত্রে 10 mL 2.5% NaOH আছে, ঘনমাত্রা ppm এককে কত?
@@ -1684,6 +1740,8 @@ $ppm(w/v) = \frac{\text{দ্রবের ভর (g)} \times 10^6}{\text{দ্
 
 correct
 
+## category
+
 ### Q 69
 
 গলিত কার্বোনেট ফুয়েল সেল এ ইলেকট্রোলাইট হিসেবে ব্যবহৃত হয়-
@@ -1706,7 +1764,7 @@ MCFC তে বিজারক হিসেবে $H_2$ এবং জারক �
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1731,6 +1789,8 @@ D
 ## status
 
 correct
+
+## category
 
 ### Q 71
 
@@ -1772,6 +1832,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 72
 
 $17^oC$ তাপমাত্রায় এক মোল $N_2$ এর গতিশক্তি কত?
@@ -1795,6 +1857,8 @@ $E_k = \frac{3}{2}RT = \frac{3}{2} \times 8.314 \times (273+17) = 3616.59\ J$
 ## status
 
 correct
+
+## category
 
 ### Q 73
 
@@ -1820,6 +1884,8 @@ C
 
 correct
 
+## category
+
 ### Q 74
 
 নিচের কোনটি ওয়াটার গ্যাসের সংকেত?
@@ -1842,7 +1908,7 @@ $C(s) + H_2O(steam) \xrightarrow{1400^\circ C} [CO(g) + H_2(g)]$
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1866,7 +1932,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1890,7 +1956,7 @@ CTC = Carbon Tetrachloride Chemical। লিভার ও কিডনিতে
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1914,7 +1980,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1940,6 +2006,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 79
 
 নিম্নের কোনটি জারণ-বিজারণ বিক্রিয়া নয়?
@@ -1962,7 +2030,7 @@ $HCl + NaOH \rightarrow NaCl + H_2O$ প্রশমন বিক্রিয়
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1986,7 +2054,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2010,7 +2078,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2034,7 +2102,7 @@ BOD এর মান 10 mg এর বেশি হলে পানিতে দ�
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2058,7 +2126,7 @@ $C_2H_5OH + CH_3COOH \rightarrow CH_3COOC_2H_5 + H_2O$
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2084,6 +2152,8 @@ $S$ এর জারণ সংখ্যা $-2 \rightarrow 0$ (জারিত);
 
 correct
 
+## category
+
 ### Q 85
 
 16 g He গ্যাসের জন্য সঠিক ভ্যানডার ওয়ালস সমীকরণ কোনটি?
@@ -2106,7 +2176,7 @@ $4g\ He = 1\ mol$; $16g\ He = 4\ mol$। $\left(P + \frac{n^2a}{V^2}\right)(V - 
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2130,7 +2200,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2154,7 +2224,7 @@ $C_6H_{12}O_6 + 6O_2 \rightarrow 6CO_2 + 6H_2O$; $\therefore$ 1 mol $C_6H_{12}O_
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2178,7 +2248,7 @@ $\frac{c_1}{c_2} = \sqrt{\frac{M_2}{M_1}} = \sqrt{\frac{32}{2}} = 4$
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2202,7 +2272,7 @@ $CH_2=CH_2 + [O] + H_2O \xrightarrow[KOH]{KMnO_4} CH_2OH-CH_2OH$; $CH \equiv CH 
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2226,7 +2296,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2250,7 +2320,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2274,7 +2344,7 @@ $2^\circ$ অ্যালকোহলের জারণে কিটোন ত�
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2298,7 +2368,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2322,7 +2392,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2346,7 +2416,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2370,7 +2440,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2396,6 +2466,8 @@ $-CH_3$ গ্রুপটি হাইপারকনজুগেশনের (
 
 incorrect
 
+## category
+
 ### Q 98
 
 বেনজালডিহাইডের সাথে কোন যৌগটির বিক্রিয়ায় সিফ ক্ষারক উৎপন্ন হয়?
@@ -2418,7 +2490,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2442,7 +2514,7 @@ $\frac{V_1}{T_1} = \frac{V_2}{T_2} \Rightarrow T_2 = \frac{2V \times 273}{V} = 5
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2466,4 +2538,5 @@ D
 
 ## status
 
+## category
 

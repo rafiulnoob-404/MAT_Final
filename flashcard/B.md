@@ -554,3 +554,12 @@ P. malariae $\rightarrow$ কোয়ার্টান: "ম্যালের
 <!-- color: #fff3a3 -->
 
 পোষক ব্যাকটেরিয়াকে আক্রমণ করার পর পূর্ণাঙ্গ অপত্য ভাইরাস সৃষ্টি হওয়া পর্যন্ত সময়কালকে কী বলে? — ইকলিপস কাল
+
+### Card 206
+<!-- color: #ead9ff -->
+
+**শৈবাল বৈচিত্র**
+
+- **<mark>সোনালি হলুদ</mark> শৈবাল (Golden-yellow algae):** <mark>Diatom</mark> (ডায়াটম)
+- **সবুজ শৈবাল (Green algae):** Spirogyra (স্পাইরোগাইরা), Volvox (ভলভক্স)
+- **লোহিত শৈবাল (Red algae):** <mark>Polysiphonia</mark> (পলিসাইফোনিয়া)

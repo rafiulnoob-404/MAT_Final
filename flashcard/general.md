@@ -278,3 +278,20 @@ Az-269; (বৃক্কের সূক্ষ্ম গঠন - নেফ্র
 - **প্রডিউসার গ্যাস (Producer Gas):** লোহিত তপ্ত কোক ও বায়ুর অক্সিজেনের বিক্রিয়ায় প্রস্তুত $\text{CO}$ ও $\text{N}_2$ (প্রায় $2:1$ অনুপাত) মিশ্রণ
 - **সংশ্লেষ গ্যাস (Synthesis Gas):** মিথেন ও স্টিমের বিক্রিয়ায় তৈরি ১ মোল $\text{CO}$ ও ৩ মোল $\text{H}_2$ এর মিশ্রণ ($\text{CO} + 3\text{H}_2$)
 - **কোল গ্যাস (Coal Gas):** কয়লার অন্তর্ধূম পাতনে প্রাপ্ত $\text{CH}_4, \text{H}_2, \text{CO}$ ইত্যাদির মিশ্রণ
+
+### Card 207
+<!-- color: #fff3a3 -->
+
+Choose the correct sentence- — Let you and him be witnesses.
+
+### Card 208
+<!-- color: #ffd6e0 -->
+
+পৃথিবীর কৌণিক বেগের মান কত? — $7.269 \times 10^{-5}~rad~s^{-1}$
+
+### Card 209
+<!-- color: #d4f5dd -->
+
+The correct synonym of the word “bounty” - — generosity
+
+RD(II)-89; Bounty = generosity — উদারতা; familiar — পরিচিত, strange — অদ্ভুত।

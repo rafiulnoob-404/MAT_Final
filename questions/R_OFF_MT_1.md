@@ -1198,6 +1198,8 @@ Hz-249; (2.11-অ্যালডিহাইড প্রস্তুতি ও 
 
 ## status
 
+correct
+
 ## category
 
 ### Q 51
@@ -1680,6 +1682,8 @@ Is-735; (8.13-ফটো তড়িৎ ক্রিয়া); সোডিয�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 71
@@ -2044,6 +2048,8 @@ Alim-217; (শৈবাল বৈচিত্র); সোনালি হলু�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 86
@@ -2259,6 +2265,8 @@ A
 RD(II)-185; Look before you leap অর্থ ভাবিয়া করিও কাজ, যা দ্বারা সাবধান হওয়া বোঝায়।
 
 ## status
+
+correct
 
 ## category
 

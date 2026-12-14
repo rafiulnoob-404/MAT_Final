@@ -101,3 +101,41 @@ Information একটি Uncountable Noun। তাই এর Plural form ‘inf
 <!-- color: #d4f5dd -->
 
 RD(II)-23;Foreigner, Fulfillment, Fascination
+
+### Card 197
+<!-- color: #d4f5dd -->
+
+MCQ-তে `verb+ing` দেখে সেটি **Gerund (Noun)** নাকি **Present Participle (Adjective)**—তা ১ সেকেন্ডে চেনার জন্য নিচের **৩টি শর্টকাট ট্রিক** ব্যবহার করবে।
+
+বাক্যের ওই `verb+ing` অংশটুকুর জায়গায় মনে মনে **"It" (ইহা)** বা **"This" (এটি)** বসিয়ে দেখো।
+
+* যদি বাক্যটির অর্থ ঠিক থাকে, তবে সেটি অবশ্যই **Gerund (Noun)**।
+* যদি অর্থ মিলে না যায় বা অদ্ভুত শোনায়, তবে সেটি **Participle**।
+
+**উদাহরণ:**
+
+* *I enjoy **swimming**.* ➡️ *"I enjoy **It**."* (অর্থ ঠিক আছে ✅ = **Gerund**)
+* *I saw a **flying** bird.* ➡️ *"I saw a **It** bird."* (অর্থ মিলছে না ❌ = **Participle**)
+
+---
+
+বাক্যের মূল Verb-কে **"কী" (What)** দিয়ে প্রশ্ন করো। উত্তর পেলে সেটি **Gerund**। আর **"কেমন" (How/What kind)** দিয়ে প্রশ্ন করলে উত্তর পেলে সেটি **Participle**।
+
+* ***Reading** books is a good habit.* (প্রশ্ন: **কী** ভালো অভ্যাস? উত্তর: বই পড়া ➡️ **Gerund**)
+* *A **barking** dog seldom bites.* (প্রশ্ন: **কেমন** কুকুর? উত্তর: ঘেউ ঘেউ করা কুকুর ➡️ **Participle**)
+
+---
+
+নিচের ৫টি পজিশনে কোনো ব্যতিক্রম ছাড়াই `verb+ing` বসলে চোখ বন্ধ করে **Gerund** দাগিয়ে দেবে:
+
+| পজিশন (Position) | উদাহরণ (Example) | ব্যাখ্যা |
+| --- | --- | --- |
+| **১. Verb-এর Subject হিসেবে** | ***Walking** is good for health.* | বাক্যের শুরুতে বসে কাজটির নাম বোঝাচ্ছে। |
+| **২. Transitive Verb-এর Object হিসেবে** | *He stopped **smoking**.* | `enjoy, stop, avoid, finish, mind` ইত্যাদি Verb-এর ঠিক পরে। |
+| **৩. Preposition-এর পরে** | *He is fond of **playing** cricket.* | `in, on, of, for, by, without` ইত্যাদির পর সবসময় Gerund বসে। *(ব্যতিক্রম: `to` এর পর সাধারণত V1 বসে, তবে `with a view to, look forward to, addicted to` থাকলে Gerund হয়)*। |
+| **৪. Possessive-এর পরে** | *I don't like **his coming** here.* | `my, his, her, your, our, their` বা `Rahim's`-এর পর বসলে। |
+| **৫. 'Be' Verb-এর Complement হিসেবে** | *My hobby is **gardening**.* | এখানে `hobby = gardening` (একই জিনিস বোঝাচ্ছে, চলমান কাজ নয়)। |
+
+> **সতর্কতা (কনফিউশন ক্লিয়ার):**
+> * *He is **gardening**.* ➡️ এখানে সে কাজটি **করছে** (চলমান ক্রিয়া) = **Present Participle**।
+> * *My hobby is **gardening**.* ➡️ এখানে কাজটির **নাম** বোঝাচ্ছে = **Gerund**।

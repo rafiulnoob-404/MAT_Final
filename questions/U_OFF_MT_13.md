@@ -417,6 +417,8 @@ Concise শব্দের অর্থ হলো সংক্ষিপ্ত �
 
 ## status
 
+correct
+
 ## category
 
 ### Q 18

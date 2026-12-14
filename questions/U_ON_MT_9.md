@@ -21,7 +21,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +71,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -98,6 +98,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 5
 
 লাইকেনের অঙ্গজ জনন পদ্ধতি কোনটি?
@@ -121,7 +123,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -146,7 +148,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -171,7 +173,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -196,7 +198,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -220,7 +222,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -244,7 +246,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -269,7 +271,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -294,7 +296,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -319,7 +321,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -344,7 +346,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -369,7 +371,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -394,7 +396,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -419,7 +421,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -444,7 +446,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -475,7 +477,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -500,7 +502,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -525,7 +527,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -550,7 +552,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -575,7 +577,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -600,7 +602,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -624,7 +626,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -649,7 +651,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -673,7 +675,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -697,7 +699,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -722,7 +724,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -748,6 +750,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 31
 
 ফিজিওথেরাপিতে ব্যবহৃত হয় কোনটি?
@@ -771,7 +775,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -797,7 +801,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -822,7 +826,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -847,7 +851,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -872,7 +876,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -896,7 +900,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -921,7 +925,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -946,7 +950,7 @@ $F{e}^{3+}+3N{H}_{4}CNS\rightarrow 3N{H}_{4}^{+}\ +Fe{\left(CNS\right)}_{3}$ (�
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -970,7 +974,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -995,7 +999,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1020,7 +1024,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1044,7 +1048,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1070,7 +1074,7 @@ ${S}_{1}{V}_{1}={S}_{2}{V}_{2}⇒2\times 2=1\times {V}_{2}⇒{V}_{2}=4\ L$
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1095,7 +1099,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1119,7 +1123,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1144,7 +1148,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1169,7 +1173,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1196,6 +1200,8 @@ D
 
 correct
 
+## category
+
 ### Q 49
 
 নিম্নের কোনটি বিষম চাক্রিক অ্যামিন?
@@ -1219,7 +1225,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1244,7 +1250,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1270,7 +1276,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1294,7 +1300,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1319,7 +1325,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1344,7 +1350,7 @@ $n=\frac{W}{M}=$ $\frac{0.44}{44}=0.01$ মোল
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1369,7 +1375,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1394,7 +1400,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1421,6 +1427,8 @@ A
 
 correct
 
+## category
+
 ### Q 58
 
 বলের ঘাতের সাথে কোন রাশিটির সাংখ্যিক মান সমান?
@@ -1443,7 +1451,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1468,7 +1476,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1493,7 +1501,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1518,7 +1526,9 @@ $v=fλ$ $⇒f=\frac{300}{2}=150\ Hz$
 
 ## status
 
+incorrect
 
+## category
 
 ### Q 62
 
@@ -1543,7 +1553,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1568,7 +1578,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1593,7 +1603,7 @@ $\frac{{C}_{s}}{{C}_{p}}=\frac{1}{{4}^{2}}=\frac{1}{16}$
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1620,6 +1630,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 66
 
 আলোর বিক্ষেপণ নিয়ে তরঙ্গদৈর্ঘ্য সম্পর্কিত সূত্র প্রবর্তন করেন কে?
@@ -1643,7 +1655,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1668,7 +1680,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1693,7 +1705,7 @@ $p=\frac{h}{λ}=\frac{6.63\times {10}^{-34}}{30\times {10}^{-9}}=2.2\times {10}^
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1718,7 +1730,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1743,7 +1755,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1767,7 +1779,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1791,7 +1803,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1815,7 +1827,7 @@ Replete-এর সাথে "-ion" যুক্ত হয়ে গঠিত স
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1839,7 +1851,7 @@ Or যুক্ত Compound sentence কে simple sentence এ রূপান�
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1865,6 +1877,8 @@ Everybody, Everyone, All ইত্যাদি যুক্ত assertive sentenc
 
 correct
 
+## category
+
 ### Q 76
 
 "He bit a boy". Make it passive.
@@ -1887,7 +1901,7 @@ Bit হলো Past form (V_{2})। Passive করার সময় Past be ver
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1911,7 +1925,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1935,7 +1949,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1961,6 +1975,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 80
 
 The synonym of 'belligerent' is-
@@ -1983,7 +1999,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2007,7 +2023,7 @@ Dilapidated (জরাজীর্ণ, ভগ্নদশা, ক্ষয়প
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2031,7 +2047,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2055,7 +2071,7 @@ Meticulous অর্থ প্রতিটি খুঁটিনাটি বি
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2075,11 +2091,9 @@ D
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2103,7 +2117,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2127,7 +2141,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2151,7 +2165,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2175,7 +2189,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2199,7 +2213,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2223,7 +2237,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2247,7 +2261,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2271,7 +2285,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2295,7 +2309,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2319,7 +2333,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2339,11 +2353,9 @@ A
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2363,11 +2375,9 @@ B
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2391,7 +2401,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2411,11 +2421,9 @@ D
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2435,11 +2443,9 @@ A
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2467,4 +2473,5 @@ B
 
 ## status
 
+## category
 

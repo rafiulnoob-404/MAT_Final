@@ -2126,6 +2126,8 @@ $C_2H_5OH + CH_3COOH \rightarrow CH_3COOC_2H_5 + H_2O$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 84

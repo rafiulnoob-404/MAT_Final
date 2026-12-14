@@ -1158,6 +1158,8 @@ RD; (II)-31; Repercussion প্রতিক্রিয়া ।
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 48
@@ -1278,6 +1280,8 @@ Az-157; (আমিষ পরিপাক); এন্টেরোকাইনে�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 53
@@ -1349,6 +1353,8 @@ C
 Hz-468; (3.9– জারণ-বিজারণ বিক্রিয়া); কঠিন বিজারক পদার্থ— অধিকাংশ ধাতু, কার্বন, ফেরাস লবণ ($\text{FeSO}_4, \text{FeCl}_2$), স্ট্যানাস ক্লোরাইড ($\text{SnCl}_2$), মারকিউরাস ক্লোরাইড ($\text{Hg}_2\text{Cl}_2$), অক্সালিক এসিড ($\text{H}_2\text{C}_2\text{O}_4 \cdot 2\text{H}_2\text{O}$), সোডিয়াম থায়োসালফেট ($\text{Na}_2\text{S}_2\text{O}_3 \cdot 5\text{H}_2\text{O}$)
 
 ## status
+
+correct
 
 ## category
 
@@ -2072,7 +2078,11 @@ RD; (I)-199; Sentence টি Let দিয়ে শুরু হলে Structur
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 86
 

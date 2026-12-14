@@ -274,3 +274,8 @@ Az-269; (বৃক্কের সূক্ষ্ম গঠন - নেফ্র
 
 - **পানি গ্যাস (Water gas):** $\text{CO(g)} + \text{H}_{2}\text{(g)}$
 - **সংশ্লেষ গ্যাস (Synthesis gas):** $\text{CO(g)} + 3\text{H}_{2}\text{(g)}$
+
+### Card 206
+<!-- color: #ead9ff -->
+
+Alim-217; (শৈবাল বৈচিত্র); সোনালি হলুদ শৈবাল → Diatom; সবুজ শৈবাল → Spirogyra, Volvox; লোহিত শৈবাল → Polysiphonia।

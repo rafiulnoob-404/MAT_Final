@@ -330,3 +330,4 @@ HZ-683; (5.5.2- কাচ বা গ্লাস উৎপাদনের মূ
 - **তরল শুষ্ককারক (Liquid Drying Agent):** গাঢ় $\text{H}_2\text{SO}_4$।
 - **কঠিন নিরুদক পদার্থ (Solid Dehydrating Agent):** অ্যালুমিনা ($\text{Al}_2\text{O}_3$) এবং অনার্দ্র $\text{KHSO}_4$।
 - **তরল নিরুদক পদার্থ (Liquid Dehydrating Agent):** গাঢ় $\text{H}_2\text{SO}_4$ এবং গাঢ় $\text{H}_3\text{PO}_4$।
+- **উভয় হিসেবে কাজ করে এমন পদার্থ:** <mark>গাঢ় $\text{H}_2\text{SO}_4$ এবং $\text{P}_2\text{O}_5$</mark> একই সাথে শুষ্ককারক ও নিরুদক উভয় হিসেবেই কাজ করতে পারে।

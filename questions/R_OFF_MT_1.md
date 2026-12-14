@@ -96,6 +96,8 @@ Is-215; (3.8-প্রক্ষেপণ গতি); প্রাসের প�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 5
@@ -273,6 +275,8 @@ D
 Ha-149; (ভাইরাসের প্রকারভেদ); DNA ভাইরাস → $T_{2}$, Variola, TIV, Adeno, Herpes simplex। RNA ভাইরাস → TMV, HIV, Dengue, Polio ইত্যাদি।
 
 ## status
+
+correct
 
 ## category
 
@@ -676,6 +680,8 @@ Is-874; (10.19.3-জলীয় বাষ্পের সাথে বায়ুর
 
 ## status
 
+correct
+
 ## category
 
 ### Q 28
@@ -827,6 +833,8 @@ D
 Ha-239; (নগ্নবীজী উদ্ভিদের বৈশিষ্ট্য); নগ্নবীজী উদ্ভিদের স্পোরোফাইট অসমরেণুপ্রসু, গর্ভাশয় নেই তাই ফল হয় না। দ্বি-নিষেক ঘটে না তাই শাঁস হ্যাপ্লয়েড।
 
 ## status
+
+correct
 
 ## category
 
@@ -1060,6 +1068,8 @@ Az-181; (স্থূলতা); স্থূলতার কারণে যে
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 43
@@ -1290,6 +1300,8 @@ Hz-3; (1.1-বায়ুমণ্ডলের গঠন ও উপাদান
 
 ## status
 
+correct
+
 ## category
 
 ### Q 52
@@ -1313,6 +1325,8 @@ C
 প্রবণতা ও মানবিক গুণাবলী-19; মহিলার বাবা পুরুষটির একমাত্র পুত্র অর্থাৎ পুরুষটি হলো মহিলার বাবার পিতা।
 
 ## status
+
+correct
 
 ## category
 
@@ -1804,6 +1818,8 @@ RD(I)-185; can not help + (v+ing); can not but + verb এর base form.
 
 ## status
 
+correct
+
 ## category
 
 ### Q 72
@@ -2290,6 +2306,8 @@ Is-89; (1.7-তাপগতিবিদ্যার দ্বিতীয় স
 
 ## status
 
+correct
+
 ## category
 
 ### Q 91
@@ -2313,6 +2331,8 @@ A
 RD(I)-76; এখানে right শব্দটি একটি adjective এবং but শব্দটি right শব্দকে modify করেছে তাই এটি adverb.
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2338,7 +2358,11 @@ RD-34; ২ মার্চ, ১৯৪৮ সালে শামসুল আল�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 93
 

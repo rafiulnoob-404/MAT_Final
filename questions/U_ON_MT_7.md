@@ -21,7 +21,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -70,7 +70,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -95,7 +95,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -120,7 +120,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -144,7 +144,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -169,7 +169,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -194,7 +194,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -219,7 +219,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -243,7 +243,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -268,7 +268,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -293,7 +293,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -318,7 +318,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -342,7 +342,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -367,7 +367,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -394,6 +394,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 17
 
 অলফ্যাক্টরি কোষ পাওয়া যায় নিচের কোনটির প্রাচীরে?
@@ -417,7 +419,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -442,7 +444,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -467,7 +469,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -492,7 +494,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -517,7 +519,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -541,7 +543,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -566,7 +568,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -591,7 +593,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -616,7 +618,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -640,7 +642,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -664,7 +666,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -689,7 +691,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -713,7 +715,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -738,7 +740,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -764,7 +766,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -789,7 +791,7 @@ $Al\left(13\right)\rightarrow 1{s}^{2}2{s}^{2}2{p}^{6}3{s}^{2}3{p}^{1}$
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -814,7 +816,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -839,7 +841,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -863,7 +865,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -888,7 +890,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -913,7 +915,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -940,7 +942,7 @@ $∵Be<Mg<Ca<Ba$ ;
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -967,7 +969,7 @@ $∴{S}_{2}=0.02\ M$
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -992,7 +994,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1017,7 +1019,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1043,7 +1045,7 @@ $∴{V}_{2}=\frac{{P}_{1}{V}_{1}}{{P}_{2}}=\frac{1atm\times 3.15L}{2.5atm}=1.26L
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1068,7 +1070,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1093,7 +1095,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1117,7 +1119,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1142,7 +1144,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1167,7 +1169,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1192,7 +1194,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1216,7 +1218,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1241,7 +1243,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1266,7 +1268,9 @@ C
 
 ## status
 
+correct
 
+## category
 
 ### Q 52
 
@@ -1290,7 +1294,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1315,7 +1319,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1340,7 +1344,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1365,7 +1369,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1390,7 +1394,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1415,7 +1419,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1440,7 +1444,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1465,7 +1469,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1490,7 +1494,7 @@ $P=\frac{F}{A}=\frac{2\ \times\ {10}^{4}}{0.01\ \times\ 1{0}^{-4}}=2\ \times\ {1
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1515,7 +1519,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1540,7 +1544,7 @@ $\frac{{P}_{1}{V}_{1}}{{T}_{1}}=\frac{{P}_{2}{V}_{2}}{{T}_{2}}⇒\frac{{P}_{1}{V
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1565,7 +1569,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1590,7 +1594,7 @@ $1\ kWh=1000\ W\times 3600\ s=1\ kW\times 3600\ s=3.6\times {10}^{3}\ kJ$
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1615,7 +1619,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1639,7 +1643,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1665,7 +1669,7 @@ $∴$ অর্ধপর্যায়কাল = $\frac{2}{2}=1\ s$
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1690,7 +1694,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1714,7 +1718,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1739,7 +1743,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1763,7 +1767,7 @@ Books একটি Plural Countable Noun এবং বাক্যটি হ্�
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1787,7 +1791,7 @@ Neither, Either, each ইত্যাদি Distributive Pronoun এর উদ�
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1811,7 +1815,7 @@ Bad (Positive) -Worse (Comparative) - Worst (Superlative)। বাক্যে 
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1835,7 +1839,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1859,7 +1863,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1883,7 +1887,7 @@ Present Progressive/Continuous Tense- Subject+ am/is/are+ V_{ing}।
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1907,7 +1911,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1931,7 +1935,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1955,7 +1959,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1979,7 +1983,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2003,7 +2007,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2027,7 +2031,7 @@ Make good অর্থ ক্ষতিপূরণ দেওয়া বা ক
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2053,6 +2057,8 @@ A
 
 correct
 
+## category
+
 ### Q 84
 
 Choose the correct sentence:
@@ -2075,7 +2081,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2099,7 +2105,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2123,7 +2129,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2147,7 +2153,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2173,6 +2179,8 @@ D
 
 correct
 
+## category
+
 ### Q 89
 
 জুলাই গণঅভ্যুত্থানে চট্টগ্রামে শহিদ হন-
@@ -2195,7 +2203,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2221,6 +2229,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 91
 
 বাংলাদেশে সর্বশেষ গণভোট অনুষ্ঠিত হয় কোন সালে?
@@ -2243,7 +2253,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2267,7 +2277,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2291,7 +2301,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2315,7 +2325,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2339,7 +2349,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2363,7 +2373,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2387,7 +2397,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2407,11 +2417,9 @@ C
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2436,7 +2444,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2456,8 +2464,7 @@ B
 
 ## explanation
 
-
-
 ## status
 
+## category
 

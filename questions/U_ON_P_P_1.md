@@ -211,6 +211,8 @@ $⇒{A}^{2}={B}^{2}⇒A=B.$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 9

@@ -21,6 +21,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 2
@@ -1952,6 +1954,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-৮১৯; উন্মেষ মেডিট্রিক্স, পৃ-১৩৫]
 
 ## status
+
+incorrect
 
 ## category
 

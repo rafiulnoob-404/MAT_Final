@@ -540,7 +540,7 @@ RD; (II)-১৯৬; সকালে সূর্য পূর্ব দিকে
 
 ## status
 
-incorrect
+correct
 
 ## category
 

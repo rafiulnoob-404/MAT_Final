@@ -1772,6 +1772,8 @@ Ha-387; (রিকম্বিনেন্ট DNA প্রযুক্তির
 
 ## status
 
+correct
+
 ## category
 
 ### Q 75

@@ -1464,6 +1464,8 @@ iii. ঘূর্ণন অক্ষের চারদিকে দৃঢ় �
 
 ## status
 
+correct
+
 ## category
 
 ### Q 59

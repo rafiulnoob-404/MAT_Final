@@ -1637,6 +1637,8 @@ $m=1+\frac{D}{f}=1+\frac{0.25}{0.15}=2.67$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 67

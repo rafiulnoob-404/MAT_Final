@@ -583,6 +583,8 @@ $F=-\frac{du}{dr}$
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 23
@@ -2038,6 +2040,8 @@ $∴\frac{5}{2}$ মোলের জন্য, $2PV=5RT$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 78
@@ -2087,9 +2091,21 @@ B
 
 ## explanation
 
-[তপন স্যার-২০২৬, পৃ-২৭৪, ২৭৬; উন্মেষ মেডিট্রিক্স, পৃ-৬৪, ৬৫]
+> **সঠিক উত্তর: B**
+
+**ব্যাখ্যা:**
+ঘূর্ণন গতিবিদ্যার বিভিন্ন ভেক্টর সম্পর্কগুলো ডানহাতি স্ক্রু নিয়ম (Right-hand screw rule) বা ভেক্টরের ক্রস গুণের দিক মেনে চলে। 
+
+* রেখীয় বেগ ($\overrightarrow{v}$), কৌণিক বেগ ($\overrightarrow{ω}$) এবং ব্যাসার্ধ ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো $\overrightarrow{v} = \overrightarrow{ω} \times \overrightarrow{r}$। সুতরাং, অপশন A ভুল ($\overrightarrow{r} \times \overrightarrow{ω}$ লেখার কারণে)।
+* রৈখিক ত্বরণ ($\overrightarrow{a}$), কৌণিক ত্বরণ ($\overrightarrow{α}$) এবং ব্যাসার্ধ ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো **$\overrightarrow{a}=\overrightarrow{α}\times \overrightarrow{r}$**। তাই **B সঠিক**।
+* কৌণিক ভরবেগ ($\overrightarrow{L}$), রৈখিক ভরবেগ ($\overrightarrow{P}$) এবং অবস্থান ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো $\overrightarrow{L}=\overrightarrow{r}\times \overrightarrow{P}$। সুতরাং, অপশন C ভুল ($\overrightarrow{P} \times \overrightarrow{r}$ লেখার কারণে)।
+* টর্ক ($\overrightarrow{τ}$), বল ($\overrightarrow{F}$) এবং অবস্থান ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো $\overrightarrow{τ}=\overrightarrow{r}\times \overrightarrow{F}$। সুতরাং, অপশন D ভুল ($\overrightarrow{F} \times \overrightarrow{r}$ লেখার কারণে)।
+
+> 💡 **নজর রাখুন:** ক্রস গুণের ক্ষেত্রে ক্রম বা অর্ডার অত্যন্ত গুরুত্বপূর্ণ। $\overrightarrow{A} \times \overrightarrow{B}$ এবং $\overrightarrow{B} \times \overrightarrow{A}$ একই নয়, কারণ $\overrightarrow{A} \times \overrightarrow{B} = -(\overrightarrow{B} \times \overrightarrow{A})$।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2513,6 +2529,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-৬১৩; উন্মেষ মেডিট্রিক্স, পৃ-১১১]
 
 ## status
+
+correct
 
 ## category
 

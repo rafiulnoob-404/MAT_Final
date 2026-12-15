@@ -22,7 +22,7 @@ Cistron → জিন কার্যের একক।
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -47,7 +47,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -72,7 +72,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -97,7 +97,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -121,7 +121,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -145,7 +145,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -170,7 +170,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -195,7 +195,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -219,7 +219,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -243,7 +243,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -267,7 +267,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -291,7 +291,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -315,7 +315,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -339,7 +339,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -364,7 +364,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -389,7 +389,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -414,6 +414,8 @@ A
 ## status
 
 correct
+
+## category
 
 ### Q 18
 
@@ -440,6 +442,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 19
 
 নিচের কোনটি সত্য?
@@ -463,7 +467,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -487,7 +491,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -511,7 +515,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -537,6 +541,8 @@ A
 
 correct
 
+## category
+
 ### Q 23
 
 সেক্স-লিঙ্কড ডিসঅর্ডার নয় কোনটি?
@@ -560,7 +566,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -585,7 +591,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -609,7 +615,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -634,7 +640,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -659,7 +665,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -684,7 +690,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -709,7 +715,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -736,6 +742,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 31
 
 নিচের ৪টি কোয়ান্টাম সংখ্যা মানের কোন সেটটি অবাস্তব?
@@ -760,7 +768,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -785,7 +793,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -809,7 +817,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -834,7 +842,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -859,7 +867,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -884,7 +892,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -909,7 +917,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -936,7 +944,7 @@ $⇒{d}_{2}=\frac{3}{1}\times 1.13=3.39\ g{L}^{-1}$
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -963,6 +971,8 @@ ${P}_{{O}_{2}}=\frac{6}{6+14}\times 200=60\ mm$ .
 
 correct
 
+## category
+
 ### Q 40
 
 কয়লাভিত্তিক তাপ বিদ্যুৎ কেন্দ্র স্থাপনের ফলে সৃষ্ট এসিড বৃষ্টি কোন গ্যাসের কারণে হতে পারে?
@@ -985,7 +995,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1013,6 +1023,8 @@ ${K}_{p}={K}_{c}{(RT)}^{Δn}={K}_{c}{(RT)}^{-\frac{1}{2}}$
 
 skipped
 
+## category
+
 ### Q 42
 
 কোন খাদ্য সংরক্ষকটি অ্যান্টি-মাইক্রোবিয়াল হিসেবে ব্যবহৃত হয়?
@@ -1035,7 +1047,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1060,7 +1072,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1085,7 +1097,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1110,7 +1122,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1136,7 +1148,7 @@ $=19.05\ ppm$
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1161,7 +1173,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1186,7 +1198,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1210,7 +1222,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1235,7 +1247,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1260,7 +1272,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1284,7 +1296,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1309,7 +1321,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1334,7 +1346,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1359,7 +1371,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1384,7 +1396,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1408,7 +1420,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1433,7 +1445,7 @@ $a=\frac{{v}^{2}}{r}∴r=\frac{{v}^{2}}{a}=\frac{{\left(20\right)}^{2}}{1}=400\ 
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1458,7 +1470,7 @@ $\frac{{P}_{1}}{{P}_{2}}=\sqrt{\frac{{m}_{1}}{{m}_{2}}}=\sqrt{\frac{64}{49}}=\fr
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1483,7 +1495,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1508,7 +1520,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1534,7 +1546,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1559,7 +1571,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1584,7 +1596,7 @@ $\ V=9\times 1{0}^{9}\times \frac{2\times 1{0}^{-9}}{20\times {10}^{-2}}=90\ Vol
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1609,7 +1621,7 @@ $R=ρ\frac{l}{Α}$
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1634,7 +1646,7 @@ ${E}_{s}=\frac{{N}_{s}\times {E}_{p}}{{N}_{p}}=\frac{20\times 200}{50}=80\ V$
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1659,7 +1671,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1687,7 +1699,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1712,7 +1724,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1737,7 +1749,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1761,7 +1773,7 @@ Flock (ভেড়ার পাল) একই জাতীয় প্রা�
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1785,7 +1797,7 @@ Subject 'one' হওয়ায় সংশ্লিষ্ট possessive 'one'
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1809,7 +1821,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1833,7 +1845,7 @@ Flying এখানে bird-কে modify করছে (adjective-এর কা�
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1857,7 +1869,7 @@ Irrational, Irresolute, Irrevocable তিনটিতেই ‘ir’- prefix �
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1881,7 +1893,7 @@ False + -ify = falsify (মিথ্যা প্রমাণ করা, বি�
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1905,7 +1917,9 @@ B
 
 ## status
 
+incorrect
 
+## category
 
 ### Q 78
 
@@ -1929,7 +1943,7 @@ Yes/No question-এর indirect Narration-এ linker হিসেবে if/wheth
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1953,7 +1967,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1977,7 +1991,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2001,7 +2015,7 @@ Fright - ভয়; apprehension - আশঙ্কা/ভয়। অন্য�
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2025,7 +2039,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2049,7 +2063,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2073,7 +2087,7 @@ Euphemism = অপ্রীতিকর, কঠিন বা অস্বস্�
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2097,7 +2111,7 @@ Belong ক্রিয়াটি passive হয় না। সঠিক: The
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2121,7 +2135,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2145,7 +2159,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2169,7 +2183,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2193,7 +2207,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2217,7 +2231,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2241,7 +2255,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2265,7 +2279,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2289,7 +2303,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2313,7 +2327,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2339,6 +2353,8 @@ A
 
 correct
 
+## category
+
 ### Q 96
 
 একটি হাসপাতালে শিল্পপতি, রিকশাচালক, ছাত্র ও চাকরিজীবী- চারজন চিকিৎসা নিতে এলেন। এখানে কাকে চিকিৎসক সর্বপ্রথম চিকিৎসা দিবেন?
@@ -2357,11 +2373,9 @@ D
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2381,11 +2395,9 @@ B
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2405,11 +2417,11 @@ D
 
 ## explanation
 
-
-
 ## status
 
 correct
+
+## category
 
 ### Q 99
 
@@ -2433,7 +2445,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2458,3 +2470,6 @@ C
 ## status
 
 correct
+
+## category
+

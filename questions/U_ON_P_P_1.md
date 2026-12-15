@@ -102,6 +102,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 5
@@ -1156,6 +1158,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৯০৬; উন্মেষ মেডিট্রিক্স, পৃ-১৫১]
 
 ## status
+
+correct
 
 ## category
 

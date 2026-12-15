@@ -1587,6 +1587,8 @@ $Q=CV=40\times 8\ C=320\ C$
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 65

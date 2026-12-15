@@ -1479,6 +1479,8 @@ $1.9g\ He$ এ পরমাণুর সংখ্যা $=3.02\times 1{0}^{23}$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 61

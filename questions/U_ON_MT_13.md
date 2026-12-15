@@ -1041,6 +1041,8 @@ Somebody, someone, everybody etc. Indefinite Pronoun যুক্ত active voic
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 43

@@ -21,7 +21,9 @@ D
 
 ## status
 
+correct
 
+## category
 
 ### Q 2
 
@@ -46,7 +48,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +73,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -97,7 +99,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -125,7 +127,7 @@ $\left| \overrightarrow{A}+\overrightarrow{B}\right| =|\overrightarrow{A}-\overr
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -150,7 +152,7 @@ $\overrightarrow{A}.\overrightarrow{B}=0$ বা, $AB\ cosθ=0$ বা, $cosθ=0
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -175,7 +177,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -200,7 +202,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -225,7 +227,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -252,6 +254,8 @@ B
 
 correct
 
+## category
+
 ### Q 11
 
 সর্বাধিক পাল্লার জন্য প্রাসকে আনুভূমিকের সাথে কত কোণে নিক্ষেপ করতে হবে?
@@ -276,7 +280,7 @@ $R=\frac{{v}_{0}^{2}sin2θ}{g};R$ সর্বাধিক হবে যখন $
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -301,7 +305,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -326,7 +330,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -351,7 +355,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -375,7 +379,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -401,7 +405,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -425,7 +429,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -451,7 +455,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -476,7 +480,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -501,7 +505,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -525,7 +529,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -550,7 +554,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -574,7 +578,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -599,7 +603,7 @@ ${g}^{{'}}=g{\left(\frac{R}{R+R}\right)}^{2}=g\frac{{R}^{2}}{4{R}^{2}}=\frac{g}{
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -623,7 +627,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -648,7 +652,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -675,6 +679,8 @@ C
 
 correct
 
+## category
+
 ### Q 28
 
 সবচেয়ে সংকোচনশীল পদার্থ কোনটি?
@@ -698,7 +704,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -722,7 +728,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -749,6 +755,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 31
 
 রেনল্ড সংখ্যার মাত্রা কোনটি?
@@ -772,7 +780,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -797,7 +805,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -822,7 +830,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -847,7 +855,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -872,7 +880,7 @@ $T=2\pi\sqrt{\frac{L}{g}}⇒L=\frac{{T}^{2}g}{4{\pi}^{2}}=\frac{{2}^{2}\times 9.
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -897,7 +905,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -922,7 +930,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -947,7 +955,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -972,7 +980,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -997,7 +1005,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1022,7 +1030,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1047,7 +1055,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1072,7 +1080,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1097,7 +1105,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1122,7 +1130,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1146,7 +1154,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1171,7 +1179,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1197,7 +1205,7 @@ $∴$ আপেক্ষিক বেগ $=5+6=11\ m{s}^{-1}$ ।
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1221,7 +1229,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1246,7 +1254,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1270,7 +1278,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1295,7 +1303,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1320,7 +1328,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1346,7 +1354,7 @@ $=\frac{1{0}^{6}}{1{0}^{9}}=1:1{0}^{3}=1{0}^{-3}$
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1372,7 +1380,7 @@ $m\left(\overrightarrow{P}+\overrightarrow{Q}\right)=m\overrightarrow{P}+m\overr
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1397,7 +1405,7 @@ $\left(\widehat {i}\times \widehat {j}\right)\times \widehat {i}=\widehat {k}\ti
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1421,7 +1429,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1446,7 +1454,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1471,7 +1479,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1497,7 +1505,7 @@ $∴y=kx,$ যা সরলরেখার সমীকরণ।
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1523,7 +1531,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1547,7 +1555,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1572,7 +1580,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1597,7 +1605,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1622,7 +1630,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1647,7 +1655,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1672,7 +1680,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1697,7 +1705,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1722,7 +1730,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1746,7 +1754,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1770,7 +1778,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1795,7 +1803,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1820,7 +1828,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1845,7 +1853,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1870,7 +1878,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1895,7 +1903,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1920,7 +1928,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1947,6 +1955,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 79
 
 ফাউনটেইন পেনের কালি কোন ধর্মের ভিত্তিতে কাজ করে?
@@ -1970,7 +1980,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1995,7 +2005,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2020,7 +2030,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2045,7 +2055,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2070,7 +2080,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2095,7 +2105,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2122,7 +2132,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2146,7 +2156,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2172,7 +2182,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2197,7 +2207,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2252,7 +2262,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2277,7 +2287,7 @@ $T=\frac{2{v}_{0\ }sinθ}{g}=\frac{2\times 40\times sin60^{\circ} }{9.8}=7.07\ s
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2302,7 +2312,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2328,7 +2338,7 @@ $=0.1\times 9.8\times sin\ {30^{\circ} \times 5}$ $=2.45J$
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2353,7 +2363,7 @@ ${F}^{{'}}=G\frac{{m}_{1}^{{'}}{m}_{2}^{{'}}}{{{d}^{{'}}}^{2}}$ $=G\frac{2m\ .\ 
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2378,7 +2388,7 @@ $Y=\frac{FL}{Al}⇒l=\frac{FL}{AY}=\frac{20\times 2}{{10}^{-6}\times 2\times {10
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2403,7 +2413,7 @@ $x=\frac{A}{\sqrt{2}}=\frac{6}{\sqrt{2}}=\frac{3\times 2}{\sqrt{2}}=\frac{3\time
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2430,7 +2440,7 @@ $⇒V\left(\frac{1}{1920}\right)=1⇒V=1920\ m{s}^{-1}$
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2456,7 +2466,7 @@ $⇒{P}_{2}=40\ kPa$
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2482,7 +2492,7 @@ $∆P\left(\%\right)=\frac{∆P}{{P}_{1}}\times 100\%=\frac{{3P}_{1}}{{P}_{1}}\t
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2507,7 +2517,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2532,4 +2542,5 @@ B
 
 ## status
 
+## category
 

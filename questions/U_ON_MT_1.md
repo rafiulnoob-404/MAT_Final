@@ -20,7 +20,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -44,7 +44,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -69,7 +69,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -93,7 +93,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -118,7 +118,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -143,7 +143,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -168,7 +168,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -192,7 +192,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -216,7 +216,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -241,7 +241,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -266,7 +266,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -290,7 +290,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -314,7 +314,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -338,7 +338,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -363,7 +363,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -388,7 +388,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -412,7 +412,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -436,7 +436,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -461,7 +461,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -485,7 +485,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -510,7 +510,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -534,7 +534,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -559,7 +559,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -584,7 +584,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -609,7 +609,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -636,6 +636,8 @@ D
 
 correct
 
+## category
+
 ### Q 27
 
 ইউট্রিকুলাস ও স্যাকুলাসে ম্যাকুলার সংবেদী রোমকোষ যে মেমব্রেনে আবদ্ধ তা কোন পদার্থসমৃদ্ধ?
@@ -658,7 +660,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -683,7 +685,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -708,7 +710,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -732,7 +734,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -757,7 +759,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -781,7 +783,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -805,7 +807,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -832,6 +834,8 @@ A
 
 correct
 
+## category
+
 ### Q 35
 
 মস্তিষ্ক কোষের কোন উপাদান থেকে NMR সিগন্যাল পাওয়া যায়?
@@ -855,7 +859,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -879,7 +883,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -904,7 +908,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -929,7 +933,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -954,7 +958,7 @@ $r=\frac{1}{4}\frac{d[{NO}_{2}]}{dt}=\frac{1}{4}\times \frac{3.0\times 1{0}^{-3}
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -979,7 +983,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1004,7 +1008,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1029,7 +1033,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1055,7 +1059,7 @@ BOD → 6 ppm
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1081,7 +1085,7 @@ $∴∆P=2-1=1$
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1106,7 +1110,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1130,7 +1134,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1155,7 +1159,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1179,7 +1183,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1204,7 +1208,7 @@ $2x+\left(-2\right)\times 7=0⇒x=+7.$
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1229,7 +1233,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1254,7 +1258,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1279,7 +1283,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1304,7 +1308,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1328,7 +1332,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1354,6 +1358,8 @@ B
 
 correct
 
+## category
+
 ### Q 56
 
 $\overrightarrow{P}$ ও $\overrightarrow{Q}$ ভেক্টর দ্বারা গঠিত তলের উপর লম্ব একক ভেক্টর-
@@ -1376,7 +1382,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1401,7 +1407,7 @@ $\frac{R}{H}=\frac{{v}_{0}^{2}sin2θ}{g}\times \frac{2g}{{v}_{0}^{2}{sin}^{2}\ {
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1426,7 +1432,7 @@ $v=-\frac{mv}{M}=-\frac{0.01\times 300}{6}=-0.5\ m{s}^{-1}$
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1453,7 +1459,7 @@ $⇒{p}_{1}{:p}_{2}=\sqrt{2:}\sqrt{3}$
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1478,7 +1484,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1503,7 +1509,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1529,7 +1535,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1556,7 +1562,7 @@ $∴dU=TdS-PdV$ [এনট্রপির পরিবর্তন, $dS=\frac{dQ
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1581,7 +1587,7 @@ $Q=CV=40\times 8\ C=320\ C$
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1606,7 +1612,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1631,7 +1637,7 @@ $m=1+\frac{D}{f}=1+\frac{0.25}{0.15}=2.67$
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1655,7 +1661,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1679,7 +1685,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1703,7 +1709,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1729,7 +1735,7 @@ $Ω=1$ হলে, সমতল মহাবিশ্ব।
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1754,7 +1760,7 @@ Memorandum (Singular) - Memoranda (Plural); Stimulus (Singular) - Stimuli (Plura
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1779,7 +1785,7 @@ some, several, many, few, no ইত্যাদি অনির্দিষ্�
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1804,7 +1810,7 @@ verb + ing sentence এ verb বা adjective এর কাজ করলে ত�
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1829,7 +1835,7 @@ Impressive - চিত্তাকর্ষক; Decisive - চূড়ান্
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1854,7 +1860,7 @@ Globalization → Noun; Globalize → Verb; Global → Adjective; Globally → A
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1879,7 +1885,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1904,7 +1910,9 @@ If (negative)-যুক্ত Complex sentence কে Compound sentence এ র�
 
 ## status
 
+correct
 
+## category
 
 ### Q 78
 
@@ -1931,7 +1939,7 @@ Passive বাক্যকে Active করার সময় বাক্য�
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1956,7 +1964,7 @@ Reported speech যদি Auxiliary verb (Do) দ্বারা শুরু �
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1983,6 +1991,8 @@ B
 
 correct
 
+## category
+
 ### Q 81
 
 Only those who are not serious to their success work by_____ and starts.
@@ -2006,7 +2016,7 @@ By fits and starts (irregularly) → অনিয়মিতভাবে।
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2033,6 +2043,8 @@ Prevention is better than cure – প্রতিকার অপেক্ষ�
 
 correct
 
+## category
+
 ### Q 83
 
 Cutting down trees indiscriminately will ____ natural disasters.
@@ -2056,7 +2068,7 @@ Result in → কোন কিছুতে ফলাফল নিহিত থ�
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2081,7 +2093,7 @@ Feasible, Practical- বাস্তবায়নযোগ্য; Impossible- 
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2106,7 +2118,7 @@ Flippancy, Hereditary, Gymnasium - সঠিক spelling।
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2131,7 +2143,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2156,7 +2168,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2181,7 +2193,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2206,7 +2218,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2231,7 +2243,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2256,7 +2268,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2281,7 +2293,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2306,7 +2318,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2331,7 +2343,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2356,7 +2368,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2381,7 +2393,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2406,7 +2418,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2430,7 +2442,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2455,7 +2467,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2480,4 +2492,5 @@ C
 
 ## status
 
+## category
 

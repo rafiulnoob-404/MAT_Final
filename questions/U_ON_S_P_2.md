@@ -21,7 +21,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -45,7 +45,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -70,7 +70,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -96,7 +96,7 @@ $=\sqrt{{F}_{1}^{2}+{F}_{2}^{2}+0}=\sqrt{{F}_{1}^{2}+{F}_{2}^{2}}$ .
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -121,7 +121,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -146,7 +146,7 @@ $R=\frac{{v}_{0}^{2}\ sin2{θ}_{o}}{g}\ ⇒R∝{v}^{2}$ বেগ 2 গুণ �
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -173,7 +173,7 @@ $⇒I=2E$
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -198,7 +198,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -223,7 +223,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -248,7 +248,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -273,7 +273,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -298,7 +298,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -323,7 +323,7 @@ ${g}^{{'}}=\frac{{GM}^{{'}}}{{R}^{2}}=\frac{G\frac{M}{2}\ }{(2{R)}^{2}}=\frac{1}
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -349,7 +349,7 @@ $Y=\frac{Fl}{AL},$ মাত্রা $⇒Y=\frac{F}{A}=\frac{Ma}{{l}^{2}}=\frac
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -374,7 +374,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -398,7 +398,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -423,7 +423,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -448,7 +448,7 @@ $V=ω\sqrt{{A}^{2}-{x}^{2}}=ω\sqrt{{A}^{2}-\frac{{A}^{2}}{4}}=ω\sqrt{\frac{3{A
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -473,7 +473,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -498,7 +498,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -523,7 +523,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -548,7 +548,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -572,7 +572,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -597,7 +597,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -622,7 +622,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -647,7 +647,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -672,7 +672,7 @@ $\left(\widehat {i}\times \widehat {j}\right)\times \widehat {i}=\widehat {k}\ti
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -697,7 +697,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -722,7 +722,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -747,7 +747,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -771,7 +771,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -796,7 +796,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -821,7 +821,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -846,7 +846,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -870,7 +870,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -894,7 +894,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -919,7 +919,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -944,7 +944,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -969,7 +969,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -994,7 +994,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1020,6 +1020,8 @@ D
 
 correct
 
+## category
+
 ### Q 42
 
 ক্লসিয়াস ও ম্যাক্সওয়েলের গড় মুক্তপথের সমীকরণের অনুপাত কত?
@@ -1043,7 +1045,7 @@ $\frac{{λ}_{c}}{{λ}_{m}}=\frac{1}{\frac{\pi{σ}^{2}n}{\frac{1}{\sqrt{2}\pi{σ}
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1067,7 +1069,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1093,7 +1095,7 @@ $∴$ ত্রুটি $=\left(3+1\times 3\right)\%=6\%$
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1118,7 +1120,7 @@ $\left| \overrightarrow{A}\right| =\sqrt{4+1+4}=3;\ \widehat {a}=\frac{\overrigh
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1143,7 +1145,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1168,7 +1170,9 @@ $MV+mv=0⇒V=\frac{-mv}{M}=\frac{-0.01\times 300}{6}=-0.5\ m{s}^{-1}$
 
 ## status
 
+correct
 
+## category
 
 ### Q 48
 
@@ -1195,7 +1199,7 @@ ${\buildrel{\rightarrow }\over{F}}=m{\buildrel{\rightarrow }\over{a}}=2\left(2\w
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1220,7 +1224,7 @@ ${v}^{{'}}=\ \sqrt{\frac{2G{M}^{{'}}}{{R}^{{'}}}}=\ \sqrt{\frac{2G\times 6M}{2R}
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1246,7 +1250,7 @@ $\frac{ω}{f}=2\pi$
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1273,6 +1277,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 52
 
 অপ্রত্যাবর্তী প্রক্রিয়ার বৈশিষ্ট্য কোনটি?
@@ -1298,6 +1304,8 @@ D
 
 correct
 
+## category
+
 ### Q 53
 
 এনট্রপি বলতে বোঝায়-
@@ -1321,7 +1329,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1346,7 +1354,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1371,7 +1379,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1396,7 +1404,7 @@ $R∝\frac{L}{{r}^{2}}$
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1420,7 +1428,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1445,7 +1453,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1470,7 +1478,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1495,7 +1503,7 @@ $t=\frac{T}{4},\frac{5T}{4}$ ইত্যাদি হলে $E={E}_{0}$ হয�
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1522,6 +1530,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 62
 
 $-4$ ডায়পটার লেন্সের ক্ষেত্রে কোনটি সঠিক?
@@ -1545,7 +1555,7 @@ $f=\frac{1}{P}=\frac{1}{-4}=-0.25\ m$
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1569,7 +1579,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1594,7 +1604,7 @@ $∆x∝\frac{1}{a}$
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1621,6 +1631,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 66
 
 দৃশ্যমান আলোক আপতিত হলে কোন উপাদান থেকে ফটো ইলেকট্রন নির্গত হবে না?
@@ -1644,7 +1656,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1669,7 +1681,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1693,7 +1705,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1718,7 +1730,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1743,7 +1755,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1768,7 +1780,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1793,7 +1805,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1818,7 +1830,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1842,7 +1854,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1866,7 +1878,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1893,6 +1905,8 @@ A
 
 correct
 
+## category
+
 ### Q 77
 
 একটি তেজস্ক্রিয় মৌল 2টি $α$ কণা ও 3টি $β$ কণা নিঃসরণ করে। নতুন মৌলের পারমাণবিক সংখ্যা (Z) ও ভর সংখ্যা (A) এর মান হবে-
@@ -1917,7 +1931,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1941,7 +1955,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1966,7 +1980,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1992,7 +2006,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2017,7 +2031,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2042,7 +2056,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2069,7 +2083,7 @@ $=I\ cos\ 90^{\circ} =0$
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2094,7 +2108,7 @@ ${N}_{s}>{N}_{p}\rightarrow$ আরোহী ট্রান্সফর্ম�
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2119,7 +2133,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2144,7 +2158,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2169,7 +2183,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2194,7 +2208,7 @@ $\overset{3}{\underset{1}{\begin{matrix}\end{matrix}}}H+\overset{2}{\underset{1}
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2219,7 +2233,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2244,7 +2258,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2269,7 +2283,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2294,7 +2308,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2319,7 +2333,7 @@ $\overset{\ }{\underset{13}{\begin{matrix}\end{matrix}}}A{l}^{27}+\overset{\ }{\
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2344,7 +2358,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2369,7 +2383,7 @@ $η=\left(1-\frac{{T}_{2}}{{T}_{1}}\right)=\left(1-\frac{300}{503}\right)=0.40=4
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2395,7 +2409,7 @@ $\frac{P}{Q}=\frac{R}{S}⇒\frac{8}{12}=\frac{16}{S}⇒S=24Ω$
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2420,7 +2434,7 @@ $m=1+\frac{D}{f}=1+\frac{0.25}{0.05}=6$
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2446,7 +2460,7 @@ $⇒{ν}_{0}=\frac{{W}_{0}}{h}=\frac{1.85\times 1.6\times 1{0}^{-19}}{6.625\time
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2473,7 +2487,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2498,4 +2512,5 @@ $L=\frac{εdt}{di}=\frac{5\times 1.6}{0.4}=20\ henry$
 
 ## status
 
+## category
 

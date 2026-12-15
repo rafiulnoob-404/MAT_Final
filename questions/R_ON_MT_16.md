@@ -356,6 +356,8 @@ RD-108; wash (Noun) wash(Verb) washable / Washing(adj.)
 
 ## status
 
+correct
+
 ## category
 
 ### Q 16

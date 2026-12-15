@@ -594,7 +594,7 @@ RD; (I)-119; প্রশ্নে 'why he was angry' clause টি তার �
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -1106,7 +1106,7 @@ Ha-238; (নগ্নবীজী উদ্ভিদ বা জিমনোস�
 
 ## status
 
-incorrect
+correct
 
 ## category
 

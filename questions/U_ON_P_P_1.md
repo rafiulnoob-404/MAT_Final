@@ -2444,6 +2444,8 @@ $T=\frac{2{v}_{0}sin{θ}_{0}}{g}=\frac{2\times 40\ sin30^{\circ} }{10}=4\ s$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 92

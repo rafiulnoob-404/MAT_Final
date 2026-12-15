@@ -2087,6 +2087,8 @@ Euphemism = অপ্রীতিকর, কঠিন বা অস্বস্�
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 85

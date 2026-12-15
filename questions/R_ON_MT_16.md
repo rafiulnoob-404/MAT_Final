@@ -1918,7 +1918,11 @@ Is-215;(3.8-প্রক্ষেপণ গতি); প্রক্ষেপণ 
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 81
 
@@ -1965,6 +1969,8 @@ D
 RD-87; Avid (লোভী) = Indifferent (অনাসক্ত)
 
 ## status
+
+incorrect
 
 ## category
 

@@ -1440,6 +1440,8 @@ QB-430; Polite (adjective, নম্র, ভদ্র বিনয়ী) Kindness 
 
 ## status
 
+correct
+
 ## category
 
 ### Q 61

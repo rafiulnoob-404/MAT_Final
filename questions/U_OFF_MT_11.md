@@ -159,6 +159,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 7
@@ -373,6 +375,8 @@ D
 [আজমল স্যার-২০২৬, পৃ-১৩৫; উন্মেষ মেডিট্রিক্স, পৃ-৬৮]
 
 ## status
+
+correct
 
 ## category
 
@@ -1562,6 +1566,8 @@ $r=\frac{{v}^{2}}{a}=\frac{{20}^{2}}{4}=100\ m$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 59
@@ -2071,7 +2077,11 @@ or -যুক্ত Compound sentence কে Simple form এ রূপান্�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 78
 
@@ -2352,6 +2362,8 @@ A
 জেনে রাখো: বাংলাদেশের রাষ্ট্রপতি হতে ন্যূনতম বয়স দরকার ৩৫ বছর।
 
 ## status
+
+correct
 
 ## category
 

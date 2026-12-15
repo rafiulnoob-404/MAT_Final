@@ -1850,6 +1850,8 @@ Alim-213; (ম্যালেরিয়া পরজীবী) ; ম্যাল�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 78

@@ -186,6 +186,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 8
@@ -429,6 +431,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 17
@@ -510,6 +514,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 20
@@ -563,6 +569,8 @@ B
 [আজমল স্যার-২০২৬, পৃ-৪০০; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৩২৩]
 
 ## status
+
+correct
 
 ## category
 
@@ -975,6 +983,8 @@ D
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 37
@@ -1057,6 +1067,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 40
@@ -1107,6 +1119,8 @@ C
 [হাজারী স্যার-২০২৬, পৃ-০৩; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৪১]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1159,6 +1173,8 @@ C
 [হাজারী স্যার-২০২৬, পৃ-৪৫; উন্মেষ মেডিট্রিক্স, পৃ-২১]
 
 ## status
+
+correct
 
 ## category
 
@@ -1350,6 +1366,8 @@ A
 [হাজারী স্যার-২০২৬, পৃ-৩১৩; উন্মেষ মেডিট্রিক্স, পৃ-১১৭]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1593,6 +1611,8 @@ C
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 60
@@ -1617,6 +1637,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৫২০; উন্মেষ মেডিট্রিক্স, পৃ-৮৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -1679,6 +1701,8 @@ B
 [ইসহাক স্যার-২০২৬, পৃ-৯২২; উন্মেষ মেডিট্রিক্স, পৃ-১৫৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -1866,6 +1890,8 @@ A
 [ইসহাক স্যার-২০২৬, পৃ-৮৯৩; উন্মেষ মেডিট্রিক্স, পৃ-১৫৮]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2185,6 +2211,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 82
@@ -2208,6 +2236,8 @@ A
 Exempt from- রেহাই পাওয়া।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2475,6 +2505,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 93
@@ -2575,6 +2607,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 97
@@ -2625,6 +2659,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 99
@@ -2648,6 +2684,8 @@ A
 জেনে রাখো: বুধ, মঙ্গল, পৃথিবী-সূর্যকে কেন্দ্র করে ঘুরে। কিন্তু চাঁদ পৃথিবীকে কেন্দ্র করে ঘুরে। আবার অন্যভাবে, চাঁদ একটি উপগ্রহ কিন্তু অন্যগুলো গ্রহ।
 
 ## status
+
+correct
 
 ## category
 

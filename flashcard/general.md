@@ -287,3 +287,8 @@ Ended in fiasco = সম্পূর্ণ বা চরম ব্যর্থ�
 - **স্ট্রাটোস্ফিয়ার (Stratosphere):** উচ্চতা $15-50\text{ km}$।
 - **মেসোস্ফিয়ার (Mesosphere):** উচ্চতা $50-85\text{ km}$।
 - **থার্মোস্ফিয়ার (Thermosphere):** উচ্চতা $85-500\text{ km}$।
+
+### Card 217
+<!-- color: #ffd6e0 -->
+
+RD; (I)-199; Sentence টি Let দিয়ে শুরু হলে Structure: Let + বস্তুবাচক Object + be + $V_{3}$ + by + ব্যক্তিবাচক Object.

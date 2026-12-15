@@ -1392,6 +1392,8 @@ QB-424; Hanker after-লালায়িত হওয়া/ পিছনে ছো�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 59

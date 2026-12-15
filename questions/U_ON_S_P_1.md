@@ -21,7 +21,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +71,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -96,7 +96,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -121,7 +121,9 @@ D
 
 ## status
 
+correct
 
+## category
 
 ### Q 6
 
@@ -146,7 +148,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -170,7 +172,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -196,7 +198,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -222,6 +224,8 @@ D
 
 skipped
 
+## category
+
 ### Q 10
 
 বল ধ্রুবকের মান কোনটির উপর নির্ভর করে না?
@@ -246,7 +250,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -272,7 +276,7 @@ $E=\frac{1}{2}m{v}^{2}∴E∝{v}^{2}$ .
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -297,7 +301,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -321,7 +325,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -345,7 +349,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -370,7 +374,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -395,7 +399,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -420,7 +424,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -445,7 +449,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -470,7 +474,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -495,7 +499,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -520,7 +524,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -546,7 +550,7 @@ ${C}_{rms}=\sqrt{\frac{3RT}{M}};\ {C}_{rms}∝\sqrt{T}$
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -571,7 +575,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -597,7 +601,7 @@ $\frac{{T}_{2}}{{T}_{1}}=\frac{{n}_{2}^{2}}{{n}_{1}^{2}}=\frac{4{n}^{2}}{{n}^{2}
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -621,7 +625,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -646,7 +650,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -671,7 +675,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -698,6 +702,8 @@ B
 
 correct
 
+## category
+
 ### Q 29
 
 সর্বাধিক উচ্চতায় প্রাসের বেগের-
@@ -721,7 +727,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -746,7 +752,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -771,7 +777,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -795,7 +801,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -821,7 +827,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -847,7 +853,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -872,7 +878,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -897,7 +903,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -922,7 +928,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -947,7 +953,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -972,7 +978,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -997,7 +1003,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1021,7 +1027,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1045,7 +1051,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1070,7 +1076,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1096,7 +1102,7 @@ $4\times 8+m\times \left(-4\right)=0$ বা $m=8$ .
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1124,7 +1130,7 @@ $⇒v=\frac{3}{2}{t}^{2}+2$ $\left[ ∵\frac{ds}{dt}=v\right]$
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1152,7 +1158,7 @@ $W=mg⇒m=\frac{W}{g}⇒\frac{980}{9.8}=100kg$
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1179,7 +1185,7 @@ $⇒P=mgv=100\times 9.8\times 0.1=98\ W$
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1224,7 +1230,7 @@ $$g' = 9.8 \times 0.748 \approx 7.33\ m{s}^{-2}$$
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1250,7 +1256,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1278,6 +1284,8 @@ A
 
 correct
 
+## category
+
 ### Q 51
 
 রুদ্ধতাপীয় পরিবর্তনের বৈশিষ্ট্য নয় কোনটি?
@@ -1301,7 +1309,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1326,7 +1334,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1356,7 +1364,7 @@ $∴{F}^{{'}}=\frac{1}{4\pi{∈}_{0}}\times \frac{{q}_{1}^{{'}}{q}_{2}^{{'}}}{r{
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1381,7 +1389,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1406,7 +1414,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1457,6 +1465,8 @@ $$R = r(n - 1)$$
 
 incorrect
 
+## category
+
 ### Q 57
 
 ফ্লেমিং এর বামহস্ত সূত্র অনুসারে তর্জনী কোনটি বুঝায়?
@@ -1481,7 +1491,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1507,7 +1517,7 @@ $\overrightarrow{F}=q\ \left(\overrightarrow{v}\times \overrightarrow{B}\right)$
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1532,7 +1542,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1558,7 +1568,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1585,6 +1595,8 @@ D
 
 incorrect
 
+## category
+
 ### Q 62
 
 ক্যান্সার আক্রান্ত কোষকে ধ্বংস করতে কোন রশ্মি ব্যবহৃত হয়?
@@ -1608,7 +1620,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1636,7 +1648,7 @@ $∴$ চিড়দ্বয়ের দূরত্ব 3 গুণ করল
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1663,6 +1675,8 @@ C
 
 correct
 
+## category
+
 ### Q 65
 
 প্ল্যাঙ্কের ধ্রুবক, h এর মাত্রা সমীকরণ-
@@ -1686,7 +1700,7 @@ $p=\frac{h}{λ}∴h=p\times λ=ML{T}^{-1}\times L=M{L}^{2}{T}^{-1}$
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1711,7 +1725,7 @@ ${r}_{n}={n}^{2}{r}_{1}∴{r}_{2}={2}^{2}{r}_{1}=4{r}_{1}$
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1736,7 +1750,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1763,6 +1777,8 @@ C
 
 incorrect
 
+## category
+
 ### Q 69
 
 ট্রানজিস্টরের মৌলিক বিন্যাস কোনটি?
@@ -1788,6 +1804,8 @@ D
 
 correct
 
+## category
+
 ### Q 70
 
 প্রোটন ও নিউট্রনকে একত্রে কী বলা হয়?
@@ -1811,7 +1829,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1837,7 +1855,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1862,7 +1880,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1888,6 +1906,8 @@ A
 
 correct
 
+## category
+
 ### Q 74
 
 কোনটি ফেরোচৌম্বক পদার্থের ধর্ম নয়?
@@ -1910,7 +1930,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1935,7 +1955,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1960,7 +1980,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1984,7 +2004,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -2010,7 +2030,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -2035,7 +2055,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -2059,7 +2079,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2084,7 +2104,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2109,7 +2129,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2133,7 +2153,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2158,7 +2178,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2184,7 +2204,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2209,7 +2229,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2234,7 +2254,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2262,7 +2282,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2287,7 +2307,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2312,7 +2332,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2337,7 +2357,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2363,7 +2383,7 @@ $\frac{{E}_{p}}{{E}_{s}}=\frac{{n}_{p}}{{n}_{s}}⇒{E}_{s}=\frac{{E}_{p}{n}_{s}}
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2387,7 +2407,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2413,7 +2433,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2438,7 +2458,7 @@ $\frac{F-32}{9}=\frac{C}{5}=\frac{5}{5}⇒\frac{F-32}{9}=1⇒F=32+9=41$ .
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2464,7 +2484,7 @@ $P=\frac{{V}^{2}}{R}⇒R=\frac{{V}^{2}}{P}=\frac{20{0}^{2}}{40}=1000\ Ω$ .
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2489,7 +2509,7 @@ $ν=\frac{c}{λ}=\frac{3\times {10}^{8}}{3\times {10}^{-10}}={10}^{18}\ Hz.$
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2514,7 +2534,7 @@ $λ=\frac{0.693}{{T}_{1/2}}=\frac{0.693}{3.82}=0.181\ /d$
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2539,7 +2559,7 @@ $β=\frac{α}{1-α}=\frac{0.95}{1-0.95}=19$ .
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2565,4 +2585,5 @@ $H=Icos\ {30=22.5\times cos30=19.5\ μT}$
 
 ## status
 
+## category
 

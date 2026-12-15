@@ -21,7 +21,11 @@ B
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 2
 
@@ -94,6 +98,8 @@ B
 [হাসান স্যার-২০২৬, পৃ-১৮৪; উন্মেষ মেডিট্রিক্স, পৃ-১২৪]
 
 ## status
+
+correct
 
 ## category
 
@@ -222,7 +228,11 @@ B
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 10
 
@@ -246,6 +256,8 @@ C
 [হাসান স্যার-২০২৬, পৃ-৩৬৮; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১৩৮]
 
 ## status
+
+correct
 
 ## category
 
@@ -321,6 +333,8 @@ B
 
 ## status
 
+correct
+
 ## category
 
 ### Q 14
@@ -369,6 +383,8 @@ A
 [আজমল স্যার-২০২৬, পৃ-১৬২; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-২২৯]
 
 ## status
+
+correct
 
 ## category
 
@@ -419,6 +435,8 @@ A
 [আজমল স্যার-২০২৬, পৃ-২৬১; উন্মেষ মেডিট্রিক্স, পৃ-১৫৭]
 
 ## status
+
+correct
 
 ## category
 
@@ -1117,6 +1135,8 @@ B
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 45
@@ -1444,6 +1464,8 @@ C
 [ইসহাক স্যার-২০২৬, পৃ-২৩৮; উন্মেষ মেডিট্রিক্স, পৃ-৩৯]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1776,6 +1798,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 71
@@ -1799,6 +1823,8 @@ A
 নতুন সরকারের একজন মন্ত্রী হয়েছেন- কি মন্ত্রী হয়েছেন তা নির্দিষ্ট করে বলা হয়নি, তাই a হবে।
 
 ## status
+
+correct
 
 ## category
 
@@ -1920,6 +1946,8 @@ C
 "how a gentleman behaves" অংশটি "Behave" verb টি কীভাবে সম্পন্ন করতে হবে তা নির্দেশ করায় Adverbial Clause।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2117,6 +2145,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 85
@@ -2141,7 +2171,11 @@ B
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 86
 
@@ -2165,7 +2199,11 @@ C
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 87
 
@@ -2263,7 +2301,11 @@ D
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 91
 
@@ -2361,7 +2403,11 @@ A
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 95
 
@@ -2504,6 +2550,8 @@ C
 জেনে রাখো: মহিলাটির দাদার একমাত্র ছেলে মহিলার বাবা। আবার ছবির পুরুষের ভাইয়ের বাবা মহিলার দাদার একমাত্র ছেলে অর্থাৎ তারা তিনজন ভাই-বোন। মহিলাটি ছবির পুরুষের বোন।
 
 ## status
+
+incorrect
 
 ## category
 

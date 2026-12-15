@@ -2162,6 +2162,8 @@ S1V1 = S2V2 ⇒0.5V1 = 0.1V2 ⇒V2 V1 = 0.5 0.1 ⇒V2 = 5V1 ∴ΔV = 5V1 −V1 =
 
 ## status
 
+correct
+
 ## category
 
 ### Q 87

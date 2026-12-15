@@ -1668,6 +1668,8 @@ $∴$ অনুভূমিকের সাথে কোণ $=90^{\circ} -{sin}^
 
 ## status
 
+correct
+
 ## category
 
 ### Q 67

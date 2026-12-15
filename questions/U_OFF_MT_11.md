@@ -639,6 +639,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 25
@@ -803,6 +805,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 31
@@ -934,7 +938,11 @@ $S=\frac{10x}{M}=\frac{10\times 10}{32}=3.125\ M.$
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 36
 
@@ -986,6 +994,8 @@ A
 [হাজারী স্যার-২০২৬, পৃ-৩৩৪; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৭৬]
 
 ## status
+
+correct
 
 ## category
 
@@ -1305,7 +1315,11 @@ C
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 50
 

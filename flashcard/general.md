@@ -335,3 +335,9 @@ Somebody, someone, everybody etc. Indefinite Pronoun যুক্ত active voic
 <!-- color: #fff3a3 -->
 
 জেনে রাখো: স্তর তিনটি হল- জেলা পরিষদ, উপজেলা পরিষদ এবং ইউনিয়ন পরিষদ।
+
+### Card 230
+<!-- color: #ffd6e0 -->
+
+$Q=CV=40\times 8\ C=320\ C$
+[ইসহাক স্যার-২০২৬, পৃ-১৬১; মেডিকেল ফাইনাল টাচ, পৃ-২২০]

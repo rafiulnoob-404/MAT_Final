@@ -1401,6 +1401,8 @@ $\frac{δ}{δx}\left(\overrightarrow{r}\right)+\frac{δ}{δy}\left(\overrightarr
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 57

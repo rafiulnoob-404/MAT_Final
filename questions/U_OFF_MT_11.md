@@ -76,7 +76,11 @@ C
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 4
 
@@ -127,6 +131,8 @@ A
 [আজিবুর স্যার-২০২৬, পৃ-২৯৪; উন্মেষ মেডিট্রিক্স, পৃ-১৪৫]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -469,7 +475,11 @@ A
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 19
 
@@ -520,7 +530,11 @@ A
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 21
 
@@ -597,6 +611,8 @@ B
 [আজমল স্যার-২০২৬, পৃ-৪৮৩; উন্মেষ মেডিট্রিক্স, পৃ-৩১১]
 
 ## status
+
+correct
 
 ## category
 
@@ -679,6 +695,8 @@ D
 > হার্টের অ্যাটাক মানেই হৃদপিণ্ডের পেশীতে রক্ত সরবরাহ বন্ধ হওয়া—যার ধরণ STEMI, NSTEMI এবং Silent। আর TIA হলো মস্তিষ্কের সাথে সম্পর্কিত (Transient Ischemic Attack)।
 
 ## status
+
+correct
 
 ## category
 
@@ -1045,6 +1063,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 41
@@ -1094,6 +1114,8 @@ D
 [হাজারী স্যার-২০২৬, পৃ-৭০২; উন্মেষ মেডিট্রিক্স, পৃ-২২০]
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1200,7 +1222,11 @@ B
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 47
 
@@ -1381,6 +1407,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 54
@@ -1461,6 +1489,8 @@ $=\sqrt{49}\ =7\ N$
 [ইসহাক স্যার-২০২৬, পৃ-৭৩; উন্মেষ মেডিট্রিক্স, পৃ-২৯]
 
 ## status
+
+correct
 
 ## category
 
@@ -1639,6 +1669,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 64
@@ -1664,7 +1696,11 @@ A
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 65
 
@@ -1872,7 +1908,11 @@ A
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 73
 
@@ -1923,7 +1963,11 @@ D
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 75
 
@@ -2144,6 +2188,8 @@ D
 "Guarantee" বানানে শুরুতে "G-U-A", মাঝে একক "r", এবং শেষে দ্বৈত "ee" থাকে।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -2506,6 +2552,8 @@ A
 জেনে রাখো: রোগীর গোপনীয়তা রক্ষা করা চিকিৎসকের গুরুত্বপূর্ণ দায়িত্ব।
 
 ## status
+
+correct
 
 ## category
 

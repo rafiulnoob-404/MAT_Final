@@ -1436,6 +1436,8 @@ RD(II)-125; Sanguine অর্থ-আশাবাদী, আস্থাশী�
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 61

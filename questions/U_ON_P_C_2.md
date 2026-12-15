@@ -1068,6 +1068,8 @@ $w = \frac{MIt}{nF} = \frac{108 \times 6 \times 2400}{1 \times 96500} = 16.1\ g$
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 43

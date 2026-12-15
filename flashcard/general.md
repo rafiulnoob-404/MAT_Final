@@ -311,3 +311,16 @@ RD; (II)-184; ‘তিলকে তাল করা’ To make a mountain out o
 শরীরের ত্বকের দাদকে কী বলে? — Tinea corporis
 
 Alim-243; (সংক্রমিত অঙ্গ);কুঁচকির দাদ Tinea Cruris; মাথার ত্বকের দাদ Tinea Capitis; আঙ্গুলের পাশে এবং পায়ের আঙ্গুলের মাঝের দাদ Athlets foot বলে।
+
+### Card 223
+<!-- color: #ffd6e0 -->
+
+Somebody, someone, everybody etc. Indefinite Pronoun যুক্ত active voice কে Passive করতে এগুলো উঠে যায়। আবার, Active voice-এর verb have called (have +V_{3}) থাকায় Passive voice এ এটি 'have been called' (have + been + V_{3}) হবে।
+
+### Card 224
+<!-- color: #d4f5dd -->
+
+দুধের কেসিনোজেন কোন প্রোটিনের উদাহরণ? — ফসফোপ্রোটিন
+
+জেনে রাখো: মেটালোপ্রোটিন → সিডারোফিলিন ও সেলোপ্লাজিমিন; ক্রোমোপ্রোটিন → হিমোগ্লোবিন, ক্লোরোফিল; লিপোপ্রোটিন → মানুষের রক্তের প্লাজমা প্রোটিন।
+[হাসান স্যার-২০২৬, পৃ-১২৪; উন্মেষ মেডিট্রিক্স, পৃ-৮৪]

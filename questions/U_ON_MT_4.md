@@ -21,7 +21,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -81,6 +81,8 @@ B
 
 incorrect
 
+## category
+
 ### Q 4
 
 নিচের কোনটি ম্যালেরিয়া পরজীবীর এরিথ্রোসাইটিক সাইজোগনি সংশ্লিষ্ট?
@@ -103,7 +105,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -127,7 +129,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -152,7 +154,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -177,7 +179,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -201,7 +203,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -226,7 +228,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -250,7 +252,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -274,7 +276,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -298,7 +300,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -323,7 +325,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -348,7 +350,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -374,6 +376,8 @@ D
 
 correct
 
+## category
+
 ### Q 16
 
 ক্যারোটিড ধমনির ব্লকেজের ফলে রক্তনালি ফেটে মস্তিষ্কে রক্তক্ষরণ হয় কোনটিতে?
@@ -398,6 +402,8 @@ C
 
 correct
 
+## category
+
 ### Q 17
 
 নিচের কোন ব্যাকটেরিয়া সাইনুসাইটিসের জন্য দায়ী?
@@ -421,7 +427,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -446,7 +452,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -471,7 +477,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -496,7 +502,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -521,7 +527,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -545,7 +551,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -569,7 +575,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 24
 
@@ -593,7 +599,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -618,7 +624,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -643,7 +649,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -668,7 +674,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -692,7 +698,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -717,7 +723,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -742,7 +748,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -767,7 +773,7 @@ n = 2 হলে, $mvr=\frac{2h}{2\pi}=\frac{h}{\pi}$
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -795,7 +801,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 33
 
@@ -820,7 +826,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -845,7 +851,9 @@ A
 
 ## status
 
+correct
 
+## category
 
 ### Q 35
 
@@ -870,7 +878,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 36
 
@@ -895,7 +903,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -920,7 +928,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -945,7 +953,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -970,7 +978,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -995,7 +1003,7 @@ ${E}_{k}=\frac{3}{2}nRT=\frac{3}{2}\times \frac{3}{28}\times 8.314\times 302=403
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1019,7 +1027,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1045,7 +1053,7 @@ $∴{K}_{p}$ এর একক $\ ={atm}^{3}$
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1070,7 +1078,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1096,6 +1104,8 @@ C
 
 correct
 
+## category
+
 ### Q 45
 
 নিচের কোন জৈব যৌগটিতে কাইরাল কার্বন রয়েছে?
@@ -1119,7 +1129,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1144,7 +1154,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1169,7 +1179,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1194,7 +1204,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1221,7 +1231,7 @@ $=-1.10V$
 
 ## status
 
-
+## category
 
 ### Q 50
 
@@ -1246,7 +1256,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1271,7 +1281,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1297,7 +1307,7 @@ $=2\times {10}^{-4}\times 32\times 1000=6.4\ ppm$ .
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1322,7 +1332,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1347,7 +1357,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1371,7 +1381,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1396,7 +1406,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1422,7 +1432,7 @@ $∴v∝\sqrt{s}=\sqrt{4}=2$
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1450,7 +1460,7 @@ iii. ঘূর্ণন অক্ষের চারদিকে দৃঢ় �
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1476,7 +1486,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1501,7 +1511,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1526,7 +1536,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1551,7 +1561,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1575,7 +1585,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 64
 
@@ -1600,7 +1610,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1625,7 +1635,7 @@ $tan\ {δ=\frac{V}{H},tan\ {60^{\circ} =\frac{V}{H}∴V=\sqrt{3}\ H}}$
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1650,7 +1660,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1675,7 +1685,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1699,7 +1709,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1725,7 +1735,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1750,7 +1760,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1774,7 +1784,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 72
 
@@ -1798,7 +1808,7 @@ Indefinite Pronoun অনির্দিষ্ট ব্যক্তি বা �
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1823,7 +1833,7 @@ One of the + Superlative → "Very few + Plural Noun + Plural Verb + so/as + Pos
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1847,7 +1857,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1871,7 +1881,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 76
 
@@ -1895,7 +1905,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1921,6 +1931,8 @@ B
 
 correct
 
+## category
+
 ### Q 78
 
 Nobody wishes to be unhappy. (Make it interrogative)
@@ -1943,7 +1955,7 @@ Nobody/No one দিয়ে শুরু negative বাক্যকে interr
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1967,7 +1979,7 @@ Good morning/ Eid Mubarak/ Happy New Year ইত্যাদি জাতীয�
 
 ## status
 
-
+## category
 
 ### Q 80
 
@@ -1991,7 +2003,7 @@ Neither...nor/ either…or/ not only... but also ইত্যাদি Correlati
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2016,7 +2028,7 @@ Result from - কারণে ঘটা; Result in - ফলে ঘটা।
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2040,7 +2052,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2064,7 +2076,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2088,7 +2100,7 @@ Get one’s ideas across - নিজের ধারণা বা বক্ত�
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2114,6 +2126,8 @@ B
 
 correct
 
+## category
+
 ### Q 86
 
 বাংলাদেশের ‘দুর্যোগ ব্যবস্থাপনা আইন’ কবে প্রণীত হয়?
@@ -2136,7 +2150,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2160,7 +2174,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2184,7 +2198,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2208,7 +2222,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2232,7 +2246,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2256,7 +2270,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2280,7 +2294,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2306,6 +2320,8 @@ D
 
 correct
 
+## category
+
 ### Q 94
 
 বাংলাদেশ কোন আন্তর্জাতিক সংস্থার সদস্য নয়?
@@ -2328,7 +2344,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2352,7 +2368,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2376,7 +2392,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2400,7 +2416,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2420,11 +2436,9 @@ A
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2448,7 +2462,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2472,4 +2486,5 @@ A
 
 ## status
 
+## category
 

@@ -21,7 +21,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 2
 
@@ -46,7 +46,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 3
 
@@ -71,7 +71,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 4
 
@@ -96,7 +96,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 5
 
@@ -121,7 +121,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 6
 
@@ -145,7 +145,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 7
 
@@ -170,7 +170,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 8
 
@@ -195,7 +195,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 9
 
@@ -220,7 +220,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 10
 
@@ -245,7 +245,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 11
 
@@ -269,7 +269,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 12
 
@@ -293,7 +293,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 13
 
@@ -318,7 +318,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 14
 
@@ -343,7 +343,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 15
 
@@ -368,7 +368,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 16
 
@@ -393,7 +393,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 17
 
@@ -417,7 +417,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 18
 
@@ -441,7 +441,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 19
 
@@ -466,7 +466,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 20
 
@@ -491,7 +491,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 21
 
@@ -515,7 +515,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 22
 
@@ -539,7 +539,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 23
 
@@ -564,7 +564,9 @@ B
 
 ## status
 
+correct
 
+## category
 
 ### Q 24
 
@@ -588,7 +590,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 25
 
@@ -613,7 +615,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 26
 
@@ -637,7 +639,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 27
 
@@ -662,7 +664,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 28
 
@@ -688,7 +690,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 29
 
@@ -712,7 +714,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 30
 
@@ -737,7 +739,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 31
 
@@ -762,7 +764,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 32
 
@@ -789,6 +791,8 @@ C
 
 correct
 
+## category
+
 ### Q 33
 
 Carbonic anhydrase এ প্রাপ্ত trace element কোনটি?
@@ -812,7 +816,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 34
 
@@ -837,7 +841,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 35
 
@@ -863,6 +867,8 @@ B
 
 correct
 
+## category
+
 ### Q 36
 
 নিচের কোন আয়নের আকার সবচেয়ে ছোট?
@@ -886,7 +892,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 37
 
@@ -911,7 +917,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 38
 
@@ -936,7 +942,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 39
 
@@ -961,7 +967,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 40
 
@@ -990,7 +996,7 @@ $\frac{56\times 15}{100}=8.4\ g$
 
 ## status
 
-
+## category
 
 ### Q 41
 
@@ -1014,7 +1020,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 42
 
@@ -1039,7 +1045,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 43
 
@@ -1064,7 +1070,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 44
 
@@ -1089,7 +1095,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 45
 
@@ -1114,7 +1120,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 46
 
@@ -1139,7 +1145,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 47
 
@@ -1163,7 +1169,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 48
 
@@ -1188,7 +1194,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 49
 
@@ -1214,6 +1220,8 @@ C
 
 correct
 
+## category
+
 ### Q 50
 
 2 অণু ফরমালডিহাইড এবং সোডিয়াম হাইড্রোক্সাইড একত্রে উত্তপ্ত করা হলে কী পাওয়া যায়?
@@ -1236,7 +1244,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 51
 
@@ -1261,7 +1269,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 52
 
@@ -1285,7 +1293,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 53
 
@@ -1310,7 +1318,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 54
 
@@ -1337,7 +1345,7 @@ $∴1\ mole$ পানির তড়িৎ বিশ্লেষণে $\frac{
 
 ## status
 
-
+## category
 
 ### Q 55
 
@@ -1362,7 +1370,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 56
 
@@ -1387,7 +1395,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 57
 
@@ -1415,7 +1423,7 @@ $⇒θ=45^{\circ}$
 
 ## status
 
-
+## category
 
 ### Q 58
 
@@ -1440,7 +1448,7 @@ $t=\frac{{v}_{0}sinθ}{g}=\frac{50\times \frac{1}{\sqrt{2}}}{9.8}=3.6\ s.$
 
 ## status
 
-
+## category
 
 ### Q 59
 
@@ -1465,7 +1473,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 60
 
@@ -1490,7 +1498,7 @@ $F∝\frac{{m}_{1}{m}_{2}}{{d}^{2}}$
 
 ## status
 
-
+## category
 
 ### Q 61
 
@@ -1515,7 +1523,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 62
 
@@ -1540,7 +1548,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 63
 
@@ -1566,6 +1574,8 @@ C
 ## status
 
 correct
+
+## category
 
 ### Q 64
 
@@ -1593,7 +1603,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 65
 
@@ -1617,7 +1627,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 66
 
@@ -1642,7 +1652,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 67
 
@@ -1667,7 +1677,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 68
 
@@ -1692,7 +1702,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 69
 
@@ -1717,7 +1727,7 @@ $T=\frac{0.693}{λ}⇒λ=\frac{0.693}{T}=\frac{0.693}{2.70}=0.257\ {d}^{-1}$
 
 ## status
 
-
+## category
 
 ### Q 70
 
@@ -1743,7 +1753,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 71
 
@@ -1769,6 +1779,8 @@ A
 
 incorrect
 
+## category
+
 ### Q 72
 
 The boy reads a book. What kind of verb 'read' in the sentence is?
@@ -1791,7 +1803,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 73
 
@@ -1815,7 +1827,7 @@ Provided (যদি অর্থে) এখানে দুটি স্বা�
 
 ## status
 
-
+## category
 
 ### Q 74
 
@@ -1839,7 +1851,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 75
 
@@ -1865,6 +1877,8 @@ Direct speech এ Present indefinite থাকলে indirect speech এ Past in
 
 incorrect
 
+## category
+
 ### Q 76
 
 Everything including the books ____ bought.
@@ -1887,7 +1901,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 77
 
@@ -1911,7 +1925,7 @@ Third Conditional: Had + Subject+ V_{3 ,}Sub+ would/could/might + have+ V_{3}._{
 
 ## status
 
-
+## category
 
 ### Q 78
 
@@ -1935,7 +1949,7 @@ Stop doing something অর্থ হলো কোনো কাজ করা ব
 
 ## status
 
-
+## category
 
 ### Q 79
 
@@ -1961,6 +1975,8 @@ A
 
 incorrect
 
+## category
+
 ### Q 80
 
 The antonym of ‘Imprudent’ is-
@@ -1983,7 +1999,7 @@ Imprudent শব্দের অর্থ অবিচক্ষণ বা নি
 
 ## status
 
-
+## category
 
 ### Q 81
 
@@ -2007,7 +2023,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 82
 
@@ -2031,7 +2047,7 @@ Make up for একটি সুপরিচিত phrasal verb যার অর�
 
 ## status
 
-
+## category
 
 ### Q 83
 
@@ -2055,7 +2071,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 84
 
@@ -2079,7 +2095,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 85
 
@@ -2103,7 +2119,7 @@ Stories কোনো ব্যক্তি নয়, তাই এর পরে
 
 ## status
 
-
+## category
 
 ### Q 86
 
@@ -2127,7 +2143,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 87
 
@@ -2151,7 +2167,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 88
 
@@ -2175,7 +2191,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 89
 
@@ -2199,7 +2215,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 90
 
@@ -2223,7 +2239,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 91
 
@@ -2243,11 +2259,9 @@ B
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 92
 
@@ -2271,7 +2285,7 @@ B
 
 ## status
 
-
+## category
 
 ### Q 93
 
@@ -2295,7 +2309,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 94
 
@@ -2319,7 +2333,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 95
 
@@ -2339,11 +2353,9 @@ B
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 96
 
@@ -2367,7 +2379,7 @@ C
 
 ## status
 
-
+## category
 
 ### Q 97
 
@@ -2391,7 +2403,7 @@ D
 
 ## status
 
-
+## category
 
 ### Q 98
 
@@ -2415,7 +2427,7 @@ A
 
 ## status
 
-
+## category
 
 ### Q 99
 
@@ -2435,11 +2447,9 @@ C
 
 ## explanation
 
-
-
 ## status
 
-
+## category
 
 ### Q 100
 
@@ -2459,8 +2469,9 @@ C
 
 ## explanation
 
-
-
 ## status
 
 skipped
+
+## category
+

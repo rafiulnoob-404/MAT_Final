@@ -1494,6 +1494,8 @@ $F∝\frac{{m}_{1}{m}_{2}}{{d}^{2}}$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 61

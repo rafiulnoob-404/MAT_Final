@@ -958,6 +958,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 39
@@ -1306,6 +1308,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 53
@@ -1379,6 +1383,8 @@ A
 [হাজারী স্যার-২০২৬, পৃ-৩৩৩; উন্মেষ মেডিট্রিক্স, পৃ-১২৭]
 
 ## status
+
+correct
 
 ## category
 
@@ -1709,6 +1715,8 @@ D
 [ইসহাক স্যার-২০২৬, পৃ-৬৫০; উন্মেষ মেডিট্রিক্স, পৃ-১১৬]
 
 ## status
+
+correct
 
 ## category
 

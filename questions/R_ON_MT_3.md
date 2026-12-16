@@ -842,6 +842,8 @@ RD; (I)-১৬৮; সংবিধানের ৬৫(৩) অনুচ্ছে
 
 ## status
 
+correct
+
 ## category
 
 ### Q 36

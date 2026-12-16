@@ -248,6 +248,8 @@ A
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 11
@@ -869,6 +871,8 @@ B
 $(+1) + (+3) + S \times 4 = 0 \Rightarrow 4S = -4 \Rightarrow S = -1$
 
 ## status
+
+correct
 
 ## category
 

@@ -428,6 +428,8 @@ RD-46; ৩ মার্চ স্বাধীনতার ইশতেহার 
 
 ## status
 
+correct
+
 ## category
 
 ### Q 19

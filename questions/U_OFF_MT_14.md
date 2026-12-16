@@ -860,6 +860,8 @@ C
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 36

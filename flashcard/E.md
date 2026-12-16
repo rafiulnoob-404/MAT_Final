@@ -186,3 +186,30 @@ Active Voice-এর Subject-এ Indefinite Pronoun থাকলে Passive Voice
 | :--- | :--- |
 | **Subject বর্জন** | Active Voice-এর Subject যদি <mark>`somebody`</mark>, <mark>`someone`</mark>, <mark>`everybody`</mark> বা এই জাতীয় অন্যান্য Indefinite Pronoun হয়, তবে Passive Voice-এ তা সম্পূর্ণভাবে উঠে যায় (বাদ পড়ে)। |
 | **Tense অনুযায়ী Verb-এর রূপান্তর** | Active Voice-এ যদি <mark>`have called`</mark> ($have + V_3$) থাকে, তবে Passive Voice-এ তা পরিবর্তিত হয়ে <mark>`have been called`</mark> ($have + been + V_3$) হবে। |
+
+### Card 243
+<!-- color: #ead9ff -->
+
+### Subordinate Adverbial Clause বিশ্লেষণ
+
+**সঠিক উত্তর:** C. adverbial clause
+
+| অপশন | বৈশিষ্ট্য | বর্তমান বাক্যে প্রযোজ্যতা |
+| :--- | :--- | :--- |
+| **C. Adverbial Clause** (সঠিক) | Verb/Adjective/Adverb-কে modify করে (সময়, স্থান, কারণ, শর্ত, ধরণ ইত্যাদি প্রকাশ করে) | "Behave" verb-কে <mark>manner (পদ্ধতি বা ধরণ)</mark> অনুযায়ী বিশেষিত করেছে। |
+| **A. Noun Clause** | বাক্যে subject, object বা complement হিসেবে বসে এবং 'what'/'who'-এর উত্তর দেয় | ভুল; কারণ এটি object নয়, verb-কে modify করছে। (যেমন: *I know how a gentleman behaves* - এখানে এটি noun clause)। |
+| **B. Adjective Clause** | কোনো Noun বা Pronoun-কে modify করে এবং relative pronoun (who, which, that) দ্বারা শুরু হয় | ভুল; এটি noun/pronoun-কে নির্দেশ করছে না। |
+| **D. Principal Clause** | স্বাধীনভাবে অর্থ প্রকাশ করে, অন্য clause-এর উপর নির্ভরশীল নয় | ভুল; এটি একটি আশ্রিত বা <mark>Subordinate clause</mark>, যা মূল verb-এর উপর নির্ভরশীল। |
+
+---
+
+### মূল ব্যাকরণগত কারণ
+* **Clause-এর সংজ্ঞা:** নিজস্ব subject ও finite verb থাকা বাক্যের অংশ যা বৃহত্তর বাক্যের অংশ হিসেবে কাজ করে।
+* **প্রশ্ন করার নিয়ম:** প্রদত্ত বাক্যের মূল verb "Behave" (উহ্য subject 'You')-কে প্রশ্ন করা হয়—**"কীভাবে আচরণ করবে?"** (How to behave?)।
+* **উত্তর:** **"how a gentleman behaves"** অংশটি আসায় এটি <mark>Adverbial Clause of Manner</mark>-এর কাজ করছে।
+
+---
+
+> **মনে রাখার কৌশল:**
+> Verb-কে **কখন (When), কোথায় (Where), কেন (Why), কীভাবে (How)** প্রশ্ন করে Adverbial clause চিনতে হয়।
+> * **হীরক জয়ন্তী সূত্র (Manner = How):** *Behave* verb-কে *how* দিয়ে প্রশ্ন করায় সঠিক উত্তর পাওয়া গেছে।

@@ -1895,6 +1895,8 @@ Moon (চাঁদ) তার স্নিগ্ধতা ও সৌন্দর
 
 ## status
 
+correct
+
 ## category
 
 ### Q 78

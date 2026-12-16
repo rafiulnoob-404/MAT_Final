@@ -1110,6 +1110,8 @@ $4\times 8+m\times \left(-4\right)=0$ বা $m=8$ .
 
 ## status
 
+correct
+
 ## category
 
 ### Q 45

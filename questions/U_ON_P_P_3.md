@@ -330,6 +330,8 @@ C
 
 ## status
 
+correct
+
 ## category
 
 ### Q 14

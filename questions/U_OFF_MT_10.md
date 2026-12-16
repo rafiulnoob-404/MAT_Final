@@ -2061,6 +2061,8 @@ B
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 84

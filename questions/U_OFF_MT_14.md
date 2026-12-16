@@ -1384,6 +1384,8 @@ Option (b) সঠিক বানান Repetition (e হবে); Option (c) স
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 57

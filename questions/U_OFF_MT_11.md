@@ -960,7 +960,7 @@ $S=\frac{10x}{M}=\frac{10\times 10}{32}=3.125\ M.$
 
 ## status
 
-incorrect
+correct
 
 ## category
 

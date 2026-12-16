@@ -340,3 +340,30 @@ Alim-243; (সংক্রমিত অঙ্গ);কুঁচকির দা�
 সর্বাধিক উচ্চতায় উলম্ব বেগ শূন্য।
 আনুভূমিক বেগ $=3cos60^{\circ} \ =\frac{3}{2}\ m{s}^{-1}$ _{}
 [ইসহাক স্যার-২০২৬, পৃ-২২৫; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-৩৭]
+
+### Card 243
+<!-- color: #ead9ff -->
+
+# Subordinate Adverbial Clause
+
+**সঠিক উত্তর: C. adverbial clause**
+
+এই বাক্যে underlined অংশটি হলো <mark>adverbial clause</mark>। নিচে এর বিস্তারিত কারণ ও ব্যাকরণগত বিশ্লেষণ দেওয়া হলো:
+
+একটি clause হলো বাক্যের এমন একটি অংশ যার নিজস্ব subject এবং finite verb থাকে এবং যা বৃহত্তর বাক্যের একটি অংশ হিসেবে কাজ করে। প্রদত্ত বাক্যে "Behave" হলো একটি imperative sentence-এর মূল verb (যাতে একটি উহ্য subject 'You' রয়েছে)। এরপর প্রশ্ন করা যাক—"কীভাবে আচরণ করবে?" (How to behave?)। এর উত্তরে বসেছে **"how a gentleman behaves"** অংশটি। 
+
+যেহেতু এই clause-টি মূল verb-কে <mark>manner (পদ্ধতি বা ধরণ)</mark> নির্দেশ করে বিশেষিত করছে, তাই এটি একটি <mark>Adverbial Clause of Manner</mark>-এর কাজ করছে। কোনো clause যখন বাক্যের verb, adjective বা অন্য কোনো adverb-কে modify করে (সময়, স্থান, কারণ, শর্ত বা ধরণ প্রকাশ করে), তখন তাকে **Adverbial Clause** বলা হয়।
+
+---
+
+### অন্যান্য অপশনগুলোর বিশ্লেষণ:
+
+* **A. noun clause:** এটি ভুল। Noun clause বাক্যে সাধারণত subject, object বা complement হিসেবে কাজ করে এবং সাধারণত 'what' বা 'who' এর উত্তর দেয়। এখানে এটি verb-কে modify করছে, তাই এটি noun clause হতে পারে না। এটি noun clause হতে পারত যদি বাক্যটি এমন হতো: "I know *how a gentleman behaves*." (এখানে এটি object হিসেবে কাজ করেছে)।
+* **B. adjective clause:** এটি ভুল। Adjective clause (বা relative clause) সবসময় কোনো noun বা pronoun-কে modify করে এবং সাধারণত who, which, that ইত্যাদি relative pronoun দ্বারা শুরু হয়। 
+* **D. Principal clause:** এটি ভুল। Principal clause (বা Independent clause) স্বাধীনভাবে নিজের অর্থ প্রকাশ করতে পারে এবং অন্য কোনো clause-এর উপর নির্ভর করে না। কিন্তু প্রদত্ত বাক্যে "how a gentleman behaves" অংশটি একটি আশ্রিত বা <mark>Subordinate clause</mark>, যা সম্পূর্ণ অর্থ প্রকাশের জন্য মূল verb "Behave"-এর উপর নির্ভরশীল।
+
+---
+
+**মনে রাখার কৌশল:** 
+Adverbial clause চেনার জন্য বাক্যের verb-কে **কখন (When), কোথায় (Where), কেন (Why), কীভাবে (How)** ইত্যাদি প্রশ্ন করতে হয়। 
+* **হীরক জয়ন্তী সূত্র (Manner = How):** Verb-কে **"কীভাবে"** প্রশ্ন করলে যে উত্তর বা clause পাওয়া যায়, তা সাধারণত **Adverbial Clause of Manner** হয়। এখানে *Behave* (আচরণ করা) verb-কে *how* দিয়ে প্রশ্ন করায় সঠিক উত্তর পাওয়া গেছে।

@@ -92,6 +92,8 @@ Ha-184; (সুপ্তাবস্থা); Plasmodium falciparum $→$ ৮-১
 
 ## status
 
+correct
+
 ## category
 
 ### Q 5

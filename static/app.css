@@ -543,55 +543,83 @@ html[data-view=landing] .shell,html[data-view=landing] #pad-fab,html[data-view=l
 .gl-bg{display:none}
 html[data-ui=glass]{
  color-scheme:dark;
- --gl-base:color-mix(in srgb,var(--ac) 10%,#040c0f);
- --b1:color-mix(in srgb,var(--ac) 46%,#05302e);
- --b2:color-mix(in srgb,var(--ac) 34%,#073b5c);
- --b3:color-mix(in srgb,var(--ac) 30%,#0a2c1c);
- --bo:.75;
+ --gl-base:color-mix(in srgb,var(--ac) 8%,#030b0e);
+ --b1:color-mix(in srgb,var(--ac) 62%,#041a1c);
+ --b2:color-mix(in srgb,#2563eb 55%,#03101c);
+ --b3:color-mix(in srgb,#16a34a 50%,#03140b);
+ --bo:.85;
  --bg:rgba(255,255,255,.08);--s1:transparent;--s2:transparent;
- --tx:#f1faf8;--mut:rgba(228,242,240,.74);--track:rgba(255,255,255,.2);
+ --tx:#f1faf8;--mut:rgba(228,242,240,.76);--track:rgba(255,255,255,.2);
  --ok:#6ee7a1;--okb:rgba(52,211,153,.26);--bad:#ff8f8f;--badb:rgba(248,113,113,.26);--amb:#fcd34d;
- --gl-fill:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%);
+ /* homepage glass box, verbatim */
+ --gl-filter:url(#liquid-glass-distortion);
+ --gl-sh:0 24px 96px rgba(31,38,135,.25);
  --gl-rim:rgba(255,255,255,.25);--gl-hi:rgba(255,255,255,.5);
- --gl-sh:0 10px 30px rgba(0,10,14,.35);
  --gl-ctl:rgba(255,255,255,.15);--gl-ctl-hi:rgba(255,255,255,.25);--gl-ctl-brd:rgba(255,255,255,.35);
  --gl-well:rgba(0,0,0,.24);--gl-field:rgba(255,255,255,.18);--gl-field-brd:rgba(255,255,255,.4);
- --gl-panel:rgba(8,26,30,.78);
+ --gl-panel:rgba(4,20,24,.5);
  --gl-pill:rgba(255,255,255,.92);--gl-pill-tx:#1a1a1a;
  background:var(--gl-base)}
+@supports (color:hsl(from red h s l)){
+ html[data-ui=glass]{
+  --b2:hsl(from var(--ac) calc(h + 50) calc(s * .8) calc(l * .55));
+  --b3:hsl(from var(--ac) calc(h - 50) calc(s * .8) calc(l * .5))}
+}
 html[data-ui=glass][data-theme=light]{
- --gl-base:color-mix(in srgb,var(--ac) 26%,#0a262b);
- --b1:color-mix(in srgb,var(--ac) 70%,#0a4a46);
- --b2:color-mix(in srgb,var(--ac) 50%,#0a5a8a);
- --b3:color-mix(in srgb,var(--ac) 45%,#0f4a2a);--bo:.6}
+ --gl-base:color-mix(in srgb,var(--ac) 24%,#0a262b);
+ --b1:color-mix(in srgb,var(--ac) 75%,#0a4a46);
+ --b2:color-mix(in srgb,#2563eb 70%,#0a3a5c);
+ --b3:color-mix(in srgb,#16a34a 65%,#0a3a22);--bo:.7}
+@supports (color:hsl(from red h s l)){
+ html[data-ui=glass][data-theme=light]{
+  --b2:hsl(from var(--ac) calc(h + 50) calc(s * .85) calc(l * .75));
+  --b3:hsl(from var(--ac) calc(h - 50) calc(s * .85) calc(l * .68))}
+}
+/* "Lite" refraction: keeps the whole shape, drops only the SVG distortion + the 96px shadow */
+html[data-ui=glass][data-gl=lite]{--gl-filter:none;--gl-sh:0 10px 30px rgba(0,10,14,.35)}
 html[data-ui=glass] body{background:transparent}
 
-/* backdrop: static flat-colour circles, tinted by the accent colour */
+/* backdrop: three static colour spots (accent, +hue, -hue), no animation */
 html[data-ui=glass] .gl-bg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--gl-base);contain:strict}
 .gl-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--bo);transform:translateZ(0)}
-.gl-bg i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-14vmax;background:var(--b1)}
-.gl-bg i:nth-child(2){width:44vmax;height:44vmax;right:-12vmax;top:10vh;background:var(--b2)}
-.gl-bg i:nth-child(3){width:48vmax;height:48vmax;left:20vw;bottom:-24vmax;background:var(--b3)}
+.gl-bg i:nth-child(1){width:46vmax;height:46vmax;left:-10vmax;top:-12vmax;background:var(--b1)}
+.gl-bg i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:18vh;background:var(--b2)}
+.gl-bg i:nth-child(3){width:44vmax;height:44vmax;left:26vw;bottom:-22vmax;background:var(--b3)}
 .gl-bg i:nth-child(4){display:none}
 
-/* boxes (homepage glass box) */
-html[data-ui=glass] .card,html[data-ui=glass] nav,html[data-ui=glass] .menu,html[data-ui=glass] #pad-panel,html[data-ui=glass] .lp-top{
- background:var(--gl-fill);border:1px solid var(--gl-rim);box-shadow:var(--gl-sh),inset 0 1px 0 var(--gl-hi)}
-html[data-ui=glass] .card{border-radius:26px}
-/* blur only on the few floating panels (cheap); cards rely on the soft backdrop */
-html[data-ui=glass] nav,html[data-ui=glass] .menu,html[data-ui=glass] #pad-panel,html[data-ui=glass] .lp-top,html[data-ui=glass] .modal .card{
- -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-html[data-ui=glass] .modal{background:rgba(2,12,16,.55)}
-html[data-ui=glass] .modal .card,html[data-ui=glass] #pad-panel{background:var(--gl-panel)}
-html[data-ui=glass] #toast{background:var(--gl-panel);border:1px solid var(--gl-rim);box-shadow:var(--gl-sh)}
+/* ---- boxes: the complete homepage .liquid-glass recipe ----
+   element : isolation, 28px radius, 0 24px 96px shadow + inset top highlight
+   ::before: 1px rim + 135deg white tint (z 0)
+   ::after : blur(6px) backdrop + SVG distortion (z -1)               */
+html[data-ui=glass] .card,html[data-ui=glass] .note,html[data-ui=glass] nav,html[data-ui=glass] .menu,html[data-ui=glass] #pad-panel,
+html[data-ui=glass] .lp-top,html[data-ui=glass] #toast,html[data-ui=glass] .lp-note{
+ isolation:isolate;box-sizing:border-box;border:0;background:none!important;
+ box-shadow:var(--gl-sh),inset 0 1px 0 var(--gl-hi)}
+html[data-ui=glass] .card,html[data-ui=glass] .lp-top{position:relative}
+html[data-ui=glass] .lp-ring{position:absolute}
+@media(min-width:821px){html[data-ui=glass] nav{position:relative}}
+@media(max-width:620px){html[data-ui=glass] .lp-ring,html[data-ui=glass] .lp-note{position:relative}}
+html[data-ui=glass] .card,html[data-ui=glass] .note{border-radius:28px}
+html[data-ui=glass] .tile{border-radius:22px}
+html[data-ui=glass] .card::before,html[data-ui=glass] .note::before,html[data-ui=glass] nav::before,html[data-ui=glass] .menu::before,
+html[data-ui=glass] #pad-panel::before,html[data-ui=glass] .lp-top::before,html[data-ui=glass] #toast::before,html[data-ui=glass] .lp-note::before{
+ content:"";position:absolute;inset:0;left:0;top:0;width:auto;height:auto;aspect-ratio:auto;z-index:0;border-radius:inherit;
+ border:1px solid var(--gl-rim);pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%)}
+html[data-ui=glass] .card::after,html[data-ui=glass] .note::after,html[data-ui=glass] nav::after,html[data-ui=glass] .menu::after,
+html[data-ui=glass] #pad-panel::after,html[data-ui=glass] .lp-top::after,html[data-ui=glass] #toast::after,html[data-ui=glass] .lp-note::after{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ filter:var(--gl-filter);-webkit-filter:var(--gl-filter)}
+/* dialogs / pad: a little extra darkness under the glass so text stays readable */
+html[data-ui=glass] .modal{background:rgba(2,12,16,.5)}
+html[data-ui=glass] .modal .card,html[data-ui=glass] #pad-panel{background:var(--gl-panel)!important}
 html[data-ui=glass] .rwrap{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
 
 /* nothing moves or lifts in the app */
 html[data-ui=glass] .card,html[data-ui=glass] .tile,html[data-ui=glass] .btn,html[data-ui=glass] .chip,html[data-ui=glass] .opt,
 html[data-ui=glass] .ibtn,html[data-ui=glass] .lnk,html[data-ui=glass] nav button,html[data-ui=glass] .note,html[data-ui=glass] #pad-fab,
 html[data-ui=glass] .pad-bg{transform:none!important;transition:none}
-html[data-ui=glass] .card:hover,html[data-ui=glass] .card:active,html[data-ui=glass] .btn:active,html[data-ui=glass] .chip:active,
-html[data-ui=glass] .ibtn:active,html[data-ui=glass] .lnk:active,html[data-ui=glass] .tile:active,html[data-ui=glass] #pad-fab:active{transform:none!important}
 
 /* wells + fields (homepage input look) */
 html[data-ui=glass] .inset,html[data-ui=glass] .track,html[data-ui=glass] .ustat,html[data-ui=glass] .practice-scope,
@@ -653,14 +681,14 @@ html[data-ui=glass] mark{background:#fde68a;color:#1a1a1a}
 html[data-ui=glass] .stem img,html[data-ui=glass] .opt img,html[data-ui=glass] .sol img{filter:invert(1) hue-rotate(180deg)}
 html[data-ui=glass] .cd{background:rgba(255,255,255,.18)}
 
-/* flashcards: glass box, the card colour becomes a left edge */
-html[data-ui=glass] .note,html[data-ui=glass] .lp-note{
- background:var(--gl-fill)!important;color:var(--tx);border:1px solid var(--gl-rim);border-left:6px solid var(--nc,#fff3a3);
- box-shadow:var(--gl-sh),inset 0 1px 0 var(--gl-hi)}
-html[data-ui=glass] .note::before{background:rgba(255,255,255,.06)}
+/* flashcards: same complete glass box; the card colour is a crisp stripe on the left of the rim layer */
+html[data-ui=glass] .note,html[data-ui=glass] .lp-note{color:var(--tx)}
+html[data-ui=glass] .note::before,html[data-ui=glass] .lp-note::before{
+ background:linear-gradient(var(--nc,#fff3a3),var(--nc,#fff3a3)) left top/6px 100% no-repeat,linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%)}
 html[data-ui=glass] .note .nid{color:var(--mut)}
 html[data-ui=glass] .note .na button{background:var(--gl-ctl);color:var(--tx);border:1px solid var(--gl-ctl-brd)}
 html[data-ui=glass] .note .nsb,html[data-ui=glass] .note .nsb-tag{background:var(--gl-ctl);color:var(--tx);border:1px solid var(--gl-ctl-brd);box-shadow:none}
+html[data-ui=glass] .nsb-wrap::after{color:var(--tx)}
 html[data-ui=glass] .note td,html[data-ui=glass] .note th{border-color:rgba(255,255,255,.3)}
 html[data-ui=glass] .note blockquote{border-left-color:var(--ac);background:rgba(0,0,0,.2)}
 html[data-ui=glass] .note code,html[data-ui=glass] .note pre{background:rgba(0,0,0,.3)}

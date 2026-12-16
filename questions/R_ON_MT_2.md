@@ -1556,6 +1556,8 @@ RD-107; Irrelevant (অপ্রাসঙ্গিক) = Germane.
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 66

@@ -1776,6 +1776,8 @@ A
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 72

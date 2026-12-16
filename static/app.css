@@ -15,8 +15,23 @@ u,ins{text-decoration-line:underline;text-decoration-color:currentColor;text-dec
 .inset{box-shadow:inset 4px 4px 9px var(--s1),inset -4px -4px 9px var(--s2)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
 .big{font-size:2rem;font-weight:800;line-height:1.15}
-#goprs-n .pr-n{font-size:1.5rem;font-weight:800;color:var(--fg);line-height:1.15}
-#goprs b{display:inline-flex;align-items:center;gap:6px}
+/* dashboard pull-request card: full-width sibling like #gostar, so it needs
+   its own bottom gap or the soft shadows run into the donut card below */
+#goprs{margin-bottom:18px}
+#goprs>b{display:flex;align-items:center;gap:8px}
+.pr-body{display:flex;flex-direction:column;gap:8px;margin-top:8px;min-width:0}
+.pr-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr-n{font-size:1.5rem;font-weight:800;color:var(--tx);line-height:1.15;font-variant-numeric:tabular-nums}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pr-lab{font-size:.78rem;font-weight:700}
+.pr-chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:800;padding:4px 11px;border-radius:999px;color:var(--ok);background:var(--okb);text-decoration:none;box-shadow:inset 2px 2px 5px var(--s1),inset -2px -2px 5px var(--s2)}
+.pr-chip.pr-open{color:#fff;background:var(--ac);box-shadow:3px 3px 7px var(--s1),-3px -3px 7px var(--s2)}
+[data-theme=dark] .pr-chip.pr-open{background:var(--s2);color:var(--tx)}
+.pr-chip:hover{text-decoration:underline}
+[data-theme=dark] .pr-chip.pr-done{color:var(--tx)}
+.pr-all{align-self:flex-start;font-size:.82rem;font-weight:800;color:var(--ac);text-decoration:none}
+.pr-all:hover{text-decoration:underline}
+[data-theme=dark] .pr-all{color:var(--tx)}
 .up{color:var(--ok)}.dn{color:var(--bad)}.sk{color:var(--amb)}
 .rwrap{border-radius:50%;padding:8px;background:var(--bg);box-shadow:6px 6px 14px var(--s1),-6px -6px 14px var(--s2);display:inline-flex;max-width:100%}
 .rwrap svg{max-width:100%;height:auto}

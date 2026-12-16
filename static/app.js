@@ -88,30 +88,41 @@ const sbk=q=>q.ph==='MT'?'MT':q.sb;
 let dashRaf=0;
 let dashStop=false;
 let prCache=null;
-async function loadOpenPRs(){
+const PR_REFRESH=20000;   // the server caches for 60s; re-check after 20s
+function prPaint(){
+ const box=$('#goprs-n'),card=$('#goprs');if(!box)return;
+ if(!prCache){box.textContent='Checking GitHub…';return}
+ if(prCache.error){box.textContent='Pull request status unavailable';return}
+ const open=r=>r?`<div class="pr-line"><span class="pr-n">${r.count}</span> <span class="mut">open pull request${r.count===1?'':'s'}</span></div>`:'';
+ const ea=t=>esc(t).replace(/"/g,'&quot;');
+ const chip=(p,label,cls)=>{
+  const tip=[p.title||'',p.branch?'branch: '+p.branch:'',p.merged_at?'merged '+String(p.merged_at).slice(0,10):''].filter(Boolean).join(' · ');
+  return `<a class="pr-chip ${cls}" href="${ea(p.url||'#')}" target="_blank" rel="noopener" title="${ea(tip)}">${label}</a>`};
+ const openChips=(prCache.open_prs||[]).map(p=>chip(p,'PR #'+p.number+' open','pr-open')).join('');
+ const mergedChips=(prCache.merged||[]).map(p=>chip(p,'PR #'+p.number+' merged','pr-done')).join('');
+ const repo=prCache.repo||'rafiulnoob-404/MAT_Final';
+ box.innerHTML=(prCache.count?open(prCache):`<div class="pr-line mut">No open pull requests</div>`)
+  +(openChips?`<div class="pr-chips">${openChips}</div>`:'')
+  +(mergedChips?`<div class="pr-chips"><span class="pr-lab mut">Merged</span>${mergedChips}</div>`:'')
+  +`<a class="pr-all" href="${ea('https://github.com/'+repo+'/pulls')}" target="_blank" rel="noopener">View all pull requests ›</a>`;
+ if(card){
+  const nums=(prCache.open_prs||[]).map(x=>'#'+x.number).join(' ');
+  const done=(prCache.merged||[]).map(x=>'#'+x.number).join(' ');
+  card.title=(nums?'Open: '+nums:'No open PRs')+(done?' · Merged: '+done:'');
+ }
+}
+async function loadOpenPRs(force){
  const box=$('#goprs-n');if(!box)return;
- if(prCache&&!prCache.error){
-  const card=$('#goprs'),nums=(prCache.open_prs||[]).map(x=>'#'+x.number).join(' ');
-  box.innerHTML=prCache.count?`<b class="pr-n">${prCache.count}</b> open pull request${prCache.count===1?'':'s'} · tap to view on GitHub`:'No open pull requests';
-  if(card&&nums)card.title='Open: '+nums;
-  return}
- box.textContent='Checking GitHub…';
+ if(prCache&&!prCache.error&&!force&&Date.now()-(prCache.t||0)<PR_REFRESH){prPaint();return}
+ if(!prCache)box.textContent='Checking GitHub…';else prPaint();
  try{
   const r=await getJSON('/api/github/prs');
-  if(r.error){
-   prCache={count:0,open_prs:[],repo:r.repo||'',error:r.error};
-   box.textContent='Pull request status unavailable';
-   return}
-  prCache=r;
-  box.innerHTML=r.count
-   ?`<b class="pr-n">${r.count}</b> open pull request${r.count===1?'':'s'} · tap to view on GitHub`
-   :'No open pull requests';
-  const card=$('#goprs'),nums=(r.open_prs||[]).map(x=>'#'+x.number).join(' ');
-  if(card&&nums)card.title='Open: '+nums;
+  if(r.error)prCache={count:0,open_prs:[],merged:[],repo:r.repo||'',error:r.error,t:Date.now()};
+  else prCache={...r,t:Date.now()};
  }catch(e){
-  prCache={count:0,open_prs:[],repo:'',error:'Could not load pull requests'};
-  box.textContent='Pull request status unavailable';
+  prCache={count:0,open_prs:[],merged:[],repo:'',error:'Could not load pull requests',t:Date.now()};
  }
+ prPaint();
 }
 /* Stars are drawn, not typed: the Bangla webfonts we load have no U+2605, so a
    text star came out as an empty box on some phones. */
@@ -133,17 +144,19 @@ function dash(){
   <div class="card rc"><span class="rwrap">${ring(att)}</span><div><div class="mut">Attempted</div><div class="mut">${cnt(a.a)} / ${cnt(a.t)}</div></div></div></div>
   <div class="g2">${coach}</div>
   <div class="card click" id="gostar"><b>${starSVG(15)}<span>Practice starred</span></b><div class="mut">${cnt(starredCount())} starred question${starredCount()===1?'':'s'} across every file · practise just those</div></div>
-  <div class="card click" id="goprs" role="button" tabindex="0" aria-label="Open pull requests on GitHub"><b>Open pull requests</b><div class="mut" id="goprs-n">Checking GitHub…</div></div>
+  <div class="card click" id="goprs"><b>Pull requests</b><div class="pr-body" id="goprs-n">Checking GitHub…</div></div>
   <div class="card donut"><span class="rwrap" style="padding:12px"><svg width="124" height="124" viewBox="0 0 124 124"><circle r="${R}" cx="62" cy="62" fill="none" style="stroke:var(--track)" stroke-width="14"/>${arc(a.c,'--ok')}${arc(a.i,'--bad')}${arc(a.s,'--amb')}</svg></span>
   <div class="leg"><div><b class="up">${cnt(a.c)}</b> correct</div><div><b class="dn">${cnt(a.i)}</b> incorrect</div><div><b class="sk">${cnt(a.s)}</b> skipped</div><div><b>${cnt(a.t-a.a)}</b> unattempted</div></div></div>`;
  $('#gofiles').onclick=()=>tab('files');
- $('#goprs').onclick=()=>{
+ /* the card body is a shortcut for mouse users; the links inside it (chips and
+    "View all pull requests") are real anchors, so keyboard users use those */
+ $('#goprs').onclick=e=>{
+  if(e.target.closest&&e.target.closest('a'))return;
   const f=prCache;
-  if(f&&!f.error&&!f.count){toast('No open pull requests',1);return}
+  if(f&&!f.error&&!f.count&&!(f.merged||[]).length){toast('No pull requests yet',1);return}
   if(f&&f.error)toast(f.error);
   window.open(`https://github.com/${(f&&f.repo)||'rafiulnoob-404/MAT_Final'}/pulls`,'_blank','noopener');
  };
- $('#goprs').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#goprs').click()}};
  $('#gostar').onclick=()=>{
   if(!starredCount()){toast('Star a question first — tap the star on any question');return}
   clearPracticeScope();

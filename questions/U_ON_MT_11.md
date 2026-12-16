@@ -1908,7 +1908,39 @@ D
 
 ## explanation
 
-I know হলো Principal Clause। ‘that he will come’ হলো Subordinate Clause।
+# Identification of Subordinate Clauses (Noun Clause)
+
+**সঠিক উত্তর: C. an noun clause**
+
+*নোট: প্রদত্ত প্রশ্নে সরবরাহকৃত উত্তরটি (D. a principal clause) সঠিক নয়। সঠিক উত্তর হবে **C. an noun clause**। নিচে এর সুনির্দিষ্ট ব্যাকরণগত কারণ ব্যাখ্যা করা হলো।*
+
+বাক্যের গঠন এবং সাবর্ডিনেট ক্লজের কাজ বিশ্লেষণ করে সঠিক উত্তর নির্ণয় করার পদ্ধতি নিচে দেওয়া হলো:
+
+১. **মূল বাক্যটি বিশ্লেষণ:** 
+প্রদত্ত বাক্যটি হলো: "I know that he will come." 
+এখানে বাক্যটিকে দুটি অংশে ভাগ করা যায়:
+* **Principal Clause / Main Clause:** *I know* (আমি জানি)
+* **Subordinate Clause:** *that he will come* (যে সে আসবে)
+
+২. **'Know' verb-এর কর্ম (Object) হিসেবে ক্লজের অবস্থান:** 
+ইংরেজি ব্যাকরণে **Transitive Verb** (সকর্মক ক্রিয়া)-এর পরে যদি কোনো সাবর্ডিনেট ক্লজ বসে এবং সেই ভার্বকে "কী" বা "কাকে" (What/Whom) দিয়ে প্রশ্ন করলে যে উত্তর পাওয়া যায়, তবে তা সবসময় **Noun Clause** হয়। 
+* এখানে মূল ভার্ব হলো **know**। 
+* প্রশ্ন করুন: I know <mark>what?</mark> (আমি কী জানি?)
+* উত্তর আসে: <mark>that he will come</mark> (যে সে আসবে)। 
+যেহেতু সাবর্ডিনেট ক্লজটি ট্রান্সজিটিভ ভার্ব 'know'-এর অবজেক্ট হিসেবে কাজ করেছে, তাই এটি নিশ্চিতভাবেই একটি **Noun Clause**।
+
+৩. **অন্যান্য অপشنগুলোর বিশ্লেষণ:**
+* **A. an adverbial clause:** এটি ভুল। Adverbial clause হতে হলে তাকে বাক্যের verb, adjective বা অন্য কোনো adverb-কে সময়, স্থান, কারণ, শর্ত ইত্যাদি দিয়ে मॉडिफाई (modify) করতে হতো। এখানে তা হয়নি।
+* **B. an adjective clause:** এটি ভুল। Adjective clause সাধারণত কোনো noun বা pronoun-এর পরে বসে তাকে কোয়ালিফাই বা নির্দেশ করে (যেমন: I know the man <mark>who came here</mark>)। এখানে 'know' ভার্বের ঠিক পরেই 'that' দিয়ে ক্লজটি যুক্ত হয়েছে, যা কোনো পূর্ববর্তী Noun-কে মডিফাই করছে না।
+* **D. a principal clause:** এটি ভুল (যা প্রশ্নপত্রে সরবরাহকৃত উত্তরে বলা হয়েছে)। 'I know' অংশটি হলো Principal Clause বা Independent Clause। কিন্তু আন্ডারলাইন করা অংশটি (**that he will come**) হলো Principal Clause-এর ওপর নির্ভরশীল একটি **Subordinate Clause** (অধীনস্থ খণ্ডবাক্য)। তাই এটি কোনোভাবেই আন্ডারলাইন করা অংশের সঠিক পরিচয় নয়।
+
+**মনে রাখার কৌশল:**
+Noun Clause চেনার সবচেয়ে সহজ উপায় হলো **"SAN"** রুল মনে রাখা:
+* **S**ubject of a verb (ভার্বের সাবজেক্ট হিসেবে)
+* **O**bject of a verb (ভার্বের অবজেক্ট হিসেবে — বর্তমান প্রশ্নটি এই নিয়মের অন্তর্ভুক্ত)
+* **N**oun-এর পরিপূরক (Complement of a noun/verb) 
+
+যখনই দেখবে কোনো Subordinate Clause কোনো Transitive Verb-এর অবজেক্ট হিসেবে কাজ করছে, চোখ বন্ধ করে তাকে **Noun Clause** দাগিয়ে দেবে।
 
 ## status
 

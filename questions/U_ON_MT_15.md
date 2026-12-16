@@ -658,7 +658,11 @@ Alumnus (Singular), Alumni (Plural) → প্রাক্তন পুরুষ
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 28
 
@@ -903,7 +907,11 @@ A
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 38
 
@@ -1499,6 +1507,8 @@ C
 [আজমল স্যার-২০২৬, পৃ-২৭৪; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-২৭৬]
 
 ## status
+
+correct
 
 ## category
 

@@ -5,14 +5,14 @@ const SL={...SUBJ,MT:'Model Test'};
 const CO={U:'UNMESH',R:'RETINA'};
 const MODE={ON:'Online',OFF:'Offline'};
 const PHASE_NAME={P:'Paper Final',S:'Subject Final',MT:'Model Test'};
-const P=Object.assign({theme:'light',ui:'neu',accent:'#16315f',font:'Nunito',size:16},JSON.parse(localStorage.ui||'{}'));
+const P=Object.assign({theme:'light',ui:'neu',gl:'full',accent:'#16315f',font:'Nunito',size:16},JSON.parse(localStorage.ui||'{}'));
 let FONT_LIST=[];
 function applyUI(){
  if(P.ui!=='glass')P.ui='neu';
  const r=document.documentElement,ac=P.accent==='#16315f'?(P.ui==='glass'?'#5eead4':P.theme==='dark'?'#8b93f0':P.accent):P.accent;
  const custom=FONT_LIST.find(f=>P.font==='custom:'+f.filename);
  const chosen=custom?`"${custom.family}"`:P.font==='system-ui'?'system-ui':P.font.startsWith('custom:')?'"Nunito"':`"${P.font}"`;
- r.dataset.theme=P.theme;r.dataset.ui=P.ui;r.style.setProperty('--ac',ac);
+ r.dataset.theme=P.theme;r.dataset.ui=P.ui;r.dataset.gl=P.gl==='lite'?'lite':'full';r.style.setProperty('--ac',ac);
  r.style.setProperty('--ff',chosen+',"Hind Siliguri",system-ui,sans-serif');
  r.style.fontSize=P.size+'px';localStorage.ui=JSON.stringify(P)}
 applyUI();
@@ -1030,6 +1030,7 @@ async function loadCustomFonts(){
  }catch(e){$('#font-hint').textContent='Custom fonts could not be loaded.'}
 }
 function setUI(){
+ document.querySelectorAll('#gl-mode button').forEach(b=>b.classList.toggle('on',b.dataset.g===(P.gl==='lite'?'lite':'full')));
  document.querySelectorAll('#ui-style button,#lp-ui button,.lp-style').forEach(b=>b.classList.toggle('on',b.dataset.u===P.ui));
  document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.theme));
  $('#sw').innerHTML=ACC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===P.accent?'on':''}"></button>`).join('')+`<input type="color" id="cc" value="${P.accent}">`;
@@ -1038,6 +1039,7 @@ function setUI(){
  $('#font').value=P.font;$('#size').value=P.size;$('#szv').textContent=P.size+'px'}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{P.theme=b.dataset.v;applyUI();setUI()});
 const setStyle=u=>{P.ui=u;applyUI();setUI()};
+document.querySelectorAll('#gl-mode button').forEach(b=>b.onclick=()=>{P.gl=b.dataset.g;applyUI();setUI()});
 document.querySelectorAll('#ui-style button,#lp-ui button,.lp-style').forEach(b=>b.onclick=()=>setStyle(b.dataset.u));
 $('#ui-quick').onclick=()=>{setStyle(P.ui==='glass'?'neu':'glass');toast((P.ui==='glass'?'Glass':'Neumorphic')+' interface',1)};
 $('#lp-theme').onclick=()=>{P.theme=P.theme==='dark'?'light':'dark';applyUI();setUI()};

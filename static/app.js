@@ -5,13 +5,14 @@ const SL={...SUBJ,MT:'Model Test'};
 const CO={U:'UNMESH',R:'RETINA'};
 const MODE={ON:'Online',OFF:'Offline'};
 const PHASE_NAME={P:'Paper Final',S:'Subject Final',MT:'Model Test'};
-const P=Object.assign({theme:'light',accent:'#16315f',font:'Nunito',size:16},JSON.parse(localStorage.ui||'{}'));
+const P=Object.assign({theme:'light',ui:'neu',accent:'#16315f',font:'Nunito',size:16},JSON.parse(localStorage.ui||'{}'));
 let FONT_LIST=[];
 function applyUI(){
- const r=document.documentElement,ac=P.theme==='dark'&&P.accent==='#16315f'?'#8b93f0':P.accent;
+ if(P.ui!=='glass')P.ui='neu';
+ const r=document.documentElement,ac=P.accent==='#16315f'?(P.theme==='dark'?'#8b93f0':P.ui==='glass'?'#4f46e5':P.accent):P.accent;
  const custom=FONT_LIST.find(f=>P.font==='custom:'+f.filename);
  const chosen=custom?`"${custom.family}"`:P.font==='system-ui'?'system-ui':P.font.startsWith('custom:')?'"Nunito"':`"${P.font}"`;
- r.dataset.theme=P.theme;r.style.setProperty('--ac',ac);
+ r.dataset.theme=P.theme;r.dataset.ui=P.ui;r.style.setProperty('--ac',ac);
  r.style.setProperty('--ff',chosen+',"Hind Siliguri",system-ui,sans-serif');
  r.style.fontSize=P.size+'px';localStorage.ui=JSON.stringify(P)}
 applyUI();
@@ -555,7 +556,7 @@ function cardsUI(){
  $('#cg').innerHTML=newest.length?newest.map(c=>{
   const sb=c.subject||'general';
   const opts=Object.entries(CSUBJ).map(([k,v])=>`<option value="${k}"${k===sb?' selected':''}>${v}</option>`).join('');
-  return `<div class="note" data-id="${c.id}" data-sb="${sb}" style="background:${c.color}"><div class="nh"><span class="nsb-wrap" title="Change subject"><select class="nsb" aria-label="Card subject">${opts}</select></span><span class="nid">#${c.id}</span></div><div class="nb md">${md(c.body,0,1)}</div><div class="na"><button data-a="f">AI format</button><button data-a="e">Edit</button><button data-a="d">Delete</button></div></div>`
+  return `<div class="note" data-id="${c.id}" data-sb="${sb}" style="--nc:${c.color};background:${c.color}"><div class="nh"><span class="nsb-wrap" title="Change subject"><select class="nsb" aria-label="Card subject">${opts}</select></span><span class="nid">#${c.id}</span></div><div class="nb md">${md(c.body,0,1)}</div><div class="na"><button data-a="f">AI format</button><button data-a="e">Edit</button><button data-a="d">Delete</button></div></div>`
  }).join(''):`<div class="mut">${q?`No cards match “${esc(q)}”.`:C.length?'No cards in '+(CSUBJ[csb]||csb)+'.':'No cards yet. Tap "Add card".'}</div>`;
  math($('#cg'));
  $('#cg').querySelectorAll('.nsb').forEach(sel=>sel.onchange=async()=>{
@@ -633,7 +634,7 @@ function deckUI(){
  sv.innerHTML=`<div class="study-shell">
   <div class="study-head"><span class="study-pos" aria-live="polite"><b>${di+1}</b> / ${total}</span><span class="mut">${studyShuf?'Shuffled':'In order'} · ${esc(CSUBJ[sb]||sb)}</span><button type="button" class="lnk" id="cl">✕ Close</button></div>
   <div class="track study-track" role="progressbar" aria-label="Study progress" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${di+1}"><i id="sp-bar" style="width:${pct.toFixed(2)}%"></i></div>
-  <div class="note lg" id="study-note" style="background:${c.color}">
+  <div class="note lg" id="study-note" style="--nc:${c.color};background:${c.color}">
    <span class="nsb-tag">${esc(CSUBJ[sb]||sb)}</span>
    <div class="nb md">${md(c.body,0,1)}</div>
   </div>
@@ -1029,12 +1030,17 @@ async function loadCustomFonts(){
  }catch(e){$('#font-hint').textContent='Custom fonts could not be loaded.'}
 }
 function setUI(){
+ document.querySelectorAll('#ui-style button,#lp-ui button,.lp-style').forEach(b=>b.classList.toggle('on',b.dataset.u===P.ui));
  document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.theme));
  $('#sw').innerHTML=ACC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===P.accent?'on':''}"></button>`).join('')+`<input type="color" id="cc" value="${P.accent}">`;
  $('#sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.accent=b.dataset.c;applyUI();setUI()});
  $('#cc').onchange=e=>{P.accent=e.target.value;applyUI();setUI()};
  $('#font').value=P.font;$('#size').value=P.size;$('#szv').textContent=P.size+'px'}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{P.theme=b.dataset.v;applyUI();setUI()});
+const setStyle=u=>{const r=document.documentElement;r.classList.add('ui-anim');P.ui=u;applyUI();setUI();clearTimeout(setStyle.t);setStyle.t=setTimeout(()=>r.classList.remove('ui-anim'),500)};
+document.querySelectorAll('#ui-style button,#lp-ui button,.lp-style').forEach(b=>b.onclick=()=>setStyle(b.dataset.u));
+$('#ui-quick').onclick=()=>{setStyle(P.ui==='glass'?'neu':'glass');toast((P.ui==='glass'?'Glass':'Neumorphic')+' interface',1)};
+$('#lp-theme').onclick=()=>{const r=document.documentElement;r.classList.add('ui-anim');P.theme=P.theme==='dark'?'light':'dark';applyUI();setUI();setTimeout(()=>r.classList.remove('ui-anim'),500)};
 $('#font').onchange=e=>{P.font=e.target.value;applyUI()};
 $('#size').oninput=e=>{P.size=+e.target.value;$('#szv').textContent=P.size+'px';applyUI()};
 setUI();loadCustomFonts();
@@ -1081,13 +1087,40 @@ async function loadIndex(){
  FILES=d;QC.clear();
  if(!FILES.length)toast('No question files found. Check questions/ or configure DATA_REPO for GitHub storage.');
  IDX=d.flatMap(f=>f.q.map(([n,c,s])=>({f:f.f,n,st:ST[c]||'',star:!!s,co:f.co,mo:f.mo,ph:f.ph,sb:f.sb})));
- dash();fUI();stc();build();if(!$('#t-files').hidden && $('#newq-view').hidden)filesUI()}
+ dash();landStats();fUI();stc();build();if(!$('#t-files').hidden && $('#newq-view').hidden)filesUI()}
 
 $('#go').onclick=build;
 const t0=localStorage.tab;
 tab(['dash','questions','cards','files','settings'].includes(t0)?t0:'dash');
 fUI();stc();
 loadIndex().catch(e=>toast('Load failed: '+e));
+
+/* ---------- landing page ---------- */
+const TABS=['dash','questions','cards','files','settings'];
+function landStats(){
+ const q=document.querySelector('[data-s=q]');if(!q)return;
+ const a=stats(IDX);
+ q.textContent=a.t.toLocaleString();
+ document.querySelector('[data-s=f]').textContent=FILES.length.toLocaleString();
+ document.querySelector('[data-s=a]').textContent=(a.c+a.i)?pc(a.c,a.c+a.i)+'%':'—'}
+function showLanding(){
+ document.documentElement.dataset.view='landing';
+ $('#landing').hidden=false;sessionStorage.landed='';
+ if(location.hash!=='#home')history.replaceState(null,'','#home');
+ math($('.lp-visual'));landStats();scrollTo(0,0)}
+function openApp(t){
+ document.documentElement.dataset.view='app';
+ $('#landing').hidden=true;sessionStorage.landed='1';
+ if(location.hash==='#home')history.replaceState(null,'',location.pathname+location.search);
+ tab(TABS.includes(t)?t:(TABS.includes(localStorage.tab)?localStorage.tab:'dash'))}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
+$('#go-home').onclick=showLanding;
+$('#lp-more').onclick=()=>$('#lp-features').scrollIntoView({behavior:'smooth',block:'start'});
+$('#lp-subj').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+ openApp('dash');
+ const tile=$('#sb .tile[data-k="'+b.dataset.k+'"]');if(tile)tile.click()});
+addEventListener('hashchange',()=>{if(location.hash==='#home')showLanding();else if($('#landing')&&!$('#landing').hidden)openApp()});
+if(location.hash==='#home'||!sessionStorage.landed)showLanding();else document.documentElement.dataset.view='app';
 
 /* rotating taglines: type one, hold, erase, next, forever */
 (()=>{const el=document.getElementById('app-tag');if(!el)return;

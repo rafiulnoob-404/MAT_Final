@@ -10,10 +10,101 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="{{ asset('app.css') }}">
 </head><body>
+<div id="landing" hidden>
+<div class="lp-wrap">
+ <header class="lp-top">
+  <a class="lp-brand" href="#home" aria-label="MAT FINAL home"><span class="lp-logo">M</span><span>MAT FINAL</span></a>
+  <div class="lp-top-r">
+   <div class="seg lp-ui" id="lp-ui" role="group" aria-label="Interface style"><button data-u="neu">Neumorphic</button><button data-u="glass">Glass</button></div>
+   <button type="button" class="ibtn" id="lp-theme" title="Light / dark" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+   <button type="button" class="btn p lp-open" data-open="dash">Open app</button>
+  </div>
+ </header>
+
+ <section class="lp-hero">
+  <div class="lp-copy">
+   <span class="chip lp-eyebrow">UNMESH · RETINA · MCQ practice</span>
+   <h1 class="lp-h1">Practice smarter.<br><span class="lp-grad">Understand every answer.</span></h1>
+   <p class="lp-sub">A focused web app for MAT question practice. Shuffle MCQs, review with KaTeX math, turn mistakes into flashcards and work things out on a hand-calculation pad, all in one place.</p>
+   <div class="lp-cta">
+    <button type="button" class="btn p lp-big" data-open="questions">Start practicing</button>
+    <button type="button" class="btn lp-big" id="lp-more">Explore features</button>
+   </div>
+   <div class="lp-stats" id="lp-stats">
+    <div class="lp-stat"><b data-s="q">—</b><span class="mut">Questions</span></div>
+    <div class="lp-stat"><b data-s="f">—</b><span class="mut">Question files</span></div>
+    <div class="lp-stat"><b data-s="a">—</b><span class="mut">Accuracy</span></div>
+   </div>
+  </div>
+  <div class="lp-visual" aria-hidden="true">
+   <div class="card lp-q">
+    <div class="qh"><span>UNMESH · Physics · Q12</span><span class="sk">new</span></div>
+    <div class="stem">The dimensional formula of $\frac{1}{2}\varepsilon_0E^2$ is the same as that of:</div>
+    <div class="opt"><b>A</b><span>Energy</span></div>
+    <div class="opt ok done"><b>B</b><span>Energy per unit volume</span></div>
+    <div class="opt"><b>C</b><span>Force per unit charge</span></div>
+   </div>
+   <div class="card lp-ring"><span class="rwrap"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="33.6" fill="none" style="stroke:var(--track)" stroke-width="8"/><circle cx="42" cy="42" r="33.6" fill="none" style="stroke:var(--ac)" stroke-width="8" stroke-linecap="round" stroke-dasharray="158 211" transform="rotate(-90 42 42)"/><text x="42" y="42" text-anchor="middle" dominant-baseline="central" class="rt">75%</text></svg></span><div><b>Accuracy</b><div class="mut">Tracked per subject</div></div></div>
+   <div class="lp-note" style="--nc:#fff3a3;background:#fff3a3"><b>Flashcard</b><span>Dimensions of $\varepsilon_0$ → $M^{-1}L^{-3}T^{4}A^{2}$</span></div>
+  </div>
+ </section>
+
+ <section id="lp-features" class="lp-sec">
+  <h2 class="lp-h2">Everything a practice session needs</h2>
+  <p class="lp-lead mut">Built for quick daily rounds and long revision weeks alike.</p>
+  <div class="lp-grid">
+   <div class="card lp-f"><span class="lp-ic inset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20l17-17M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span><h3>Shuffle &amp; filter</h3><p class="mut">Mix questions across coaching, mode, phase, subject and status, then start a round in one tap.</p></div>
+   <div class="card lp-f"><span class="lp-ic inset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14"/><path d="M8 3v4M16 10v4M10 17v4"/></svg></span><h3>KaTeX math</h3><p class="mut">Formulas, fractions and chemistry notation render cleanly, in questions and explanations.</p></div>
+   <div class="card lp-f"><span class="lp-ic inset"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span><h3>Flashcards</h3><p class="mut">Save an MCQ or its explanation as a coloured card, then study the deck shuffled.</p></div>
+   <div class="card lp-f"><span class="lp-ic inset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><h3>AI explanations</h3><p class="mut">Ask for an explanation, compare it with the saved one and keep whichever reads best.</p></div>
+   <div class="card lp-f"><span class="lp-ic inset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 4.8l4 4-7.6 7.6-4.9 1 1-4.9z"/><path d="M13.4 6.6l4 4"/><path d="M4 20.5c2.6-.9 4.2-.9 6 .1"/></svg></span><h3>Hand-calculation pad</h3><p class="mut">A floating sheet with pens, an eraser and five paper styles for quick working-out.</p></div>
+   <div class="card lp-f"><span class="lp-ic inset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.98 6.04 6.67.97-4.83 4.7 1.14 6.64L12 17.62l-5.96 3.13 1.14-6.64-4.83-4.7 6.67-.97z"/></svg></span><h3>Star &amp; track</h3><p class="mut">Star tricky questions, see progress rings per subject and practise only what you starred.</p></div>
+  </div>
+ </section>
+
+ <section class="lp-sec">
+  <h2 class="lp-h2">Pick a subject</h2>
+  <div class="lp-subj" id="lp-subj">
+   <button class="chip" data-k="B">Biology</button><button class="chip" data-k="C">Chemistry</button><button class="chip" data-k="P">Physics</button><button class="chip" data-k="GK">General Knowledge</button><button class="chip" data-k="E">English</button><button class="chip" data-k="MT">Model Test</button>
+  </div>
+ </section>
+
+ <section class="lp-sec">
+  <h2 class="lp-h2">How it works</h2>
+  <div class="lp-steps">
+   <div class="card lp-step"><span class="lp-num">1</span><h3>Load</h3><p class="mut">Add a question file or write one by hand from the template.</p></div>
+   <div class="card lp-step"><span class="lp-num">2</span><h3>Practice</h3><p class="mut">Answer, see the solution, skip or star. Rounds advance on their own.</p></div>
+   <div class="card lp-step"><span class="lp-num">3</span><h3>Review</h3><p class="mut">Revisit incorrect answers, build flashcards and watch the rings fill.</p></div>
+  </div>
+ </section>
+
+ <section class="lp-sec">
+  <h2 class="lp-h2">Two looks, one switch</h2>
+  <p class="lp-lead mut">Choose the interface that suits you. Both work in light and dark, and your choice is remembered.</p>
+  <div class="lp-styles">
+   <button type="button" class="card lp-style" data-u="neu"><span class="lp-prev lp-prev-neu"><i></i><i></i><i></i></span><b>Neumorphism</b><span class="mut">Soft, raised surfaces with gentle light and shadow.</span></button>
+   <button type="button" class="card lp-style" data-u="glass"><span class="lp-prev lp-prev-glass"><i></i><i></i><i></i></span><b>Glassmorphism</b><span class="mut">Frosted translucent layers over a luminous backdrop.</span></button>
+  </div>
+ </section>
+
+ <section class="lp-sec">
+  <div class="card lp-final">
+   <h2 class="lp-h2">Ready for your next round?</h2>
+   <p class="mut">Your progress is saved, so you can pick up exactly where you left off.</p>
+   <div class="lp-cta" style="justify-content:center"><button type="button" class="btn p lp-big" data-open="dash">Open the app</button></div>
+  </div>
+ </section>
+ <footer class="lp-foot mut">MAT FINAL · Practice. Review. Repeat.</footer>
+</div>
+</div>
 <div class="shell">
 <header>
   <div class="brand"><span class="t-animate" id="app-name">MAT FINAL</span><span id="app-tag" aria-live="polite"></span></div>
   <span class="mut" id="meta"></span>
+  <div class="hd-acts">
+   <button type="button" class="ibtn" id="go-home" title="Home" aria-label="Back to the landing page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button>
+   <button type="button" class="ibtn ui-quick" id="ui-quick" title="Switch interface style" aria-label="Switch interface style"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="12" height="12" rx="3"/><rect x="9" y="3" width="12" height="12" rx="3"/></svg></button>
+  </div>
 </header>
 <nav id="nav">
  <button data-t="dash" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</button>
@@ -94,6 +185,7 @@
 
 <section id="t-settings" hidden>
  <div class="card" style="margin-bottom:18px"><h3>Appearance</h3>
+  <label>Interface style</label><div class="seg" id="ui-style"><button data-u="neu">Neumorphism</button><button data-u="glass">Glass</button></div>
   <label>Theme</label><div class="seg" id="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
   <label>Accent color</label><div class="sw" id="sw"></div>
   <label>Font</label>

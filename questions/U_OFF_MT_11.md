@@ -741,7 +741,11 @@ D
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 28
 
@@ -1314,7 +1318,11 @@ ${C}_{6}{H}_{5}OH+Zn \xrightarrow{∆}$ ${C}_{6}{H}_{6}+ZnO$
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 49
 
@@ -1676,6 +1684,8 @@ C
 > 💡 **নোট:** সুরের ত্রয়ী চেনার সহজ উপায় হলো কম্পাঙ্কগুলোকে লঘিষ্ঠ সাধারণ গুণনীয়ক দিয়ে কেটে **$4 : 5 : 6$** অনুপাতে রূপান্তর করা যায় কিনা তা দেখা।
 
 ## status
+
+correct
 
 ## category
 
@@ -2052,6 +2062,8 @@ B
 "Rare" হলো Adjective। এর Noun হলো "Rarity" (দুর্ভলতা) এবং Adverb হলো "Rarely" (কদাচিৎ)।
 
 ## status
+
+correct
 
 ## category
 
@@ -2553,7 +2565,11 @@ C
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 94
 

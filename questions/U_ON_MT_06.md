@@ -441,6 +441,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 19
@@ -563,6 +565,8 @@ B
 [আলীম স্যার-২০২৬, পৃ-৫৬]
 
 ## status
+
+correct
 
 ## category
 

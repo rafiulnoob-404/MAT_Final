@@ -1969,6 +1969,8 @@ Direct speech এ Must থাকলে indirect-এ had to হয়।
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 80

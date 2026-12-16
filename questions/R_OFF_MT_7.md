@@ -1134,6 +1134,8 @@ RD(II)- 147; Green eyed monster Jealousy(ঈর্ষা).
 
 ## status
 
+correct
+
 ## category
 
 ### Q 48

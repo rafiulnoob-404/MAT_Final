@@ -190,6 +190,8 @@ RD(I)-151; ‘Right now’ যুক্ত বাক্যে present continuous
 
 ## status
 
+correct
+
 ## category
 
 ### Q 9

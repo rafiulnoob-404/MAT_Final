@@ -61,7 +61,17 @@
   <div class="tools"><span class="mut">Sort</span><select id="f-sort" class="sortsel" aria-label="Sort files"><option value="name">Name</option><option value="progress">Least done</option><option value="size">Most questions</option></select><span class="mut" id="f-cnt"></span></div>
   <div id="fl"></div>
  </div>
- <div id="fv" hidden></div>
+ <div id="fv" hidden>
+  <div class="file-head">
+   <div class="tools"><button class="btn" id="fb">← Files</button></div>
+   <div class="file-info" id="fv-info"></div>
+   <div class="file-acts" id="fv-acts"></div>
+  </div>
+  <div class="frow"><span class="mut">Show</span><div class="chips" id="fv-status"></div></div>
+  <div class="tools"><span class="mut">Sort</span><select id="fv-sort" class="sortsel" aria-label="Sort questions in this file"><option value="number">Question number</option><option value="status">Status (incorrect → correct → skipped → unattempted)</option></select><span class="mut" id="fv-cnt"></span></div>
+  <div id="fq"></div>
+  <div class="acts" style="justify-content:center"><button class="btn p" id="fm" hidden>Load more</button></div>
+ </div>
  <div id="newq-view" hidden><div class="tools" style="margin-bottom:20px"><button class="btn" id="nq-back">← Files</button></div>
   <form class="card question-form" id="nq-form">
    <div class="question-head"><div class="question-icon inset">Q</div><div><h3>New question file</h3><p class="mut">Write questions by hand in KaTeX Markdown. Start from the template below.</p></div></div>
@@ -102,11 +112,14 @@
   <p class="mut" id="um">…</p>
   <label>AI settings</label>
   <p class="mut" id="gm">…</p>
-  <div class="acts"><button class="btn" id="ureset">Reset counters</button></div></div>
+  <label>System prompt</label>
+  <p class="mut" id="sp-sum">…</p>
+  <div class="acts"><button class="btn" id="sp-toggle" aria-expanded="false">Show system prompt ▾</button><button class="btn" id="ureset">Reset counters</button></div>
+  <pre id="sp-view" hidden></pre></div>
 </section>
 </main></div>
 
-<div class="modal" id="ed" hidden><div class="card mbox w">
+<div class="modal" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edt"><div class="card mbox w">
  <h3 id="edt">New card</h3>
  <label style="margin-top:8px">Subject</label>
  <div class="chips" id="ed-sb" style="margin-bottom:8px;gap:8px"></div>
@@ -115,7 +128,7 @@
    <button type="button" class="ed-mode on" id="ed-md-tab" data-mode="markdown" aria-pressed="true">Markdown</button>
    <button type="button" class="ed-mode" id="ed-visual-tab" data-mode="visual" aria-pressed="false">Visual editor</button>
   </div>
-  <span class="mut" id="ed-mode-hint">Write Markdown — the preview updates as you type.</span>
+  <span class="mut ed-mode-hint" id="ed-mode-hint">Write Markdown — the preview updates as you type.</span>
   <button type="button" class="btn" id="ed-ai">✨ AI format</button>
  </div>
  <div id="ed-markdown-panel" class="ed-md-grid">
@@ -136,10 +149,12 @@
   </div>
   <div id="edit" contenteditable="true"></div>
  </div>
- <label class="mut" style="margin-top:10px">AI format instructions (optional)</label>
+ <label class="mut" for="ai-instr" style="margin-top:10px">AI format instructions (optional)</label>
  <textarea id="ai-instr" rows="2" placeholder="e.g. keep it short, bullets only, key points only"></textarea>
+ <label class="mut" style="margin-top:10px">Card colour</label>
  <div class="csw" id="csw"></div>
  <div class="acts"><button class="btn p" id="esave">Save</button><button class="btn" id="ecancel">Cancel</button></div>
+ <p class="mut" style="margin-top:8px"><kbd>Ctrl/⌘+Enter</kbd> saves · <kbd>Esc</kbd> closes</p>
 </div></div>
 <div class="modal" id="cmp" hidden><div class="card mbox w">
  <h3>Compare explanations</h3><div id="cmpb"></div>

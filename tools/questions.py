@@ -9,6 +9,11 @@ from flask import Blueprint, jsonify, request
 FN = re.compile(r"(U|R)_(ON|OFF)_(?:(P|S)_(B|C|P|GK|E)|(MT))_(\d+)\.md", re.I)
 PH_ORDER = {"P": 0, "S": 1, "MT": 2}
 ST_CODE = {"correct": "c", "incorrect": "i", "skipped": "s", "": ""}
+# File-view ordering/filtering: status groups sort incorrect -> correct ->
+# skipped -> unattempted, keeping question-number order inside each group.
+STATUS_RANK = {"incorrect": 0, "correct": 1, "skipped": 2, "": 3}
+FILE_FILTERS = {"all", "incorrect", "correct", "skipped", "new"}
+FILE_SORTS = {"number", "status"}
 HEAD = re.compile(r"^[ \t]*###\s*Q\s*(\d+)[^\n]*\n", re.I | re.M)
 SEC = re.compile(r"^[ \t]*##\s*(answer|explanation|status|category)[ \t]*:?[ \t]*([^\n]*)\n?", re.I | re.M)
 KEYMAP = {"answer": "ans", "explanation": "exp", "status": "st", "category": "cat"}
@@ -350,10 +355,24 @@ def create_blueprint(service, save_new=None, warm=None):
             return jsonify(error="bad file name"), 400
         offset = max(0, request.args.get("offset", 0, type=int))
         limit = min(100, max(1, request.args.get("limit", 25, type=int)))
+        status = (request.args.get("status") or "all").strip().lower()
+        sort = (request.args.get("sort") or "number").strip().lower()
+        if status not in FILE_FILTERS:
+            return jsonify(error="bad status filter"), 400
+        if sort not in FILE_SORTS:
+            return jsonify(error="bad sort"), 400
         with service.lock:
             _, questions = service.read(name)
-            return jsonify(total=len(questions),
-                           items=[service.as_dict(name, q) for q in questions[offset:offset + limit]])
+        counts = {"all": len(questions), "correct": 0, "incorrect": 0, "skipped": 0, "new": 0}
+        for question in questions:
+            counts[question["st"] or "new"] += 1
+        # Filter and order on the question number first, so the page order is
+        # stable while the user loads more items; only a status sort groups the
+        # rows (incorrect -> correct -> skipped -> unattempted) by status.
+        items = [q for q in questions if status == "all" or (q["st"] or "new") == status]
+        items.sort(key=lambda q: (STATUS_RANK[q["st"]] if sort == "status" else 0, q["n"]))
+        return jsonify(total=len(items), counts=counts, status=status, sort=sort,
+                       items=[service.as_dict(name, q) for q in items[offset:offset + limit]])
 
     @bp.post("/api/category")
     def category_route():

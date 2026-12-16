@@ -1648,6 +1648,8 @@ ${E}_{s}=\frac{{N}_{s}\times {E}_{p}}{{N}_{p}}=\frac{20\times 200}{50}=80\ V$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 67

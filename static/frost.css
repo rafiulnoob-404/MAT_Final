@@ -1,0 +1,10 @@
+/* Frost study UI: soft glass surfaces and airy violet/blue gradients. */
+html[data-ui="frost"]{--bg:#f1f2f8;--s1:#d7d9e8;--s2:rgba(255,255,255,.84);--tx:#17172b;--mut:#777a93;--track:#e2e3ee;--ac:#6855dd;--ff:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif}
+html[data-ui="frost"] body{background:radial-gradient(ellipse at 10% 0%,#e6e0ff 0,transparent 34rem),radial-gradient(ellipse at 95% 35%,#d9f1ff 0,transparent 30rem),#f3f3f8}
+html[data-ui="frost"] .shell{max-width:1240px}
+html[data-ui="frost"] header{background:rgba(255,255,255,.64);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:16px 22px;margin:18px 0;box-shadow:0 18px 48px rgba(54,48,110,.09)}
+html[data-ui="frost"] nav{background:rgba(255,255,255,.68);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:8px;box-shadow:0 12px 36px rgba(54,48,110,.07)}
+html[data-ui="frost"] .card,html[data-ui="frost"] .tile,html[data-ui="frost"] .note,html[data-ui="frost"] .qcard{background:rgba(255,255,255,.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 42px rgba(54,48,110,.09)}
+html[data-ui="frost"] .btn.p{background:linear-gradient(120deg,#6754df,#8b68ed);color:white;box-shadow:0 8px 20px #7665d544}
+html[data-ui="frost"] .tile{border-radius:22px}
+html[data-ui="frost"] .ui-picker a{background:rgba(255,255,255,.65)}

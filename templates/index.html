@@ -10,17 +10,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="{{ asset('app.css') }}">
 <link rel="stylesheet" href="{{ asset('switch.css') }}">
-{% if ui_variant|default('classic') == 'glass' %}<link rel="stylesheet" href="{{ asset('glass.css') }}">{% endif %}
+<link rel="stylesheet" href="{{ asset('ui-picker.css') }}">
+{% if ui_variant|default('classic') == 'frost' %}<link rel="stylesheet" href="{{ asset('frost.css') }}">{% elif ui_variant|default('classic') == 'vaultx' %}<link rel="stylesheet" href="{{ asset('vaultx.css') }}">{% endif %}
 </head><body>
 <div class="shell">
 <header>
   <div class="brand"><span class="t-animate" id="app-name">MAT FINAL</span><span id="app-tag" aria-live="polite"></span></div>
   <div class="header-actions">
    <span class="mut" id="meta"></span>
-   <a class="btn ui-switch" href="{{ url_for('web.glass') if ui_variant|default('classic') != 'glass' else url_for('web.index') }}" title="{% if ui_variant|default('classic') == 'glass' %}Switch to the classic interface{% else %}Open the glassmorphism interface{% endif %}">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 13.8 9.2 20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
-    <span>{% if ui_variant|default('classic') == 'glass' %}Classic UI{% else %}Glass UI{% endif %}</span>
-   </a>
+   <div class="ui-picker" aria-label="Choose interface"><a href="{{ url_for('web.index') }}">Classic</a><a href="{{ url_for('web.frost') }}">Frost</a><a href="{{ url_for('web.vaultx') }}">Vaultx</a></div>
   </div>
 </header>
 <nav id="nav">

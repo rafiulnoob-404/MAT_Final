@@ -1851,6 +1851,8 @@ $δ=\left(μ-1\right)A=\left(1.57-1\right)\times 10^{\circ} =5.7^{\circ}$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 68
@@ -1982,7 +1984,7 @@ A
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -2247,7 +2249,7 @@ A
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -2273,7 +2275,7 @@ Exempt from- রেহাই পাওয়া।
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -2302,6 +2304,8 @@ D
 incorrect
 
 ## category
+
+starred
 
 ### Q 84
 
@@ -2755,7 +2759,8 @@ C
 
 ## status
 
-incorrect
+correct
 
 ## category
 
+starred

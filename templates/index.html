@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<html lang="en" data-theme="light" data-ui="{{ ui_variant|default('classic') }}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAT FINAL</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
@@ -9,11 +9,19 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="{{ asset('app.css') }}">
+<link rel="stylesheet" href="{{ asset('polish.css') }}">
+{% if ui_variant|default('classic') == 'glass' %}<link rel="stylesheet" href="{{ asset('glass.css') }}">{% endif %}
 </head><body>
 <div class="shell">
 <header>
   <div class="brand"><span class="t-animate" id="app-name">MAT FINAL</span><span id="app-tag" aria-live="polite"></span></div>
-  <span class="mut" id="meta"></span>
+  <div class="header-actions">
+   <span class="mut" id="meta"></span>
+   <a class="ui-switch" href="{{ url_for('web.glass') if ui_variant|default('classic') != 'glass' else url_for('web.index') }}" title="{% if ui_variant|default('classic') == 'glass' %}Switch to the classic interface{% else %}Open the glassmorphism interface{% endif %}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 13.8 9.2 20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+    <span>{% if ui_variant|default('classic') == 'glass' %}Classic UI{% else %}Glass UI{% endif %}</span>
+   </a>
+  </div>
 </header>
 <nav id="nav">
  <button data-t="dash" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</button>

@@ -130,6 +130,28 @@ dialog.
 Storage changes sync to GitHub quietly in the background; there is no sync bar
 on the home page.
 
+## Dashboard pull requests
+
+The dashboard has an **Open pull requests** card that shows how many pull
+requests are currently open on the configured GitHub repository (`DATA_REPO`,
+falling back to `rafiulnoob-404/MAT_Final`). The count comes from
+`/api/github/prs`:
+
+```json
+{"count": 1, "open_prs": [{"number": 24, "title": "…", "url": "…", "user": "…"}],
+ "repo": "rafiulnoob-404/MAT_Final", "error": "", "age": 0, "fetched_at": 1797405280}
+```
+
+- The backend calls the GitHub REST API (`GET /repos/{repo}/pulls?state=open`),
+  using `GITHUB_TOKEN` when it is configured so private repositories work, and
+  caches the answer for 60 seconds so the dashboard does not hit GitHub on
+  every visit.
+- The card shows the open count (with the PR numbers in its tooltip) and opens
+  the repository's pull-request page on GitHub when tapped. If the count is
+  zero it only shows a "no open pull requests" message; if the GitHub API
+  cannot be reached the card says the status is unavailable and still links to
+  the pulls page.
+
 ## Flashcards, AI and fonts
 
 - Flashcards are subject-wise Markdown files; KaTeX works in card content.
@@ -149,6 +171,14 @@ on the home page.
   (why it is wrong and what would make it correct). Card formatting always
   returns a different layout when the input is already formatted; if Gemini
   returns the same text, the editor keeps your card and says so.
+- Formatting a card also detects its subject: the format-card API returns a
+  `subject` code (`B`, `C`, `P`, `GK`, `E` or `general`) alongside the new
+  body. In the card editor the matching subject chip is selected automatically,
+  and the card-list **AI format** action saves the card straight into that
+  subject (moving it there when it was filed elsewhere). The request may send
+  `current_subject` so the detector can keep the card's present subject when
+  nothing clearly points elsewhere, and `detect_subject: false` skips detection
+  altogether.
 
 ### Studying cards
 
@@ -201,5 +231,5 @@ Existing edits sync in the background; question creation never overwrites a file
 | `PORT` | `5000` | Flask server port |
 
 The app exposes question/index/status, flashcard, template, AI, health, sync,
-font, and legacy image endpoints. PDF conversion and its optional dependencies
-are not part of this app.
+GitHub pull-request count, font, and legacy image endpoints. PDF conversion and
+its optional dependencies are not part of this app.

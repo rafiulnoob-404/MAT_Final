@@ -371,6 +371,7 @@ app.register_blueprint(health_blueprint(
     branch=settings.GH_BRANCH,
     path=settings.GH_PATH,
     token_set=bool(settings.GH_TOKEN),
+    pr_token=settings.GH_TOKEN,
     sync_secs=settings.SYNC_SECS,
     gemini_env=lambda: bool(os.environ.get("GEMINI_API_KEY")),
     gemini_model=settings.GEM_MODEL,

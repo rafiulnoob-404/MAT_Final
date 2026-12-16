@@ -87,6 +87,32 @@ const sbk=q=>q.ph==='MT'?'MT':q.sb;
 
 let dashRaf=0;
 let dashStop=false;
+let prCache=null;
+async function loadOpenPRs(){
+ const box=$('#goprs-n');if(!box)return;
+ if(prCache&&!prCache.error){
+  const card=$('#goprs'),nums=(prCache.open_prs||[]).map(x=>'#'+x.number).join(' ');
+  box.innerHTML=prCache.count?`<b class="pr-n">${prCache.count}</b> open pull request${prCache.count===1?'':'s'} · tap to view on GitHub`:'No open pull requests';
+  if(card&&nums)card.title='Open: '+nums;
+  return}
+ box.textContent='Checking GitHub…';
+ try{
+  const r=await getJSON('/api/github/prs');
+  if(r.error){
+   prCache={count:0,open_prs:[],repo:r.repo||'',error:r.error};
+   box.textContent='Pull request status unavailable';
+   return}
+  prCache=r;
+  box.innerHTML=r.count
+   ?`<b class="pr-n">${r.count}</b> open pull request${r.count===1?'':'s'} · tap to view on GitHub`
+   :'No open pull requests';
+  const card=$('#goprs'),nums=(r.open_prs||[]).map(x=>'#'+x.number).join(' ');
+  if(card&&nums)card.title='Open: '+nums;
+ }catch(e){
+  prCache={count:0,open_prs:[],repo:'',error:'Could not load pull requests'};
+  box.textContent='Pull request status unavailable';
+ }
+}
 /* Stars are drawn, not typed: the Bangla webfonts we load have no U+2605, so a
    text star came out as an empty box on some phones. */
 const starSVG=(size=14)=>`<svg class="ic-star" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4l2.98 6.04 6.67.97-4.83 4.7 1.14 6.64L12 17.62l-5.96 3.13 1.14-6.64-4.83-4.7 6.67-.97z"/></svg>`;
@@ -107,9 +133,17 @@ function dash(){
   <div class="card rc"><span class="rwrap">${ring(att)}</span><div><div class="mut">Attempted</div><div class="mut">${cnt(a.a)} / ${cnt(a.t)}</div></div></div></div>
   <div class="g2">${coach}</div>
   <div class="card click" id="gostar"><b>${starSVG(15)}<span>Practice starred</span></b><div class="mut">${cnt(starredCount())} starred question${starredCount()===1?'':'s'} across every file · practise just those</div></div>
+  <div class="card click" id="goprs" role="button" tabindex="0" aria-label="Open pull requests on GitHub"><b>Open pull requests</b><div class="mut" id="goprs-n">Checking GitHub…</div></div>
   <div class="card donut"><span class="rwrap" style="padding:12px"><svg width="124" height="124" viewBox="0 0 124 124"><circle r="${R}" cx="62" cy="62" fill="none" style="stroke:var(--track)" stroke-width="14"/>${arc(a.c,'--ok')}${arc(a.i,'--bad')}${arc(a.s,'--amb')}</svg></span>
   <div class="leg"><div><b class="up">${cnt(a.c)}</b> correct</div><div><b class="dn">${cnt(a.i)}</b> incorrect</div><div><b class="sk">${cnt(a.s)}</b> skipped</div><div><b>${cnt(a.t-a.a)}</b> unattempted</div></div></div>`;
  $('#gofiles').onclick=()=>tab('files');
+ $('#goprs').onclick=()=>{
+  const f=prCache;
+  if(f&&!f.error&&!f.count){toast('No open pull requests',1);return}
+  if(f&&f.error)toast(f.error);
+  window.open(`https://github.com/${(f&&f.repo)||'rafiulnoob-404/MAT_Final'}/pulls`,'_blank','noopener');
+ };
+ $('#goprs').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#goprs').click()}};
  $('#gostar').onclick=()=>{
   if(!starredCount()){toast('Star a question first — tap the star on any question');return}
   clearPracticeScope();
@@ -119,6 +153,7 @@ function dash(){
  $('#sb').innerHTML=Object.keys(SL).map(k=>{
   const L=IDX.filter(q=>sbk(q)===k),s=stats(L),f=new Set(L.map(q=>q.f)).size;
   return`<button class="card tile" data-k="${k}"><span class="rwrap">${ring(pc(s.c,s.c+s.i),84)}</span><b>${SL[k]}</b><span class="mut">${cnt(s.a)}/${cnt(s.t)} done · ${cnt(f)} files</span><div class="track"><i data-w="${pc(s.a,s.t)}" style="width:0%"></i></div></button>`}).join('');
+ loadOpenPRs();
  $('#sb').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
   const k=b.dataset.k;clearPracticeScope();
   F={co:'all',mo:'all',ph:k==='MT'?'MT':'all',sb:new Set(k==='MT'?[]:[k])};fUI();
@@ -527,12 +562,14 @@ function cardsUI(){
   else if(a==='f'){
    b.disabled=true;b.textContent='…';
    try{
-    const r=await post('/api/ai/format-card',{body:c.body,instructions:$('#ai-instr').value.trim()});
+    const r=await post('/api/ai/format-card',{body:c.body,instructions:$('#ai-instr').value.trim(),current_subject:sb});
     const out=(r.body||'').trim();
     if(!out)throw new Error('AI returned an empty card.');
     const norm=t=>t.replace(/\s+/g,' ').trim();
     if(norm(out)===norm(c.body)){toast('AI returned the same text — try again or add an instruction',0);b.disabled=false;b.textContent='AI format';return}
-    await post('/api/cards/'+id,{body:out,color:c.color,subject:sb,source_subject:sb},'PUT');toast('Formatted',1);loadCards();markDirty()}
+    const det=CSUBJ[r.subject]?r.subject:sb;
+    await post('/api/cards/'+id,{body:out,color:c.color,subject:det,source_subject:sb},'PUT');
+    toast(det!==sb?`Formatted · moved to ${CSUBJ[det]}`:'Formatted',1);loadCards();markDirty()}
    catch(e){toast('AI failed: '+e);b.disabled=false;b.textContent='AI format'}}
   else if(await dlg({title:'Delete card?',msg:'This cannot be undone.',danger:1,ok:'Delete'})){try{await post('/api/cards/'+id+'?subject='+encodeURIComponent(sb),{},'DELETE');loadCards();markDirty()}catch(e){toast('Delete failed: '+e)}}})}
 function closeStudy(){stopType();$('#t-cards').classList.remove('studying');$('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
@@ -719,14 +756,16 @@ $('#ed-ai').onclick=async()=>{
  if(!body)return toast('Card is empty');
  const b=$('#ed-ai');b.disabled=true;b.textContent='Formatting…';
  try{
-  const r=await post('/api/ai/format-card',{body,instructions:$('#ai-instr').value.trim()});
+  const r=await post('/api/ai/format-card',{body,instructions:$('#ai-instr').value.trim(),current_subject:edId?(edOrigSubj||edSubj):''});
   const out=(r.body||'').trim();
   if(!out)throw new Error('AI returned an empty card.');
   const norm=t=>t.replace(/\s+/g,' ').trim();
   if(norm(out)===norm(body)){toast('AI returned the same text — try again or add an instruction',0);return}
   if(edMode==='markdown'){$('#edit-md').value=out;renderEdPreview()}
   else{$('#edit').innerHTML=md(out,0,1);math($('#edit'))}
-  toast('Formatted',1)
+  const det=CSUBJ[r.subject]?r.subject:'';
+  if(det&&det!==edSubj){edSubj=det;edSbUI();toast(`Formatted · subject: ${CSUBJ[det]}`,1)}
+  else toast('Formatted',1)
  }catch(e){toast('AI failed: '+e)}
  finally{b.disabled=false;b.textContent='✨ AI format'}};
 $('#edit').onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};

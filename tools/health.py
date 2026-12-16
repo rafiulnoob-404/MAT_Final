@@ -1,5 +1,11 @@
 """Health, cache reload and storage synchronization routes."""
 
+import json
+import threading
+import time
+import urllib.error
+import urllib.request
+
 from flask import Blueprint, jsonify
 
 try:
@@ -7,11 +13,49 @@ try:
 except ImportError:
     psutil = None
 
+PR_TTL = 60          # seconds an open-PR answer is cached
+PR_TIMEOUT = 10      # seconds for the GitHub API request
+PR_LIMIT = 100       # enough to count open PRs on a study repo
+
+
+def fetch_open_prs(repo, token="", opener=urllib.request.urlopen):
+    """Return (open PRs list, error text) for ``repo`` from the GitHub API."""
+    url = (f"https://api.github.com/repos/{repo}/pulls"
+           f"?state=open&per_page={PR_LIMIT}")
+    headers = {"Accept": "application/vnd.github+json",
+               "User-Agent": "practice-hub"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with opener(req, timeout=PR_TIMEOUT) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as error:
+        return [], f"GitHub API returned HTTP {error.code}"
+    except (urllib.error.URLError, OSError, ValueError):
+        return [], "GitHub API unreachable"
+    if not isinstance(data, list):
+        return [], "Unexpected GitHub API response"
+    prs = []
+    for item in data:
+        if not isinstance(item, dict) or not isinstance(item.get("number"), int):
+            continue
+        prs.append({"number": item["number"],
+                    "title": str(item.get("title") or ""),
+                    "url": str(item.get("html_url") or ""),
+                    "user": str((item.get("user") or {}).get("login") or ""),
+                    "draft": bool(item.get("draft")),
+                    "created_at": str(item.get("created_at") or "")})
+    return prs, ""
+
 
 def create_blueprint(*, github_enabled, repo, branch, path, token_set, sync_secs,
                      gemini_env, gemini_model, pending, ignored_files,
-                     flush, reload_caches, reload_storage):
+                     flush, reload_caches, reload_storage, pr_token="",
+                     pr_fetcher=fetch_open_prs):
     bp = Blueprint("health", __name__)
+    pr_cache = {"at": 0.0, "data": None}
+    pr_lock = threading.Lock()
 
     @bp.get("/healthz")
     def healthz():
@@ -35,6 +79,28 @@ def create_blueprint(*, github_enabled, repo, branch, path, token_set, sync_secs
                        token_set=token_set, pending=pending(), sync_secs=sync_secs,
                        gemini_env=gemini_env(), gemini_model=gemini_model,
                        ignored_files=len(legacy), ignored_sample=legacy[:5])
+
+    @bp.get("/api/github/prs")
+    def github_prs():
+        """Count (and list) the repository's currently open pull requests."""
+        if not repo:
+            return jsonify(count=0, open_prs=[], repo="", error="No GitHub repo configured",
+                           fetched_at=int(time.time())), 200
+        fresh = (pr_cache["data"] is not None
+                 and time.time() - pr_cache["at"] < PR_TTL)
+        if not fresh:
+            with pr_lock:
+                fresh = (pr_cache["data"] is not None
+                         and time.time() - pr_cache["at"] < PR_TTL)
+                if not fresh:
+                    prs, error = pr_fetcher(repo, pr_token)
+                    pr_cache["data"] = (prs, error)
+                    pr_cache["at"] = time.time()
+        prs, error = pr_cache["data"]
+        stale = int(time.time() - pr_cache["at"])
+        st = 502 if error else 200
+        return jsonify(count=len(prs), open_prs=prs[:10], repo=repo, error=error,
+                       age=stale, fetched_at=int(pr_cache["at"])), st
 
     @bp.get("/system/health")
     def health_system():

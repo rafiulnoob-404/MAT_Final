@@ -18,7 +18,7 @@ def _assets():
 
     def asset(path):
         try:
-            stamp = os.stat(os.path.join(current_app.static_folder, path)).st_mtime_ns
+            stamp = int(os.path.getmtime(os.path.join(current_app.static_folder, path)))
         except OSError:
             stamp = 0
         return f"{url_for('static', filename=path)}?v={stamp}"
@@ -28,16 +28,4 @@ def _assets():
 
 @bp.get("/")
 def index():
-    return render_template("index.html", ui_variant="classic")
-
-
-@bp.get("/frost", strict_slashes=False)
-def frost():
-    """Serve the MAT practice hub with the Frost-inspired UI."""
-    return render_template("index.html", ui_variant="frost")
-
-
-@bp.get("/vaultx", strict_slashes=False)
-def vaultx():
-    """Serve the MAT practice hub with the Vaultx-inspired UI."""
-    return render_template("index.html", ui_variant="vaultx")
+    return render_template("index.html")

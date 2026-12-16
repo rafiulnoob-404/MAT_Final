@@ -31,13 +31,7 @@ def index():
     return render_template("index.html", ui_variant="classic")
 
 
-@bp.get("/frost", strict_slashes=False)
-def frost():
-    """Serve the MAT practice hub with the Frost-inspired UI."""
-    return render_template("index.html", ui_variant="frost")
-
-
-@bp.get("/vaultx", strict_slashes=False)
-def vaultx():
-    """Serve the MAT practice hub with the Vaultx-inspired UI."""
-    return render_template("index.html", ui_variant="vaultx")
+@bp.get("/glass", strict_slashes=False)
+def glass():
+    """Serve the same practice hub with its alternate glassmorphism skin."""
+    return render_template("index.html", ui_variant="glass")

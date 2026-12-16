@@ -256,11 +256,6 @@ Hz-278; (৩.২.২ p-ব্লকের মৌলসমূহের সাধ�
 
 Ended in fiasco = সম্পূর্ণ বা চরম ব্যর্থতায় শেষ হওয়া (Complete failure)।
 
-### Card 213
-<!-- color: #d4f5dd -->
-
-"Guarantee" বানানে শুরুতে "G-U-A", মাঝে একক "r", এবং শেষে দ্বৈত "ee" থাকে।
-
 ### Card 214
 <!-- color: #d6e8ff -->
 
@@ -292,25 +287,6 @@ Ended in fiasco = সম্পূর্ণ বা চরম ব্যর্থ�
 <!-- color: #ffd6e0 -->
 
 RD; (I)-199; Sentence টি Let দিয়ে শুরু হলে Structure: Let + বস্তুবাচক Object + be + $V_{3}$ + by + ব্যক্তিবাচক Object.
-
-### Card 219
-<!-- color: #d6e8ff -->
-
-অ্যারোমেটিক হ্যালাইড উচ্চতাপমাত্রায় ও উচ্চচাপে আর্দ্রবিশ্লেষিত হয়ে কী তৈরি করে? — ফেনল
-
-Hz-217; (2.9-অ্যালিফেটিক ও অ্যারোমেটিক যৌগের পার্থক্য); অ্যারোমেটিক হ্যালাইড (ArX) কম সক্রিয় হওয়ায় উচ্চতাপমাত্রায় ও উচ্চচাপে ক্ষারীয় আর্দ্রবিশ্লেষিত হয়ে ফেনল তৈরি হয়।
-
-### Card 220
-<!-- color: #ead9ff -->
-
-RD; (II)-184; ‘তিলকে তাল করা’ To make a mountain out of a molehill, ‘ঘর পোড়া গরু সিঁদুরে মেঘ দেখলেই ভয় পায়’ A burnt child fears the fire, ‘নাচতে না জানলে উঠান বাঁকা’ A bad workman quarrels with his tools, ‘কয়লা ধুইলেও ময়লা যায় না’ Black will take no other hue.
-
-### Card 221
-<!-- color: #fff3a3 -->
-
-শরীরের ত্বকের দাদকে কী বলে? — Tinea corporis
-
-Alim-243; (সংক্রমিত অঙ্গ);কুঁচকির দাদ Tinea Cruris; মাথার ত্বকের দাদ Tinea Capitis; আঙ্গুলের পাশে এবং পায়ের আঙ্গুলের মাঝের দাদ Athlets foot বলে।
 
 ### Card 236
 <!-- color: #fff3a3 -->

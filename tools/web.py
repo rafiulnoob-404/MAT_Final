@@ -28,10 +28,4 @@ def _assets():
 
 @bp.get("/")
 def index():
-    return render_template("index.html", ui_variant="classic")
-
-
-@bp.get("/glass", strict_slashes=False)
-def glass():
-    """Serve the same practice hub with its alternate glassmorphism skin."""
-    return render_template("index.html", ui_variant="glass")
+    return render_template("index.html")

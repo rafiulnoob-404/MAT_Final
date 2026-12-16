@@ -140,7 +140,11 @@ Az-512; (ট্যাক্সিসের দিকমুখিতার ভি
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 7
 

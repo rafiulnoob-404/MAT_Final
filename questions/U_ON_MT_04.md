@@ -1160,6 +1160,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 48

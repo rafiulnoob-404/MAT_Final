@@ -18,7 +18,7 @@ def _assets():
 
     def asset(path):
         try:
-            stamp = os.stat(os.path.join(current_app.static_folder, path)).st_mtime_ns
+            stamp = int(os.path.getmtime(os.path.join(current_app.static_folder, path)))
         except OSError:
             stamp = 0
         return f"{url_for('static', filename=path)}?v={stamp}"

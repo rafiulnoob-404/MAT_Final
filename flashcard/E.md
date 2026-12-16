@@ -175,6 +175,20 @@ Choose the correct sentence- — Let you and him be witnesses.
 * **Familiar:** পরিচিত।
 * **Strange:** অদ্ভুত।
 
+### Card 220
+<!-- color: #ead9ff -->
+
+### প্রবাদের ইংরেজি অনুবাদ (Proverb Translations)
+
+| বাংলা প্রবাদ | ইংরেজি অনুবাদ (English Translation) |
+| :--- | :--- |
+| **তিলকে তাল করা** | <mark>To make a mountain out of a molehill</mark> |
+| **ঘর পোড়া গরু সিঁদুরে মেঘ দেখলেই ভয় পায়** | <mark>A burnt child fears the fire</mark> |
+| **নাচতে না জানলে উঠান বাঁকা** | <mark>A bad workman quarrels with his tools</mark> |
+| **কয়লা ধুইলেও ময়লা যায় না** | <mark>Black will take no other hue</mark> |
+
+* **সূত্র:** RD; (II)-184
+
 ### Card 223
 <!-- color: #ffd6e0 -->
 

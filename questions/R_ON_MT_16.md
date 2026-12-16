@@ -20,6 +20,8 @@ Hz-45;(১.৮.৩ ক্ষতিকর বিষাক্ত বিকার�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 2
@@ -406,6 +408,8 @@ Ha-278; (ভাস্কুলার বান্ডলের প্রকার
 
 ## status
 
+correct
+
 ## category
 
 ### Q 18
@@ -503,6 +507,8 @@ D
 Az-528; (রাণী মৌমাছি); • মৌচাকে রাণী মৌমাছি থাকে → ১টি; • কর্মী মৌমাছি → (৬০-৮০) হাজার;• পুরুষ মৌমাছি → (৩০০-৩০০০);
 
 ## status
+
+correct
 
 ## category
 
@@ -624,6 +630,8 @@ Az-73; ($\it{Hydra}$-র চলন); • লম্বা দূরত্বে�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 27
@@ -671,6 +679,8 @@ B
 Hz-147;(২.৫.৩ দৃশ্যমান আলো ও বর্ণালি) লাইমেন সিরিজ $⟶$ অতিবেগুনি, বামার সিরিজ দৃশ্যমান। বাকি হাইড্রোজেন বর্ণালিগুলো অবলোহিত অঞ্চলের।
 
 ## status
+
+correct
 
 ## category
 
@@ -816,7 +826,11 @@ Hz-441;(৪.৪ প্রভাবক ও প্রকারভেদ, প্র
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 35
 
@@ -984,6 +998,8 @@ Is-666;(8.9-সরল দোলকের সূত্রাবলি); সরল
 
 ## status
 
+correct
+
 ## category
 
 ### Q 42
@@ -1007,6 +1023,8 @@ B
 Ha-117; (অ্যামিনো অ্যাসিড); অ্যামাইনো এসিড গঠনে কার্বন পরমানুর চারদিকে R,H,COOH, NH$_{2}$ মূলক থাকে।
 
 ## status
+
+correct
 
 ## category
 
@@ -1032,7 +1050,11 @@ Az-275; (মূত্রের রাসায়নিক উপাদান); ম
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 44
 
@@ -1200,7 +1222,11 @@ RD-178; ডাক্তার ও রোগীর পারস্পরিক �
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 51
 
@@ -1248,7 +1274,11 @@ RD-13; মুহাম্মদ বিন কাসিম 712 সালে স�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 53
 
@@ -1296,6 +1326,8 @@ RD-211; WH-word যুক্ত Interrogative কে indirect করতে Linke
 
 ## status
 
+correct
+
 ## category
 
 ### Q 55
@@ -1319,6 +1351,8 @@ B
 Ha-212; (বিষাক্ত মাশরুম চেনার উপায়); ব্যাসিডিওস্পোর বেগুনি রংয়ের।
 
 ## status
+
+incorrect
 
 ## category
 
@@ -1418,7 +1452,11 @@ RD-51; Father দ্বারা পিতৃত্ব (Abstract idea) বোঝ
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 60
 
@@ -1465,6 +1503,8 @@ D
 Ha-378; (উদ্ভিদ টিস্যু কালচার); Jack Williamson $→$ Genetic engineering শব্দটি ব্যবহার কারেন।Karl Ereky $→$ Biotechnology শব্দটি ব্যবহার করেন Laderberg $→$ সর্বপ্রথম প্লাজমিডের সন্ধান পান
 
 ## status
+
+correct
 
 ## category
 
@@ -1754,6 +1794,8 @@ Hz-344;(৩.১২ সমযোজী যৌগ অণুর মডেল তৈ
 
 ## status
 
+correct
+
 ## category
 
 ### Q 74
@@ -1950,7 +1992,11 @@ Hz-690; (5.5.5- সিমেন্ট উৎপাদনের মূলনী�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 82
 
@@ -2071,6 +2117,8 @@ C
 RD-169;জাতীয় সংসদ ভবন: জাতীয় সংসদের পাশের লেকটির নাম ক্রিসেন্ট লেক।
 
 ## status
+
+correct
 
 ## category
 

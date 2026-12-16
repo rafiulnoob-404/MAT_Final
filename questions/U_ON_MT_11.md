@@ -1912,6 +1912,8 @@ I know হলো Principal Clause। ‘that he will come’ হলো Subordina
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 77

@@ -436,6 +436,8 @@ RD(I)- ৬৪; ১০ নম্বর সেক্টরের নৌ-কমা�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 19

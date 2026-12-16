@@ -646,6 +646,8 @@ D
 
 ## status
 
+correct
+
 ## category
 
 ### Q 27
@@ -1313,6 +1315,8 @@ B
 [গুহ স্যার-২০২৬, পৃ-৮৯; উন্মেষ মেডিট্রিক্স, পৃ-১৯]
 
 ## status
+
+correct
 
 ## category
 

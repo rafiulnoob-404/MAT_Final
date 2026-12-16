@@ -1549,6 +1549,8 @@ $V$ দ্বিগুণ ও $T$ অর্ধেক হলে, ${P}_{2}=\frac{K
 
 ## status
 
+correct
+
 ## category
 
 ### Q 63

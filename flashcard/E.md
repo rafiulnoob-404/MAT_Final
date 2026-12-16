@@ -88,19 +88,22 @@
 ### Card 167
 <!-- color: #d6e8ff -->
 
-We must take decisions based on ____. — information
+### Grammatical Rule & Usage
 
-Information একটি Uncountable Noun। তাই এর Plural form ‘informations’ হয় না। সঠিক উত্তর হবে শুধু "information"।
+* **বাক্য ও শূন্যস্থান:** We must take decisions based on <mark>information</mark>.
+* **Noun-এর ধরণ:** Information একটি **Uncountable Noun**।
+* **বচনগত পরিবর্তন:**
+  * তাই এর Plural form **‘informations’** হয় না।
+  * সঠিক রূপটি সবসময় **"information"** হিসেবেই ব্যবহৃত হয়।
 
 ### Card 168
 <!-- color: #ead9ff -->
 
-"She takes after her mother" অর্থ সে তার মায়ের মতো দেখতে হওয়া বা সদৃশ হওয়া (Resemble)।
+### ফ্রেজ বিশ্লেষণ ও তথ্য
 
-### Card 180
-<!-- color: #d4f5dd -->
-
-RD(II)-23;Foreigner, Fulfillment, Fascination
+* **মূল ফ্রেজ:** **She takes after her mother**
+* **বাংলা অর্থ:** সে তার মায়ের মতো <mark>দেখতে হওয়া বা সদৃশ হওয়া</mark>
+* **ইংরেজি সমার্থক (Synonym):** <mark>Resemble</mark>
 
 ### Card 197
 <!-- color: #d4f5dd -->
@@ -162,9 +165,15 @@ Choose the correct sentence- — Let you and him be witnesses.
 ### Card 209
 <!-- color: #d4f5dd -->
 
-The correct synonym of the word “bounty” - — generosity
+### Vocabulary & Synonym Reference
 
-RD(II)-89; Bounty = generosity — উদারতা; familiar — পরিচিত, strange — অদ্ভুত।
+এখানে ভোকাপ এবং সিনোনিম সংক্রান্ত গুরুত্বপূর্ণ তথ্যাবলী তালিকা আকারে দেওয়া হলো:
+
+* **<mark>Bounty</mark>:** এর বাংলা অর্থ হলো **<mark>উদারতা</mark>**।
+  * সঠিক সমার্থক শব্দ (Correct Synonym): <mark>Generosity</mark>
+  * পরীক্ষার রেফারেন্স (Exam Reference): RD(II)-89
+* **Familiar:** পরিচিত।
+* **Strange:** অদ্ভুত।
 
 ### Card 223
 <!-- color: #ffd6e0 -->

@@ -1187,7 +1187,11 @@ B
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 48
 

@@ -1842,6 +1842,8 @@ Az-24; (Phylum-4: Nematoda); পৌষ্টিকনালি সোজা ও 
 
 ## status
 
+correct
+
 ## category
 
 ### Q 76

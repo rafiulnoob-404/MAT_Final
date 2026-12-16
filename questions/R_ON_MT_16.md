@@ -214,6 +214,8 @@ Ha-176; (কলেরা); ডেঙ্গুজ্বর, হেপাটাই
 
 ## status
 
+correct
+
 ## category
 
 ### Q 10
@@ -460,6 +462,8 @@ Ha-114; (সেলুলোজের ধর্ম); সেলুলোজ আয
 
 ## status
 
+correct
+
 ## category
 
 ### Q 20
@@ -608,6 +612,8 @@ RD-71; Jump to = তাড়াহুড়া করা
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 26
@@ -731,6 +737,8 @@ D
 RD-187; A) Butcher, B) Carnivorous, C) Druggist
 
 ## status
+
+correct
 
 ## category
 
@@ -931,6 +939,8 @@ A
 Hz-115; (২.২.৯ মৌলের তেজস্ক্রিয়তা ও তেজস্ক্রিয় আইসোটোপ) $ _{88}^{226}Ra⟶_{86}^{222}Rn+_{2}^{4}He^{2+} (α-particle)$।
 
 ## status
+
+correct
 
 ## category
 
@@ -1586,7 +1596,11 @@ Is-149;(2.5.2-ডাইইলেকট্রিক ধ্রুবক); ইব�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 65
 
@@ -2200,6 +2214,8 @@ Az-299; (অস্থির বৈশিষ্ট্য); • পেরিঅস
 
 ## status
 
+correct
+
 ## category
 
 ### Q 90
@@ -2392,6 +2408,8 @@ Hz-164;(২.১১ শিখা পরীক্ষা দ্বারা ধা�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 98
@@ -2464,5 +2482,8 @@ RD(II)177; ঔষধ বিতরণের অধিকার হলো চি�
 
 ## status
 
+incorrect
+
 ## category
 
+starred

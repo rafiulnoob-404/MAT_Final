@@ -9,7 +9,7 @@ const P=Object.assign({theme:'light',ui:'neu',accent:'#16315f',font:'Nunito',siz
 let FONT_LIST=[];
 function applyUI(){
  if(P.ui!=='glass')P.ui='neu';
- const r=document.documentElement,ac=P.accent==='#16315f'?(P.theme==='dark'?'#8b93f0':P.ui==='glass'?'#4f46e5':P.accent):P.accent;
+ const r=document.documentElement,ac=P.accent==='#16315f'?(P.ui==='glass'?'#5eead4':P.theme==='dark'?'#8b93f0':P.accent):P.accent;
  const custom=FONT_LIST.find(f=>P.font==='custom:'+f.filename);
  const chosen=custom?`"${custom.family}"`:P.font==='system-ui'?'system-ui':P.font.startsWith('custom:')?'"Nunito"':`"${P.font}"`;
  r.dataset.theme=P.theme;r.dataset.ui=P.ui;r.style.setProperty('--ac',ac);
@@ -347,17 +347,14 @@ async function show(){
  answered=false;curQ=q;q.r=r;
  $('#card').innerHTML=`<div class="card q"><div class="qh"><span>${esc(fileLabel(q.file))} · Q${q.n}</span><span class="qh-r"><span class="${sc(q.st)}">${q.st||'new'}</span>${starBtn('',q.n,!!r.star)}</span></div>
  <div class="stem">${md(q.stem)}</div>
- <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}" role="button" tabindex="0" aria-pressed="false" aria-label="Option ${'ABCD'[i]||i+1}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}</div>
+ <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}</div>
  <div id="sol"></div>
  <div class="acts"><button class="btn" id="skip">Skip</button><button class="btn" id="aib">Explain with AI</button>
   <div class="dd"><button class="btn p" id="atc">Add to card ▾</button><div class="menu" id="atm" hidden><button data-m="mcq">MCQ</button><button data-m="exp">Explanation</button><button data-m="both">Both</button></div></div></div>
  <div class="cd" id="cd" hidden><i></i></div></div>`;
  math($('#card'));
  $('#star-btn').onclick=()=>toggleStar(q.file,q.n,$('#star-btn'));
- $('#opts').querySelectorAll('.opt').forEach(o=>{
-  o.onclick=()=>pick(+o.dataset.i);
-  o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+o.dataset.i)}};
- });
+ $('#opts').querySelectorAll('.opt').forEach(o=>o.onclick=()=>pick(+o.dataset.i));
  $('#skip').onclick=async()=>{if(!answered)await mark(q,'skipped');cur++;show()};
  $('#aib').onclick=()=>ai(q);
  $('#atc').onclick=e=>{e.stopPropagation();const m=$('#atm');m.hidden=!m.hidden;if(!m.hidden)cancelT();else if(answered)sched(2000)};
@@ -369,23 +366,15 @@ async function mark(q,st){
  try{await post('/api/status',{file:q.file,n:q.n,status:st});q.st=st;if(q.r)q.r.st=st;sess[st[0]]++;markDirty()}
  catch(e){toast('Save failed: '+e)}}
 async function pick(i){
- if(answered)return;answered=true;const q=curQ,parsed=Number(q.ans),a=Number.isInteger(parsed)?parsed:-1;q.lastPick=i;
- document.querySelectorAll('#opts .opt').forEach((o,k)=>{
-  o.classList.add('done');o.setAttribute('aria-pressed',String(k===i));
-  if(a>=0&&k===a)o.classList.add('ok');
-  else if(k===i)o.classList.add(a<0?'unknown':'bad');
- });
- $('#skip').hidden=true;sol(q,i);
+ if(answered)return;answered=true;const q=curQ,a=q.ans;
+ document.querySelectorAll('#opts .opt').forEach((o,k)=>{o.classList.add('done');if(k===a)o.classList.add('ok');else if(k===i)o.classList.add('bad')});
+ $('#skip').hidden=true;sol(q);
  sched(a>=0&&i===a?2000:5000);   // correct: 2s, incorrect: 5s
  if(a<0)toast('Could not read the answer; check the "## answer" line.');
  else await mark(q,i===a?'correct':'incorrect')}
-function sol(q,chosen=q.lastPick){
+function sol(q){
  if(q!==curQ||!$('#sol'))return;
- const parsed=Number(q.ans),answer=Number.isInteger(parsed)?parsed:-1,isRight=answer>=0&&chosen===answer;
- const feedback=Number.isInteger(chosen)
-  ?answer<0?'Answer unavailable — please check the answer line in this question file.':isRight?'Correct!':'Incorrect — the correct answer is '+('ABCD'[answer])+'.'
-  :'';
- $('#sol').innerHTML=`<div class="sol inset"><div class="shd"><h4>Solution</h4><button class="lnk" id="xed">${q.exp?'✎ Edit':'✎ Add explanation'}</button></div>${feedback?`<p class="answer-feedback ${answer<0?'unknown':isRight?'right':'wrong'}" role="status" aria-live="polite">${feedback}</p>`:''}${answer>=0?`<p class="mut">Answer: ${'ABCD'[answer]}</p>`:''}<div class="md">${q.exp?md(q.exp,0,1):'<p class="mut">No explanation.</p>'}</div></div>`;
+ $('#sol').innerHTML=`<div class="sol inset"><div class="shd"><h4>Solution</h4><button class="lnk" id="xed">${q.exp?'✎ Edit':'✎ Add explanation'}</button></div>${q.ans>=0?`<p class="mut">Answer: ${'ABCD'[q.ans]}</p>`:''}<div class="md">${q.exp?md(q.exp,0,1):'<p class="mut">No explanation.</p>'}</div></div>`;
  $('#xed').onclick=()=>editExp(q.exp||'',`${fileLabel(q.file)} · Q${q.n}`,async text=>{
   const r=await post('/api/ai/explanation',{file:q.file,n:q.n,text});
   q.exp=r.explanation;if(typeof r.ans==='number'&&r.ans>=0)q.ans=r.ans;
@@ -1048,32 +1037,13 @@ function setUI(){
  $('#cc').onchange=e=>{P.accent=e.target.value;applyUI();setUI()};
  $('#font').value=P.font;$('#size').value=P.size;$('#szv').textContent=P.size+'px'}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{P.theme=b.dataset.v;applyUI();setUI()});
-const setStyle=u=>{const r=document.documentElement;r.classList.add('ui-anim');P.ui=u;applyUI();setUI();clearTimeout(setStyle.t);setStyle.t=setTimeout(()=>r.classList.remove('ui-anim'),500)};
+const setStyle=u=>{P.ui=u;applyUI();setUI()};
 document.querySelectorAll('#ui-style button,#lp-ui button,.lp-style').forEach(b=>b.onclick=()=>setStyle(b.dataset.u));
 $('#ui-quick').onclick=()=>{setStyle(P.ui==='glass'?'neu':'glass');toast((P.ui==='glass'?'Glass':'Neumorphic')+' interface',1)};
-$('#lp-theme').onclick=()=>{const r=document.documentElement;r.classList.add('ui-anim');P.theme=P.theme==='dark'?'light':'dark';applyUI();setUI();setTimeout(()=>r.classList.remove('ui-anim'),500)};
+$('#lp-theme').onclick=()=>{P.theme=P.theme==='dark'?'light':'dark';applyUI();setUI()};
 $('#font').onchange=e=>{P.font=e.target.value;applyUI()};
 $('#size').oninput=e=>{P.size=+e.target.value;$('#szv').textContent=P.size+'px';applyUI()};
 setUI();loadCustomFonts();
-// Glass UI: every click drops a new randomly-coloured soft shape behind the UI.
-// Shapes are transform-animated on their own layer; the pool is capped so the
-// frosted blur never has to sample an unbounded number of moving layers.
-const GL_ORBS=$('#gl-orbs'),GL_MAX=8;
-function spawnOrb(x,y){
- if(!GL_ORBS||P.ui!=='glass')return;
- const o=document.createElement('i'),s=14+Math.random()*18; // vmax
- o.style.cssText=`width:${s.toFixed(1)}vmax;height:${s.toFixed(1)}vmax;left:${x}px;top:${y}px;`
-  +`margin:${(-s/2).toFixed(1)}vmax 0 0 ${(-s/2).toFixed(1)}vmax;`
-  +`--oc:hsla(${Math.random()*360|0},${60+Math.random()*30|0}%,${60+Math.random()*15|0}%,.5);`
-  +`--od:${(14+Math.random()*16).toFixed(1)}s;`
-  +`--dx:${(Math.random()*40-20).toFixed(1)}vw;--dy:${(Math.random()*30-15).toFixed(1)}vh;`
-  +`--ds:${(1+Math.random()*.3).toFixed(2)};animation-delay:${(-Math.random()*20).toFixed(1)}s`;
- GL_ORBS.append(o);
- const spawned=GL_ORBS.querySelectorAll('[data-spawn]');
- if(spawned.length>GL_MAX)spawned[0].remove();
- o.dataset.spawn='1';
-}
-document.addEventListener('click',e=>spawnOrb(e.clientX,e.clientY),{passive:true});
 const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':n.toLocaleString()};
 async function aiPanel(){
  try{

@@ -239,23 +239,40 @@ Is-132;(2.2.12 - তড়িৎ প্রাবল্য এবং তড়ি
 ### Card 226
 <!-- color: #ead9ff -->
 
-নিচের কোনটি সরল ছন্দিত গতির বৈশিষ্ট্য নয়? — ত্বরণ সরণের ব্যস্তানুপাতিক হবে
+সরল ছন্দিত গতির (Simple Harmonic Motion) বৈশিষ্ট্য সম্পর্কিত গুরুত্বপূর্ণ তথ্য:
 
-জেনে রাখো: ত্বরণ সরণের সমানুপাতিক এবং বিপরীতমুখী হবে।
-[ইসহাক স্যার-২০২৬, পৃ-৭০১; মেডিকেল মাস্টার প্রশ্নব্যাংক, পৃ-১১৬]
+- **সরল ছন্দিত গতির বৈশিষ্ট্য <mark>নয়</mark>:** ত্বরণ সরণের ব্যস্তানুপাতিক হবে।
+
+> **বিশেষ দ্রষ্টব্য:** সরল ছন্দিত গতিসম্পন্ন কণার ক্ষেত্রে ত্বরণ সবসময় সরণের **সমানুপাতিক এবং বিপরীতমুখী** হবে (अर्थात $a \propto -x$)।
 
 ### Card 227
 <!-- color: #fff3a3 -->
 
-> **সঠিক উত্তর: B**
+### ঘূর্ণন গতিবিদ্যায় ভেক্টরের ক্রস গুণন ও সম্পর্ক
 
-**ব্যাখ্যা:**
-ঘূর্ণন গতিবিদ্যার বিভিন্ন ভেক্টর সম্পর্কগুলো ডানহাতি স্ক্রু নিয়ম (Right-hand screw rule) বা ভেক্টরের ক্রস গুণের দিক মেনে চলে। 
+ঘূর্ণন গতিবিদ্যার (Rotational Dynamics) বিভিন্ন ভেক্টর সম্পর্ক ডানহাতি স্ক্রু নিয়ম (Right-hand screw rule) বা ভেক্টরের ক্রস গুণের দিক মেনে চলে।
 
-* রেখীয় বেগ ($\overrightarrow{v}$), কৌণিক বেগ ($\overrightarrow{ω}$) এবং ব্যাসার্ধ ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো $\overrightarrow{v} = \overrightarrow{ω} \times \overrightarrow{r}$। সুতরাং, অপশন A ভুল ($\overrightarrow{r} \times \overrightarrow{ω}$ লেখার কারণে)।
-* রৈখিক ত্বরণ ($\overrightarrow{a}$), কৌণিক ত্বরণ ($\overrightarrow{α}$) এবং ব্যাসার্ধ ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো **$\overrightarrow{a}=\overrightarrow{α}\times \overrightarrow{r}$**। তাই **B সঠিক**।
-* কৌণিক ভরবেগ ($\overrightarrow{L}$), রৈখিক ভরবেগ ($\overrightarrow{P}$) এবং অবস্থান ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো $\overrightarrow{L}=\overrightarrow{r}\times \overrightarrow{P}$। সুতরাং, অপশন C ভুল ($\overrightarrow{P} \times \overrightarrow{r}$ লেখার কারণে)।
-* টর্ক ($\overrightarrow{τ}$), বল ($\overrightarrow{F}$) এবং অবস্থান ভেক্টর ($\overrightarrow{r}$)-এর সঠিক সম্পর্কটি হলো $\overrightarrow{τ}=\overrightarrow{r}\times \overrightarrow{F}$। সুতরাং, অপশন D ভুল ($\overrightarrow{F} \times \overrightarrow{r}$ লেখার কারণে)।
+#### গুরুত্বপূর্ণ ভেক্টর সম্পর্কসমূহ
+
+* **রৈখিক বেগ, কৌণিক বেগ ও ব্যাসার্ধ ভেক্টর:**
+  $$\overrightarrow{v} = \overrightarrow{\omega} \times \overrightarrow{r}$$
+  *যেখানে $\overrightarrow{v}$ = রৈখিক বেগ, $\overrightarrow{\omega}$ = কৌণিক বেগ এবং $\overrightarrow{r}$ = ব্যাসার্ধ ভেক্টর।*
+  *(নোট: $\overrightarrow{r} \times \overrightarrow{\omega}$ লেখা ভুল)*
+
+* **রৈখিক ত্বরণ, কৌণিক ত্বরণ ও ব্যাসার্ধ ভেক্টর:**
+  $$\overrightarrow{a} = \overrightarrow{\alpha} \times \overrightarrow{r}$$
+  *যেখানে $\overrightarrow{a}$ = রৈখিক ত্বরণ, $\overrightarrow{\alpha}$ = কৌণিক ত্বরণ এবং $\overrightarrow{r}$ = ব্যাসার্ধ ভেক্টর।*
+  *(সঠিক সম্পর্ক)*
+
+* **কৌণিক ভরবেগ, রৈখিক ভরবেগ ও অবস্থান ভেক্টর:**
+  $$\overrightarrow{L} = \overrightarrow{r} \times \overrightarrow{P}$$
+  *যেখানে $\overrightarrow{L}$ = কৌণিক ভরবেগ, $\overrightarrow{r}$ = অবস্থান ভেক্টর এবং $\overrightarrow{P}$ = রৈখিক ভরবেগ।*
+  *(নোট: $\overrightarrow{P} \times \overrightarrow{r}$ লেখা ভুল)*
+
+* **টর্ক, বল ও অবস্থান ভেক্টর:**
+  $$\overrightarrow{\tau} = \overrightarrow{r} \times \overrightarrow{F}$$
+  *যেখানে $\overrightarrow{\tau}$ = টর্ক, $\overrightarrow{r}$ = অবস্থান ভেক্টর এবং $\overrightarrow{F}$ = বল।*
+  *(নোট: $\overrightarrow{F} \times \overrightarrow{r}$ লেখা ভুল)*
 
 > 💡 **নজর রাখুন:** ক্রস গুণের ক্ষেত্রে ক্রম বা অর্ডার অত্যন্ত গুরুত্বপূর্ণ। $\overrightarrow{A} \times \overrightarrow{B}$ এবং $\overrightarrow{B} \times \overrightarrow{A}$ একই নয়, কারণ $\overrightarrow{A} \times \overrightarrow{B} = -(\overrightarrow{B} \times \overrightarrow{A})$।
 
@@ -301,7 +318,18 @@ $$h = 0.414 \times 6400\text{ km} \approx 2650\text{ km}$$
 ### Card 231
 <!-- color: #d4f5dd -->
 
-**তাপমাত্রা স্কেলের পরিবর্তন**
+# তাপমাত্রা স্কেলের পরিবর্তন
 
-- **সেলসিয়াস ও ফারেনহাইট স্কেল:** সেলসিয়াস (${\circ}\text{C}$) ও ফারেনহাইট (${\circ}\text{F}$) স্কেলে তাপমাত্রার পরিবর্তনের ক্ষেত্রে, তাপমাত্রার পরিবর্তন $100^{\circ} \text{C} = 180^{\circ} \text{F}$ বা, $5^{\circ} \text{C} = 9^{\circ} \text{F}$ অর্থাৎ <mark>$1^{\circ} \text{C} = \frac{9}{5}^{\circ} \text{F}$</mark> এবং $1^{\circ} \text{F} = \frac{5}{9}^{\circ} \text{C}$।
-- **সেলসিয়াস ও কেলভিন স্কেল:** সেলসিয়াস ও কেলভিন ($\text{K}$) স্কেলে তাপমাত্রা পরিবর্তনের ক্ষেত্রে, <mark>$1^{\circ} \text{C}$ তাপমাত্রার পরিবর্তন $= 1 \text{ K}$ তাপমাত্রার পরিবর্তন</mark>।
+তাপমাত্রা পরিবর্তনের ক্ষেত্রে বিভিন্ন স্কেলের সম্পর্ক নিচে দেওয়া হলো:
+
+### সেলসিয়াস ও ফারেনহাইট স্কেল ($^{\circ}\text{C}$ ও $^{\circ}\text{F}$)
+সেলসিয়াস ও ফারেনহাইট স্কেলে তাপমাত্রার পরিবর্তনের সম্পর্ক:
+- $100^{\circ} \text{C} = 180^{\circ} \text{F}$
+- $5^{\circ} \text{C} = 9^{\circ} \text{F}$
+
+পরিবর্তনের হার:
+- ১ ডিগ্রি সেলসিয়াস পরিবর্তন: $1^{\circ} \text{C} = \frac{9}{5}^{\circ} \text{F}$
+- ১ ডিগ্রি ফারেনহাইট পরিবর্তন: $1^{\circ} \text{F} = \frac{5}{9}^{\circ} \text{C}$
+
+### সেলসিয়াস ও কেলভিন স্কেল ($^{\circ}\text{C}$ ও $\text{K}$)
+সেলসিয়াস ও কেলভিন স্কেলে তাপমাত্রার পরিবর্তনের ক্ষেত্রে, $1^{\circ} \text{C}$ তাপমাত্রার পরিবর্তন $= 1 \text{ K}$ তাপমাত্রার পরিবর্তন।

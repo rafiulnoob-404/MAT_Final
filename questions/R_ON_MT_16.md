@@ -2344,6 +2344,8 @@ Is-592;(7.13.2-সান্দ্রতা গুণাঙ্ক); $[\eta]=\frac
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 93

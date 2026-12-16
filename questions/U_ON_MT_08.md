@@ -1981,6 +1981,8 @@ Opaque শব্দের অর্থ অস্বচ্ছ, যার মধ�
 
 ## status
 
+correct
+
 ## category
 
 ### Q 81

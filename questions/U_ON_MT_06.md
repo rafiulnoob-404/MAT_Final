@@ -1985,7 +1985,14 @@ C
 
 ## explanation
 
-Imprudent শব্দের অর্থ অবিচক্ষণ বা নির্বোধ এর সরাসরি বিপরীতার্থক শব্দ হলো Wise (বিজ্ঞ বা সুবিবেচক)। Injudicious- অবিবেচক, Hesitant- দ্বিধাগ্রস্ত, Reckless- বেপরোয়া।
+# Antonyms of English Vocabulary
+**সঠিক উত্তর: C. Wise**
+
+'Imprudent' শব্দটির অর্থ অবিচক্ষণ, অপরিণামদর্শী বা নির্বোধ। এর সঠিক বিপরীতার্থক শব্দ (Antonym) হলো 'Wise' বা বিচক্ষণ/জ্ঞানী।
+
+* **Injudicious** হলো imprudent-এর সমার্থক শব্দ (synonym)।
+* **Reckless** মানে বেপরোয়া, যা imprudent-এর কাছাকাছি অর্থ প্রকাশ করে।
+* **Hesitant** অর্থ দ্বিধান্বিত, যা এর সাথে সম্পর্কিত নয়।
 
 ## status
 

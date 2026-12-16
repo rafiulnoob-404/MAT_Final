@@ -33,7 +33,7 @@ html[data-ui="glass"] .header-actions #meta{
  background:rgba(255,255,255,.26);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
 html[data-ui="glass"] .ui-switch{
- border-color:rgba(255,255,255,.74);border-radius:13px;background-color:#5548bc;background-image:none;
+ color:#fff;border-color:rgba(255,255,255,.74);border-radius:13px;background-color:#5548bc;background-image:none;
  box-shadow:0 12px 28px rgba(47,39,125,.25),inset 0 1px 0 rgba(255,255,255,.56);
 }
 html[data-ui="glass"] nav{

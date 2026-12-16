@@ -151,3 +151,11 @@ Choose the correct sentence- — Let you and him be witnesses.
 The correct synonym of the word “bounty” - — generosity
 
 RD(II)-89; Bounty = generosity — উদারতা; familiar — পরিচিত, strange — অদ্ভুত।
+
+### Card 223
+<!-- color: #ffd6e0 -->
+
+### Indefinite Pronoun যুক্ত Active Voice-কে Passive করার নিয়ম
+
+* **Subject বর্জন:** `Somebody`, `someone`, `everybody` বা এজাতীয় Indefinite Pronoun-গুলি Active Voice-এ Subject হিসেবে থাকলে Passive Voice-এ তা উঠে যায় (বাদ পড়ে)।
+* **Tense অনুযায়ী Verb-এর পরিবর্তন:** Active Voice-এ যদি `have called` ($have + V_3$) থাকে, তবে Passive Voice-এ তা পরিবর্তিত হয়ে `have been called` ($have + been + V_3$) হবে।

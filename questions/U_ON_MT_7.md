@@ -942,6 +942,8 @@ $∵Be<Mg<Ca<Ba$ ;
 
 ## status
 
+correct
+
 ## category
 
 ### Q 39

@@ -1729,6 +1729,8 @@ $T=\frac{0.693}{λ}⇒λ=\frac{0.693}{T}=\frac{0.693}{2.70}=0.257\ {d}^{-1}$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 70

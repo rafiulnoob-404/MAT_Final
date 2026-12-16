@@ -624,7 +624,11 @@ A
 
 ## status
 
+correct
+
 ## category
+
+starred
 
 ### Q 26
 

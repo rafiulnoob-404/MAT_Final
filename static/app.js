@@ -1055,6 +1055,25 @@ $('#lp-theme').onclick=()=>{const r=document.documentElement;r.classList.add('ui
 $('#font').onchange=e=>{P.font=e.target.value;applyUI()};
 $('#size').oninput=e=>{P.size=+e.target.value;$('#szv').textContent=P.size+'px';applyUI()};
 setUI();loadCustomFonts();
+// Glass UI: every click drops a new randomly-coloured soft shape behind the UI.
+// Shapes are transform-animated on their own layer; the pool is capped so the
+// frosted blur never has to sample an unbounded number of moving layers.
+const GL_ORBS=$('#gl-orbs'),GL_MAX=8;
+function spawnOrb(x,y){
+ if(!GL_ORBS||P.ui!=='glass')return;
+ const o=document.createElement('i'),s=14+Math.random()*18; // vmax
+ o.style.cssText=`width:${s.toFixed(1)}vmax;height:${s.toFixed(1)}vmax;left:${x}px;top:${y}px;`
+  +`margin:${(-s/2).toFixed(1)}vmax 0 0 ${(-s/2).toFixed(1)}vmax;`
+  +`--oc:hsla(${Math.random()*360|0},${60+Math.random()*30|0}%,${60+Math.random()*15|0}%,.5);`
+  +`--od:${(14+Math.random()*16).toFixed(1)}s;`
+  +`--dx:${(Math.random()*40-20).toFixed(1)}vw;--dy:${(Math.random()*30-15).toFixed(1)}vh;`
+  +`--ds:${(1+Math.random()*.3).toFixed(2)};animation-delay:${(-Math.random()*20).toFixed(1)}s`;
+ GL_ORBS.append(o);
+ const spawned=GL_ORBS.querySelectorAll('[data-spawn]');
+ if(spawned.length>GL_MAX)spawned[0].remove();
+ o.dataset.spawn='1';
+}
+document.addEventListener('click',e=>spawnOrb(e.clientX,e.clientY),{passive:true});
 const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':n.toLocaleString()};
 async function aiPanel(){
  try{

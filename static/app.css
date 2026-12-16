@@ -551,7 +551,7 @@ html[data-ui=glass]{
  --gl-well:rgba(255,255,255,.26);--gl-wellsh:inset 0 1px 3px rgba(40,50,110,.16);
  --gl-sh:0 10px 34px rgba(60,70,160,.20);
  --gl-edge:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);
- --gl-modal:rgba(255,255,255,.78);--gl-bd:blur(22px) saturate(170%);
+ --gl-modal:rgba(255,255,255,.78);--gl-bd:blur(14px) saturate(150%);
  --gl-ctl-sh:0 4px 14px rgba(60,70,160,.12);
  background:#e3e8ff}
 html[data-ui=glass][data-theme=dark]{
@@ -566,34 +566,27 @@ html[data-ui=glass][data-theme=dark]{
  --gl-modal:rgba(26,28,64,.78);--gl-ctl-sh:0 4px 14px rgba(0,0,0,.28);
  background:#0a0e2a}
 
-/* luminous backdrop: gradient + soft orbs (fixed, behind everything) */
+/* luminous backdrop: a static base gradient only; the soft shapes live in
+   #gl-orbs as separate transform-animated layers (compositor-only, no repaint) */
 html[data-ui=glass] body{background:transparent}
-html[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
- background:
-  radial-gradient(42vmax 42vmax at 10% 8%,rgba(99,102,241,.60),transparent 62%),
-  radial-gradient(38vmax 38vmax at 94% 16%,rgba(236,72,153,.45),transparent 62%),
-  radial-gradient(46vmax 46vmax at 72% 98%,rgba(34,211,238,.50),transparent 62%),
-  radial-gradient(34vmax 34vmax at 4% 90%,rgba(251,146,60,.38),transparent 62%),
-  linear-gradient(135deg,#e4e9ff,#f3e8ff 50%,#dff5ff)}
+html[data-ui=glass] body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+ background:linear-gradient(135deg,#e4e9ff,#f3e8ff 50%,#dff5ff)}
 html[data-ui=glass][data-theme=dark] body::before{
- background:
-  radial-gradient(42vmax 42vmax at 10% 8%,rgba(99,102,241,.55),transparent 62%),
-  radial-gradient(38vmax 38vmax at 94% 16%,rgba(219,39,119,.40),transparent 62%),
-  radial-gradient(46vmax 46vmax at 72% 98%,rgba(6,182,212,.38),transparent 62%),
-  radial-gradient(34vmax 34vmax at 4% 90%,rgba(234,88,12,.28),transparent 62%),
-  linear-gradient(135deg,#0a0e2a,#1a1043 50%,#08202f)}
-html[data-ui=glass] body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:44vmax;height:44vmax;left:-8vmax;top:34vh;border-radius:50%;
- background:radial-gradient(circle at 35% 35%,rgba(167,139,250,.62),rgba(167,139,250,0) 66%);animation:gl-drift 28s ease-in-out infinite alternate}
-html[data-ui=glass][data-theme=dark] body::after{background:radial-gradient(circle at 35% 35%,rgba(139,92,246,.5),rgba(139,92,246,0) 66%)}
-@keyframes gl-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(58vw,-26vh,0) scale(1.18)}}
-@media(prefers-reduced-motion:reduce){html[data-ui=glass] body::after{animation:none}}
+ background:linear-gradient(135deg,#0a0e2a,#1a1043 50%,#08202f)}
+#gl-orbs{display:none}
+html[data-ui=glass] #gl-orbs{display:block;position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;contain:strict}
+html[data-ui=glass] #gl-orbs i{position:absolute;display:block;border-radius:50%;will-change:transform;transform:translateZ(0);
+ background:radial-gradient(circle at 35% 35%,var(--oc,rgba(167,139,250,.55)),transparent 66%);
+ animation:gl-float var(--od,30s) ease-in-out infinite alternate}
+@keyframes gl-float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(var(--dx,10vw),var(--dy,10vh),0) scale(var(--ds,1.12))}}
+@media(prefers-reduced-motion:reduce){html[data-ui=glass] #gl-orbs i{animation:none}}
 
 /* frosted surfaces */
 html[data-ui=glass] .card,html[data-ui=glass] nav,html[data-ui=glass] .menu,html[data-ui=glass] #pad-panel,
 html[data-ui=glass] .lp-top{
  background:var(--gl-card);border:1px solid var(--gl-brd);box-shadow:var(--gl-sh),var(--gl-edge);
  -webkit-backdrop-filter:var(--gl-bd);backdrop-filter:var(--gl-bd)}
-html[data-ui=glass] .modal{background:rgba(18,22,60,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-ui=glass] .modal{background:rgba(18,22,60,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 html[data-ui=glass] .modal .card{background:var(--gl-modal)}
 html[data-ui=glass] #toast{background:var(--gl-modal);border:1px solid var(--gl-brd);box-shadow:var(--gl-sh);-webkit-backdrop-filter:var(--gl-bd);backdrop-filter:var(--gl-bd)}
 html[data-ui=glass] .rwrap{background:var(--gl-ctl);border:1px solid var(--gl-brd);box-shadow:var(--gl-edge),0 6px 18px rgba(60,70,160,.16)}

@@ -791,6 +791,8 @@ $Al\left(13\right)\rightarrow 1{s}^{2}2{s}^{2}2{p}^{6}3{s}^{2}3{p}^{1}$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 33

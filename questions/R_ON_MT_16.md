@@ -94,7 +94,11 @@ Ha-229; ($\it{Pteris}$-এর দৈহিক গঠন); ফার্নের 
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 5
 
@@ -494,6 +498,8 @@ Is-544; (6.10- অবতল লেন্স); অবতল লেন্সে �
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 21
@@ -799,6 +805,8 @@ B
 RD-171; Including দ্বারা দুটি subject যুক্ত হলে 1st subject অনুযায়ী verb হত।
 
 ## status
+
+correct
 
 ## category
 
@@ -1690,6 +1698,8 @@ Is-775;(9.11.2-তরঙ্গের তীব্রতার গাণিতি
 
 ## status
 
+correct
+
 ## category
 
 ### Q 67
@@ -1942,6 +1952,8 @@ Ha-360; (নিষেক ক্রিয়া); Porogamy $→$ আম, জাম; 
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 77
@@ -2146,7 +2158,11 @@ Az-380; (শুক্রাশয়); • লেডিগ কোষ → টেস�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 85
 
@@ -2244,7 +2260,11 @@ Tp-20;(1.11-পরিমাপের ত্রুটি); লেভেলিং 
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 89
 

@@ -2011,6 +2011,8 @@ Supersede অর্থ হলো কোনো কিছুর জায়গা
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 82

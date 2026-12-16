@@ -74,6 +74,11 @@ large library quickly:
 - Opening a file shows **Practice all**, **Practice unattempted (n)** and
   **Review incorrect (n)**. Each starts a round for that selection, and the
   banner above the question states what is being practised.
+- Inside a file, the **Show** chips filter the question list by *Incorrect*,
+  *Correct*, *Skipped* or *Unattempted* (counts sit in the chips), and **Sort**
+  orders it by question number or by status (incorrect → correct → skipped →
+  unattempted). The status sort is remembered in the browser; reopening a file
+  always starts on *All*.
 - Every question row in a file also carries a **★** button; one tap stars it
   (or clears the star) straight into the file's `## category` line.
 - Per-question **Practice this question** works as before.
@@ -129,9 +134,21 @@ on the home page.
 
 - Flashcards are subject-wise Markdown files; KaTeX works in card content.
 - The card editor opens in raw Markdown mode with a live rendered preview; switch
-  to **Visual editor** if you prefer the formatting toolbar.
+  to **Visual editor** if you prefer the formatting toolbar. Escape or a tap
+  outside the panel closes it, Ctrl/⌘+Enter saves, and the Highlight button
+  works with or without a selection.
 - AI can generate/edit question explanations and format cards. Formatting
-  policies are sent through Gemini's `systemInstruction` field.
+  policies are sent through Gemini's `systemInstruction` field — the active
+  prompts are visible under **Settings → System prompt** (with a hint showing
+  whether the `<mark>` highlight rules are present), and the raw JSON is at
+  `/api/ai/system-prompt`.
+- AI explanations and formatted cards highlight key terms with
+  `<mark>…</mark>` (and `<u>…</u>` when useful); both tags render and survive
+  editing.
+- Explanations have no word limit and also explain every other option
+  (why it is wrong and what would make it correct). Card formatting always
+  returns a different layout when the input is already formatted; if Gemini
+  returns the same text, the editor keeps your card and says so.
 
 ### Studying cards
 

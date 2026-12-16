@@ -526,8 +526,13 @@ function cardsUI(){
   if(a==='e')openEd(c);
   else if(a==='f'){
    b.disabled=true;b.textContent='…';
-   try{const r=await post('/api/ai/format-card',{body:c.body,instructions:$('#ai-instr').value.trim()});
-    await post('/api/cards/'+id,{body:r.body,color:c.color,subject:sb,source_subject:sb},'PUT');toast('Formatted',1);loadCards();markDirty()}
+   try{
+    const r=await post('/api/ai/format-card',{body:c.body,instructions:$('#ai-instr').value.trim()});
+    const out=(r.body||'').trim();
+    if(!out)throw new Error('AI returned an empty card.');
+    const norm=t=>t.replace(/\s+/g,' ').trim();
+    if(norm(out)===norm(c.body)){toast('AI returned the same text — try again or add an instruction',0);b.disabled=false;b.textContent='AI format';return}
+    await post('/api/cards/'+id,{body:out,color:c.color,subject:sb,source_subject:sb},'PUT');toast('Formatted',1);loadCards();markDirty()}
    catch(e){toast('AI failed: '+e);b.disabled=false;b.textContent='AI format'}}
   else if(await dlg({title:'Delete card?',msg:'This cannot be undone.',danger:1,ok:'Delete'})){try{await post('/api/cards/'+id+'?subject='+encodeURIComponent(sb),{},'DELETE');loadCards();markDirty()}catch(e){toast('Delete failed: '+e)}}})}
 function closeStudy(){stopType();$('#t-cards').classList.remove('studying');$('#sv').hidden=true;$('#cg').hidden=false;cardsUI()}
@@ -627,9 +632,9 @@ document.addEventListener('keydown',e=>{
 
 /* editor */
 function edSbUI(){
- $('#ed-sb').innerHTML=Object.entries(CSUBJ).map(([k,v])=>`<button type="button" class="chip${edSubj===k?' on':''}" data-k="${k}">${v}</button>`).join('');
+ $('#ed-sb').innerHTML=Object.entries(CSUBJ).map(([k,v])=>`<button type="button" class="chip${edSubj===k?' on':''}" data-k="${k}" aria-pressed="${edSubj===k}">${v}</button>`).join('');
  $('#ed-sb').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{edSubj=b.dataset.k;edSbUI()})}
-function swUI(){$('#csw').innerHTML=CC.map(c=>`<button data-c="${c}" style="background:${c}" class="${c===edColor?'on':''}"></button>`).join('');
+function swUI(){$('#csw').innerHTML=CC.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===edColor?'on':''}" title="Card colour ${c}" aria-label="Card colour ${c}" aria-pressed="${c===edColor}"></button>`).join('');
  $('#csw').querySelectorAll('button').forEach(b=>b.onclick=()=>{edColor=b.dataset.c;swUI()})}
 function renderEdPreview(){
  const body=$('#edit-md').value;
@@ -667,7 +672,14 @@ function openEd(c){
  $('#edit').innerHTML=md(body,0,1);math($('#edit'));
  edMode='markdown';edModeUI('markdown',false);
  edSbUI();swUI();$('#ed').hidden=false;$('#edit-md').focus();document.execCommand('styleWithCSS',false,false)}
-$('#ecancel').onclick=()=>$('#ed').hidden=true;
+function closeEd(){$('#ed').hidden=true}
+$('#ecancel').onclick=closeEd;
+$('#ed').addEventListener('click',e=>{if(e.target===$('#ed'))closeEd()});
+document.addEventListener('keydown',e=>{
+ if($('#ed').hidden)return;
+ if(e.key==='Escape'){e.preventDefault();closeEd()}
+ else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#esave').click()}
+});
 $('#tbar').onmousedown=e=>e.preventDefault();
 $('#tbar').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;$('#edit').focus();
@@ -684,7 +696,15 @@ $('#tbar').onclick=async e=>{
    }
    bq.replaceWith(frag);
   }else document.execCommand('formatBlock',false,'blockquote')}
- else if(c==='mark'){const t=getSelection().toString();if(t)document.execCommand('insertHTML',false,'<mark>'+esc(t)+'</mark>')}
+ else if(c==='mark'){
+  const sel=getSelection(),t=sel?sel.toString():'';
+  if(t)document.execCommand('insertHTML',false,'<mark>'+esc(t)+'</mark>');
+  else if(sel&&sel.rangeCount){
+   const r=sel.getRangeAt(0);const m=document.createElement('mark');m.textContent='\u200b';
+   r.deleteContents();r.insertNode(m);r.setStart(m.firstChild,1);r.collapse(true);
+   sel.removeAllRanges();sel.addRange(r);
+  }else{toast('Select the text to highlight');return}
+ }
  else if(c==='table'){
   const sel=getSelection(),rng=sel.rangeCount?sel.getRangeAt(0).cloneRange():null;
   const v=await dlg({title:'Insert table',msg:'Rows × columns (max 20 × 8)',input:[3,2,'Rows','Columns'],ok:'Insert'});
@@ -700,8 +720,12 @@ $('#ed-ai').onclick=async()=>{
  const b=$('#ed-ai');b.disabled=true;b.textContent='Formatting…';
  try{
   const r=await post('/api/ai/format-card',{body,instructions:$('#ai-instr').value.trim()});
-  if(edMode==='markdown'){$('#edit-md').value=r.body||'';renderEdPreview()}
-  else{$('#edit').innerHTML=md(r.body||'',0,1);math($('#edit'))}
+  const out=(r.body||'').trim();
+  if(!out)throw new Error('AI returned an empty card.');
+  const norm=t=>t.replace(/\s+/g,' ').trim();
+  if(norm(out)===norm(body)){toast('AI returned the same text — try again or add an instruction',0);return}
+  if(edMode==='markdown'){$('#edit-md').value=out;renderEdPreview()}
+  else{$('#edit').innerHTML=md(out,0,1);math($('#edit'))}
   toast('Formatted',1)
  }catch(e){toast('AI failed: '+e)}
  finally{b.disabled=false;b.textContent='✨ AI format'}};
@@ -709,9 +733,12 @@ $('#edit').onpaste=e=>{e.preventDefault();document.execCommand('insertText',fals
 $('#esave').onclick=async()=>{
  const body=(edMode==='markdown'?$('#edit-md').value:h2m($('#edit'))).trim();
  if(!body)return toast('Card is empty');
+ const btn=$('#esave');if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='Saving…';
  try{edId?await post('/api/cards/'+edId,{body,color:edColor,subject:edSubj,source_subject:edOrigSubj},'PUT'):await post('/api/cards',{body,color:edColor,subject:edSubj});
   $('#ed').hidden=true;if(!$('#t-cards').hidden)loadCards();else toast('Card saved',1);markDirty()}
- catch(e){toast('Save failed: '+e)}};
+ catch(e){toast('Save failed: '+e)}
+ finally{btn.disabled=false;btn.textContent='Save'}};
 
 /* HTML (editor) -> Markdown */
 function h2m(root){
@@ -774,6 +801,7 @@ function fileEntries(){
 }
 const fileStatus=e=>!e.k.t||!e.k.a?'new':e.k.a>=e.k.t?'done':'wip';
 function filesUI(){
+ FV.file=null;
  $('#fv').hidden=true;$('#newq-view').hidden=true;$('#files-list').hidden=false;
  const all=fileEntries(),q=($('#f-q').value||'').trim().toLowerCase();
  const cName=(a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true});
@@ -852,42 +880,76 @@ function fileCard(q){
   ${q.opts.map((o,i)=>`<div class="opt done${i===q.ans?' ok':''}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}
   ${q.exp?`<div class="sol inset md">${md(q.exp,0,1)}</div>`:''}</div>`;
 }
-async function openFile(name){
- const items=IDX.filter(q=>q.f===name),s=stats(items),u=Math.max(0,s.t-s.a);let offset=0;
- $('#files-list').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
- $('#fv').innerHTML=`<div class="file-head"><button class="btn" id="fb">← Files</button>
-  <div class="file-info"><h3>${esc(fileLabel(name))}</h3>
+/* File view: the question list can be filtered by status and sorted by
+   status (incorrect -> correct -> skipped -> unattempted). The sort choice is
+   remembered per browser; filtering/sorting is applied on the server, so
+   "Load more" keeps the same order across pages. */
+const FV_STATUS=[['all','All'],['incorrect','Incorrect'],['correct','Correct'],['skipped','Skipped'],['new','Unattempted']];
+let FV={file:null,status:'all',sort:'number'},fvTok=0;
+function fvStatusUI(counts){
+ const total=counts&&typeof counts.all==='number'?counts:null;
+ if(total){
+  $('#fv-status').innerHTML=FV_STATUS.map(([k,v])=>`<button type="button" class="chip${FV.status===k?' on':''}" data-k="${k}" aria-pressed="${FV.status===k}">${v}<span class="cnt-b">${total[k]||0}</span></button>`).join('');
+  $('#fv-status').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{FV.status=b.dataset.k;openFile(FV.file,true)});
+ }
+ $('#fv-sort').value=FV.sort;
+}
+function saveFv(){
+ try{localStorage.fvSort=FV.sort}catch(_){}
+}
+function restoreFv(){
+ const so=(()=>{try{return localStorage.fvSort}catch(_){return''}})();
+ return so==='status'?'status':'number';
+}
+async function openFile(name,keepScroll){
+ const items=IDX.filter(q=>q.f===name),s=stats(items),u=Math.max(0,s.t-s.a);
+ // A newly opened file starts on "All"; the status sort is remembered.
+ const fresh=name!==FV.file;
+ FV={file:name,status:fresh?'all':FV.status,sort:fresh?restoreFv():FV.sort};
+ const token=++fvTok;let offset=0;
+ const alreadyOpen=!$('#fv').hidden;
+ if(!alreadyOpen){
+  $('#files-list').hidden=true;$('#newq-view').hidden=true;$('#fv').hidden=false;
+ }
+ $('#fv-info').innerHTML=`<h3>${esc(fileLabel(name))}</h3>
    <span class="mut">${s.t} questions · ${s.a} attempted · ${u} unattempted</span>
-   <span class="mut"><span class="up">${s.c} correct</span> · <span class="dn">${s.i} incorrect</span> · <span class="sk">${s.s} skipped</span></span></div>
-  <div class="file-acts">
-   <button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice all</button>
+   <span class="mut"><span class="up">${s.c} correct</span> · <span class="dn">${s.i} incorrect</span> · <span class="sk">${s.s} skipped</span></span>`;
+ $('#fv-acts').innerHTML=`<button class="btn p" id="practice-file" ${s.t?'':'disabled'}>Practice all</button>
    <button class="btn" id="practice-new" ${u?'':'disabled'}>Practice unattempted${u?' ('+u+')':''}</button>
-   <button class="btn" id="practice-wrong" ${s.i?'':'disabled'}>Review incorrect${s.i?' ('+s.i+')':''}</button>
-  </div></div>
-  <div id="fq"></div><div class="acts" style="justify-content:center"><button class="btn p" id="fm" hidden>Load more</button></div>`;
+   <button class="btn" id="practice-wrong" ${s.i?'':'disabled'}>Review incorrect${s.i?' ('+s.i+')':''}</button>`;
  $('#fb').onclick=filesUI;
  $('#practice-file').onclick=()=>practiceFile(name);
  $('#practice-new').onclick=()=>practiceFile(name,null,'new');
  $('#practice-wrong').onclick=()=>practiceFile(name,null,'incorrect');
+ $('#fv-sort').value=FV.sort;
  const list=$('#fq'),moreButton=$('#fm');
+ list.innerHTML='';
+ moreButton.hidden=true;
+ $('#fv-status').innerHTML='';
+ $('#fv-cnt').textContent='';
+ $('#fv-sort').onchange=e=>{FV.sort=e.target.value;saveFv();openFile(FV.file,true)};
  list.onclick=e=>{
   const button=e.target.closest('[data-practice-q]');
   if(button){practiceFile(name,Number(button.dataset.practiceQ));return}
   const star=e.target.closest('.star[data-star]');
   if(star)toggleStar(name,Number(star.dataset.n),star);
  };
- scrollTo(0,0);
+ if(!keepScroll)scrollTo(0,0);
  const more=async()=>{
   moreButton.disabled=true;
   try{
-   const data=await getJSON(`/api/file/${encodeURIComponent(name)}?offset=${offset}&limit=25`);
+   const data=await getJSON(`/api/file/${encodeURIComponent(name)}?offset=${offset}&limit=25&status=${encodeURIComponent(FV.status)}&sort=${encodeURIComponent(FV.sort)}`);
+   if(token!==fvTok||!list.isConnected)return;
    if(!Array.isArray(data.items))throw data.error||'load failed';
-   if(!list.isConnected)return;
+   fvStatusUI(data.counts);
    const block=document.createElement('div');block.innerHTML=data.items.map(fileCard).join('');math(block);list.append(...block.childNodes);
    offset+=data.items.length;moreButton.hidden=offset>=data.total;
-   if(!data.total)list.innerHTML='<p class="mut">No questions in this file.</p>';
-  }catch(e){if(list.isConnected)toast('Load failed: '+e)}
-  finally{moreButton.disabled=false}
+   $('#fv-cnt').textContent=(FV.status==='all'?`${data.total} question${data.total===1?'':'s'}`
+     :`${data.total} ${FV_STATUS.find(([k])=>k===FV.status)[1].toLowerCase()} · ${data.counts.all} total`)
+     +(FV.sort==='status'?' · sorted by status':'');
+   if(!data.total)list.innerHTML=`<p class="mut">${FV.status==='all'?'No questions in this file.':`No ${FV_STATUS.find(([k])=>k===FV.status)[1].toLowerCase()} questions in this file.`}</p>`;
+  }catch(e){if(token===fvTok&&list.isConnected)toast('Load failed: '+e)}
+  finally{if(token===fvTok)moreButton.disabled=false}
  };
  moreButton.onclick=more;moreButton.hidden=false;await more();
 }
@@ -940,9 +1002,27 @@ async function aiPanel(){
   $('#um').textContent=bits.length?bits.join(' · '):'No AI call in this process yet.';
   $('#gm').textContent=(u.server_key?'Server key is set.':'No server key found on the server.')
    +` Default model: ${u.model}. Key and model are read from the server (GEMINI_API_KEY, GEMINI_MODEL).`
+  spPanel();
  }catch(e){$('#um').textContent='Usage unavailable: '+e}
 }
 $('#ureset').onclick=async()=>{try{await post('/api/ai/usage/reset');await aiPanel();toast('Counters reset',1)}catch(e){toast('Reset failed: '+e)}};
+let SP=null;
+async function spPanel(){
+ const view=$('#sp-view'),btn=$('#sp-toggle');
+ try{
+  SP=await getJSON('/api/ai/system-prompt');
+  const hl=SP.highlights_explanation&&SP.highlights_card;
+  $('#sp-sum').innerHTML=`${hl?'✅':'⚠️'} <mark>&lt;mark&gt;</mark> highlight instructions: explanation ${SP.highlights_explanation?'on':'missing'}, card ${SP.highlights_card?'on':'missing'} · ${SP.explanation.length+SP.card_format.length} chars`;
+ }catch(e){$('#sp-sum').textContent='System prompt unavailable: '+e;return}
+ const draw=()=>{
+  const open=!view.hidden;
+  btn.textContent=open?'Hide system prompt ▴':'Show system prompt ▾';
+  btn.setAttribute('aria-expanded',String(open));
+  if(open&&SP)view.textContent='# Explanation system prompt\n'+SP.explanation+'\n\n# Card format system prompt\n'+SP.card_format;
+ };
+ btn.onclick=()=>{view.hidden=!view.hidden;draw()};
+ draw();
+}
 async function loadIndex(){
  const d=await getJSON('/api/index');
  if(!Array.isArray(d))throw new Error('Question index returned an invalid format.');

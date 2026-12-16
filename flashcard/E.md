@@ -105,40 +105,54 @@ RD(II)-23;Foreigner, Fulfillment, Fascination
 ### Card 197
 <!-- color: #d4f5dd -->
 
-MCQ-তে `verb+ing` দেখে সেটি **Gerund (Noun)** নাকি **Present Participle (Adjective)**—তা ১ সেকেন্ডে চেনার জন্য নিচের **৩টি শর্টকাট ট্রিক** ব্যবহার করবে।
+### ১ সেকেন্ডে Gerund বনাম Present Participle চেনার উপায়
 
-বাক্যের ওই `verb+ing` অংশটুকুর জায়গায় মনে মনে **"It" (ইহা)** বা **"This" (এটি)** বসিয়ে দেখো।
-
-* যদি বাক্যটির অর্থ ঠিক থাকে, তবে সেটি অবশ্যই **Gerund (Noun)**।
-* যদি অর্থ মিলে না যায় বা অদ্ভুত শোনায়, তবে সেটি **Participle**।
-
-**উদাহরণ:**
-
-* *I enjoy **swimming**.* ➡️ *"I enjoy **It**."* (অর্থ ঠিক আছে ✅ = **Gerund**)
-* *I saw a **flying** bird.* ➡️ *"I saw a **It** bird."* (অর্থ মিলছে না ❌ = **Participle**)
+পরীক্ষায় `verb+ing` দেখলে তা **Gerund (Noun)** নাকি **Present Participle (Adjective)**—তা দ্রুত শনাক্ত করার ৩টি কার্যকর উপায় এবং তুলনামূলক ছক নিচে দেওয়া হলো:
 
 ---
 
-বাক্যের মূল Verb-কে **"কী" (What)** দিয়ে প্রশ্ন করো। উত্তর পেলে সেটি **Gerund**। আর **"কেমন" (How/What kind)** দিয়ে প্রশ্ন করলে উত্তর পেলে সেটি **Participle**।
+### ১. Pronoun টেস্ট (It / This বসিয়ে দেখা)
+বাক্যের সংশ্লিষ্ট `verb+ing` অংশটির জায়গায় মনে মনে **"It"** বা **"This"** বসিয়ে অর্থ পরীক্ষা করতে হবে।
 
-* ***Reading** books is a good habit.* (প্রশ্ন: **কী** ভালো অভ্যাস? উত্তর: বই পড়া ➡️ **Gerund**)
-* *A **barking** dog seldom bites.* (প্রশ্ন: **কেমন** কুকুর? উত্তর: ঘেউ ঘেউ করা কুকুর ➡️ **Participle**)
+* **Gerund:** বাক্যটির অর্থ সম্পূর্ণ ঠিক থাকে।
+  * *উদাহরণ:* I enjoy <mark>**swimming**</mark> ➡️ *"I enjoy **It**"* (অর্থ সঠিক ✅)
+* **Participle:** অর্থ মিলে না বা অসামঞ্জস্যপূর্ণ শোনায়।
+  * *উদাহরণ:* I saw a <mark>**flying**</mark> bird ➡️ *"I saw a **It** bird"* (অর্থ মিলছে না ❌)
 
 ---
 
-নিচের ৫টি পজিশনে কোনো ব্যতিক্রম ছাড়াই `verb+ing` বসলে চোখ বন্ধ করে **Gerund** দাগিয়ে দেবে:
+### ২. প্রশ্নবোধক টেস্ট (What বনাম How)
+বাক্যের মূল Verb-কে নির্দিষ্ট প্রশ্ন করে উত্তর মেলাতে হয়:
 
-| পজিশন (Position) | উদাহরণ (Example) | ব্যাখ্যা |
-| --- | --- | --- |
-| **১. Verb-এর Subject হিসেবে** | ***Walking** is good for health.* | বাক্যের শুরুতে বসে কাজটির নাম বোঝাচ্ছে। |
-| **২. Transitive Verb-এর Object হিসেবে** | *He stopped **smoking**.* | `enjoy, stop, avoid, finish, mind` ইত্যাদি Verb-এর ঠিক পরে। |
-| **৩. Preposition-এর পরে** | *He is fond of **playing** cricket.* | `in, on, of, for, by, without` ইত্যাদির পর সবসময় Gerund বসে। *(ব্যতিক্রম: `to` এর পর সাধারণত V1 বসে, তবে `with a view to, look forward to, addicted to` থাকলে Gerund হয়)*। |
-| **৪. Possessive-এর পরে** | *I don't like **his coming** here.* | `my, his, her, your, our, their` বা `Rahim's`-এর পর বসলে। |
-| **৫. 'Be' Verb-এর Complement হিসেবে** | *My hobby is **gardening**.* | এখানে `hobby = gardening` (একই জিনিস বোঝাচ্ছে, চলমান কাজ নয়)। |
+* **Gerund:** মূল Verb-কে **"কী" (What)** দিয়ে প্রশ্ন করলে উত্তর পাওয়া যায়।
+  * *উদাহরণ:* <mark>**Reading**</mark> books is a good habit. (প্রশ্ন: <mark>**কী** ভালো অভ্যাস?</mark> উত্তর: বই পড়া ➡️ **Gerund**)
+* **Participle:** মূল Verb-কে **"কেমন" (How / What kind)** দিয়ে প্রশ্ন করলে উত্তর পাওয়া যায়।
+  * *উদাহরণ:* A <mark>**barking**</mark> dog seldom bites. (প্রশ্ন: <mark>**কেমন কুকুর**?</mark> উত্তর: ঘেউ ঘেউ করা ➡️ **Participle**)
 
-> **সতর্কতা (কনফিউশন ক্লিয়ার):**
-> * *He is **gardening**.* ➡️ এখানে সে কাজটি **করছে** (চলমান ক্রিয়া) = **Present Participle**।
-> * *My hobby is **gardening**.* ➡️ এখানে কাজটির **নাম** বোঝাচ্ছে = **Gerund**।
+---
+
+### ৩. Gerund-এর পজিশনভিত্তিক শর্টকাট (৫টি অবস্থান)
+বাক্যে নির্দিষ্ট ৫টি পজিশনে `verb+ing` বসলে তা নিশ্চিতভাবেই <mark>Gerund</mark>:
+
+* **Verb-এর Subject হিসেবে:** বাক্যের শুরুতে বসে <mark>কাজটির নাম</mark> বোঝায়।
+  * *উদাহরণ:* <mark>**Walking**</mark> is good for health.
+* **Transitive Verb-এর Object হিসেবে:** `enjoy`, `stop`, `avoid`, `finish`, `mind` ইত্যাদি Verb-এর ঠিক পরে বসে।
+  * *উদাহরণ:* He stopped <mark>**smoking**</mark>.
+* **Preposition-এর পরে:** `in`, `on`, `of`, `for`, `by`, `without` ইত্যাদির পর বসে। *(ব্যতিক্রম: `to` এর পর সাধারণত $V_1$ বসে, তবে `with a view to`, `look forward to`, `addicted to` থাকলে Gerund হয়)*
+  * *উদাহরণ:* He is fond of <mark>**playing**</mark> cricket.
+* **Possessive-এর পরে:** `my`, `his`, `her`, `your`, `our`, `their` কিংবা `Rahim's` এর পরে বসে।
+  * *উদাহরণ:* I don't like his <mark>**coming**</mark> here.
+* **'Be' Verb-এর Complement হিসেবে:** সাবজেক্ট ও কমপ্লিমেন্ট একই জিনিস নির্দেশ করে (চলমান কাজ বোঝায় না)।
+  * *উদাহরণ:* My hobby is <mark>**gardening**</mark>.
+
+---
+
+### ৪. একই শব্দের ভিন্নতা: Gerund vs Participle তুলনামূলক পার্থক্য
+
+| বাক্য | অবস্থা ও অর্থ | নির্ণয় |
+| :--- | :--- | :--- |
+| He is <mark>**gardening**</mark>. | ব্যক্তি নিজে কাজটি <mark>**করছে**</mark> (চলমান ক্রিয়া) | **Present Participle** |
+| My hobby is <mark>**gardening**</mark>. | কাজটির <mark>**নাম**</mark> বা শখ প্রকাশ পাচ্ছে | **Gerund** |
 
 ### Card 207
 <!-- color: #fff3a3 -->
@@ -157,5 +171,9 @@ RD(II)-89; Bounty = generosity — উদারতা; familiar — পরিচ
 
 ### Indefinite Pronoun যুক্ত Active Voice-কে Passive করার নিয়ম
 
-* **Subject বর্জন:** `Somebody`, `someone`, `everybody` বা এজাতীয় Indefinite Pronoun-গুলি Active Voice-এ Subject হিসেবে থাকলে Passive Voice-এ তা উঠে যায় (বাদ পড়ে)।
-* **Tense অনুযায়ী Verb-এর পরিবর্তন:** Active Voice-এ যদি `have called` ($have + V_3$) থাকে, তবে Passive Voice-এ তা পরিবর্তিত হয়ে `have been called` ($have + been + V_3$) হবে।
+Active Voice-এর Subject-এ Indefinite Pronoun থাকলে Passive Voice-এ রূপান্তর করার নিয়ম নিচে ছক ও ধাপের মাধ্যমে দেখানো হলো:
+
+| পরিবর্তনের ধাপ | নিয়ম ও বিবরণ |
+| :--- | :--- |
+| **Subject বর্জন** | Active Voice-এর Subject যদি <mark>`somebody`</mark>, <mark>`someone`</mark>, <mark>`everybody`</mark> বা এই জাতীয় অন্যান্য Indefinite Pronoun হয়, তবে Passive Voice-এ তা সম্পূর্ণভাবে উঠে যায় (বাদ পড়ে)। |
+| **Tense অনুযায়ী Verb-এর রূপান্তর** | Active Voice-এ যদি <mark>`have called`</mark> ($have + V_3$) থাকে, তবে Passive Voice-এ তা পরিবর্তিত হয়ে <mark>`have been called`</mark> ($have + been + V_3$) হবে। |

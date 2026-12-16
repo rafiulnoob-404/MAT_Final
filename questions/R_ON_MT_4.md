@@ -1440,6 +1440,8 @@ RD(II)18; Archipelago = দ্বীপপুঞ্জ
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 61

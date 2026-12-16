@@ -262,7 +262,11 @@ Is-03; (1.2.1 - পদার্থবিজ্ঞানের পরিসর); 
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 12
 

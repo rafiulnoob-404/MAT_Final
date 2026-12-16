@@ -1852,7 +1852,11 @@ Ha-28; (মাইটোকন্ড্রিয়ার কাজ);কোষে
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 78
 

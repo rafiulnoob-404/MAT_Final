@@ -2042,7 +2042,11 @@ Ha-35; (একটি প্রকৃত কোষের অঙ্গাণুস
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 86
 

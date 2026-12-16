@@ -396,7 +396,11 @@ C
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 17
 
@@ -2024,6 +2028,8 @@ C
 Dilapidated (জরাজীর্ণ, ভগ্নদশা, ক্ষয়প্রাপ্ত বা ভেঙে পড়া অবস্থা) বানানে di-lapi-dated থাকে (উভয় স্থানে "i")।
 
 ## status
+
+skipped
 
 ## category
 

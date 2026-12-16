@@ -1222,6 +1222,8 @@ $C{H}_{3}-CH=CH-C{H}_{3},$ এখানে সিগমা বন্ধন, $C-H
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 50
@@ -2208,7 +2210,11 @@ A
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 90
 

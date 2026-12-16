@@ -1,0 +1,11 @@
+/* Vaultx study UI: confident midnight panels, mint signals and crisp borders. */
+html[data-ui="vaultx"]{--bg:#0d1020;--s1:#171b2d;--s2:#171b2d;--tx:#f1f3fa;--mut:#9299b2;--track:#282d42;--ac:#9c83ff;--ok:#35d6a1;--okb:#173b36;--bad:#ff6c87;--badb:#3b202f;--amb:#ffc766;--ff:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;color-scheme:dark}
+html[data-ui="vaultx"] body{background:radial-gradient(ellipse at 85% -10%,#25204b 0,transparent 38rem),radial-gradient(ellipse at 0% 45%,#102c39 0,transparent 28rem),#0d1020}
+html[data-ui="vaultx"] .shell{max-width:1240px}
+html[data-ui="vaultx"] header{background:#14182a;border:1px solid #292e44;border-radius:16px;padding:17px 22px;margin:18px 0;box-shadow:0 18px 48px #05071066}
+html[data-ui="vaultx"] nav{background:#14182a;border:1px solid #292e44;border-radius:14px;padding:7px}
+html[data-ui="vaultx"] .card,html[data-ui="vaultx"] .tile,html[data-ui="vaultx"] .note,html[data-ui="vaultx"] .qcard{background:#151a2b;border:1px solid #292e44;box-shadow:0 14px 36px #05071055}
+html[data-ui="vaultx"] .btn.p{background:linear-gradient(120deg,#7b61ef,#a48aff);color:#fff;box-shadow:0 8px 22px #876bff35}
+html[data-ui="vaultx"] .chip.on,html[data-ui="vaultx"] .seg button.on{background:#263a3a;color:#54e0b2}
+html[data-ui="vaultx"] .tile{border-radius:16px}
+html[data-ui="vaultx"] .ui-picker a{background:#151a2b;color:var(--tx)}

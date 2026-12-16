@@ -347,14 +347,17 @@ async function show(){
  answered=false;curQ=q;q.r=r;
  $('#card').innerHTML=`<div class="card q"><div class="qh"><span>${esc(fileLabel(q.file))} · Q${q.n}</span><span class="qh-r"><span class="${sc(q.st)}">${q.st||'new'}</span>${starBtn('',q.n,!!r.star)}</span></div>
  <div class="stem">${md(q.stem)}</div>
- <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}</div>
+ <div id="opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}" role="button" tabindex="0" aria-pressed="false" aria-label="Option ${'ABCD'[i]||i+1}"><b>${'ABCD'[i]||i+1}</b><span>${md(o,1)}</span></div>`).join('')}</div>
  <div id="sol"></div>
  <div class="acts"><button class="btn" id="skip">Skip</button><button class="btn" id="aib">Explain with AI</button>
   <div class="dd"><button class="btn p" id="atc">Add to card ▾</button><div class="menu" id="atm" hidden><button data-m="mcq">MCQ</button><button data-m="exp">Explanation</button><button data-m="both">Both</button></div></div></div>
  <div class="cd" id="cd" hidden><i></i></div></div>`;
  math($('#card'));
  $('#star-btn').onclick=()=>toggleStar(q.file,q.n,$('#star-btn'));
- $('#opts').querySelectorAll('.opt').forEach(o=>o.onclick=()=>pick(+o.dataset.i));
+ $('#opts').querySelectorAll('.opt').forEach(o=>{
+  o.onclick=()=>pick(+o.dataset.i);
+  o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+o.dataset.i)}};
+ });
  $('#skip').onclick=async()=>{if(!answered)await mark(q,'skipped');cur++;show()};
  $('#aib').onclick=()=>ai(q);
  $('#atc').onclick=e=>{e.stopPropagation();const m=$('#atm');m.hidden=!m.hidden;if(!m.hidden)cancelT();else if(answered)sched(2000)};
@@ -366,15 +369,23 @@ async function mark(q,st){
  try{await post('/api/status',{file:q.file,n:q.n,status:st});q.st=st;if(q.r)q.r.st=st;sess[st[0]]++;markDirty()}
  catch(e){toast('Save failed: '+e)}}
 async function pick(i){
- if(answered)return;answered=true;const q=curQ,a=q.ans;
- document.querySelectorAll('.opt').forEach((o,k)=>{o.classList.add('done');if(k===a)o.classList.add('ok');else if(k===i)o.classList.add('bad')});
- $('#skip').hidden=true;sol(q);
+ if(answered)return;answered=true;const q=curQ,parsed=Number(q.ans),a=Number.isInteger(parsed)?parsed:-1;q.lastPick=i;
+ document.querySelectorAll('#opts .opt').forEach((o,k)=>{
+  o.classList.add('done');o.setAttribute('aria-pressed',String(k===i));
+  if(a>=0&&k===a)o.classList.add('ok');
+  else if(k===i)o.classList.add(a<0?'unknown':'bad');
+ });
+ $('#skip').hidden=true;sol(q,i);
  sched(a>=0&&i===a?2000:5000);   // correct: 2s, incorrect: 5s
  if(a<0)toast('Could not read the answer; check the "## answer" line.');
  else await mark(q,i===a?'correct':'incorrect')}
-function sol(q){
+function sol(q,chosen=q.lastPick){
  if(q!==curQ||!$('#sol'))return;
- $('#sol').innerHTML=`<div class="sol inset"><div class="shd"><h4>Solution</h4><button class="lnk" id="xed">${q.exp?'✎ Edit':'✎ Add explanation'}</button></div>${q.ans>=0?`<p class="mut">Answer: ${'ABCD'[q.ans]}</p>`:''}<div class="md">${q.exp?md(q.exp,0,1):'<p class="mut">No explanation.</p>'}</div></div>`;
+ const parsed=Number(q.ans),answer=Number.isInteger(parsed)?parsed:-1,isRight=answer>=0&&chosen===answer;
+ const feedback=Number.isInteger(chosen)
+  ?answer<0?'Answer unavailable — please check the answer line in this question file.':isRight?'Correct!':'Incorrect — the correct answer is '+('ABCD'[answer])+'.'
+  :'';
+ $('#sol').innerHTML=`<div class="sol inset"><div class="shd"><h4>Solution</h4><button class="lnk" id="xed">${q.exp?'✎ Edit':'✎ Add explanation'}</button></div>${feedback?`<p class="answer-feedback ${answer<0?'unknown':isRight?'right':'wrong'}" role="status" aria-live="polite">${feedback}</p>`:''}${answer>=0?`<p class="mut">Answer: ${'ABCD'[answer]}</p>`:''}<div class="md">${q.exp?md(q.exp,0,1):'<p class="mut">No explanation.</p>'}</div></div>`;
  $('#xed').onclick=()=>editExp(q.exp||'',`${fileLabel(q.file)} · Q${q.n}`,async text=>{
   const r=await post('/api/ai/explanation',{file:q.file,n:q.n,text});
   q.exp=r.explanation;if(typeof r.ans==='number'&&r.ans>=0)q.ans=r.ans;

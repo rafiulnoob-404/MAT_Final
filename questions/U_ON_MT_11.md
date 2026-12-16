@@ -881,6 +881,8 @@ $32\ g\ C{H}_{4}=2\ mol\ C{H}_{4}=2\ \times\ 6.02\ \times\ {10}^{23}$ টি ${O
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 36

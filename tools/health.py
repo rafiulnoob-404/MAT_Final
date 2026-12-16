@@ -18,10 +18,8 @@ PR_TIMEOUT = 10      # seconds for the GitHub API request
 PR_LIMIT = 100       # enough to count open PRs on a study repo
 
 
-def fetch_open_prs(repo, token="", opener=urllib.request.urlopen):
-    """Return (open PRs list, error text) for ``repo`` from the GitHub API."""
-    url = (f"https://api.github.com/repos/{repo}/pulls"
-           f"?state=open&per_page={PR_LIMIT}")
+def _pr_get(url, token, opener):
+    """Fetch one GitHub API URL and return (parsed JSON, error text)."""
     headers = {"Accept": "application/vnd.github+json",
                "User-Agent": "practice-hub"}
     if token:
@@ -31,11 +29,21 @@ def fetch_open_prs(repo, token="", opener=urllib.request.urlopen):
         with opener(req, timeout=PR_TIMEOUT) as response:
             data = json.load(response)
     except urllib.error.HTTPError as error:
-        return [], f"GitHub API returned HTTP {error.code}"
+        return None, f"GitHub API returned HTTP {error.code}"
     except (urllib.error.URLError, OSError, ValueError):
-        return [], "GitHub API unreachable"
+        return None, "GitHub API unreachable"
     if not isinstance(data, list):
-        return [], "Unexpected GitHub API response"
+        return None, "Unexpected GitHub API response"
+    return data, ""
+
+
+def fetch_open_prs(repo, token="", opener=urllib.request.urlopen):
+    """Return (open PRs list, error text) for ``repo`` from the GitHub API."""
+    url = (f"https://api.github.com/repos/{repo}/pulls"
+           f"?state=open&per_page={PR_LIMIT}")
+    data, error = _pr_get(url, token, opener)
+    if error:
+        return [], error
     prs = []
     for item in data:
         if not isinstance(item, dict) or not isinstance(item.get("number"), int):
@@ -44,15 +52,40 @@ def fetch_open_prs(repo, token="", opener=urllib.request.urlopen):
                     "title": str(item.get("title") or ""),
                     "url": str(item.get("html_url") or ""),
                     "user": str((item.get("user") or {}).get("login") or ""),
+                    "branch": str((item.get("head") or {}).get("ref") or ""),
                     "draft": bool(item.get("draft")),
                     "created_at": str(item.get("created_at") or "")})
     return prs, ""
 
 
+def fetch_merged_prs(repo, token="", opener=urllib.request.urlopen, limit=5):
+    """Return (recently merged PRs list, error text), newest merge first."""
+    url = (f"https://api.github.com/repos/{repo}/pulls"
+           f"?state=closed&sort=updated&direction=desc&per_page={PR_LIMIT}")
+    data, error = _pr_get(url, token, opener)
+    if error:
+        return [], error
+    merged = []
+    for item in data:
+        if not isinstance(item, dict) or not isinstance(item.get("number"), int):
+            continue
+        merged_at = item.get("merged_at")
+        if not merged_at:
+            continue
+        merged.append({"number": item["number"],
+                       "title": str(item.get("title") or ""),
+                       "url": str(item.get("html_url") or ""),
+                       "user": str((item.get("user") or {}).get("login") or ""),
+                       "branch": str((item.get("head") or {}).get("ref") or ""),
+                       "merged_at": str(merged_at)})
+    merged.sort(key=lambda pr: pr["merged_at"], reverse=True)
+    return merged[:limit], ""
+
+
 def create_blueprint(*, github_enabled, repo, branch, path, token_set, sync_secs,
                      gemini_env, gemini_model, pending, ignored_files,
                      flush, reload_caches, reload_storage, pr_token="",
-                     pr_fetcher=fetch_open_prs):
+                     pr_fetcher=fetch_open_prs, merged_fetcher=fetch_merged_prs):
     bp = Blueprint("health", __name__)
     pr_cache = {"at": 0.0, "data": None}
     pr_lock = threading.Lock()
@@ -94,12 +127,17 @@ def create_blueprint(*, github_enabled, repo, branch, path, token_set, sync_secs
                          and time.time() - pr_cache["at"] < PR_TTL)
                 if not fresh:
                     prs, error = pr_fetcher(repo, pr_token)
-                    pr_cache["data"] = (prs, error)
+                    merged, merged_error = merged_fetcher(repo, pr_token)
+                    if merged_error and not error:
+                        error = merged_error
+                    pr_cache["data"] = (prs, merged, error)
                     pr_cache["at"] = time.time()
-        prs, error = pr_cache["data"]
+        prs, merged, error = pr_cache["data"]
         stale = int(time.time() - pr_cache["at"])
         st = 502 if error else 200
-        return jsonify(count=len(prs), open_prs=prs[:10], repo=repo, error=error,
+        return jsonify(count=len(prs), open_prs=prs[:10], merged=merged,
+                       merged_numbers=[item["number"] for item in merged],
+                       repo=repo, error=error,
                        age=stale, fetched_at=int(pr_cache["at"])), st
 
     @bp.get("/system/health")

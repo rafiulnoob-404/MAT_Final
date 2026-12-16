@@ -132,25 +132,41 @@ on the home page.
 
 ## Dashboard pull requests
 
-The dashboard has an **Open pull requests** card that shows how many pull
-requests are currently open on the configured GitHub repository (`DATA_REPO`,
-falling back to `rafiulnoob-404/MAT_Final`). The count comes from
+The dashboard has a **Pull requests** card that shows how many pull requests
+are open on the configured GitHub repository (`DATA_REPO`, falling back to
+`rafiulnoob-404/MAT_Final`) and which pull requests were merged recently — for
+example `PR #47 merged`, `PR #48 merged`. The data comes from
 `/api/github/prs`:
 
 ```json
-{"count": 1, "open_prs": [{"number": 24, "title": "…", "url": "…", "user": "…"}],
+{"count": 1,
+ "open_prs": [{"number": 24, "title": "…", "url": "…", "branch": "…", "user": "…"}],
+ "merged": [{"number": 48, "title": "…", "url": "…", "branch": "…", "merged_at": "2026-12-16T07:15:51Z"}],
+ "merged_numbers": [48, 47, 46, 45, 44],
  "repo": "rafiulnoob-404/MAT_Final", "error": "", "age": 0, "fetched_at": 1797405280}
 ```
 
-- The backend calls the GitHub REST API (`GET /repos/{repo}/pulls?state=open`),
-  using `GITHUB_TOKEN` when it is configured so private repositories work, and
-  caches the answer for 60 seconds so the dashboard does not hit GitHub on
-  every visit.
-- The card shows the open count (with the PR numbers in its tooltip) and opens
-  the repository's pull-request page on GitHub when tapped. If the count is
-  zero it only shows a "no open pull requests" message; if the GitHub API
+- The backend calls the GitHub REST API — `GET /repos/{repo}/pulls?state=open`
+  for the open count and `GET /repos/{repo}/pulls?state=closed&sort=updated&direction=desc`
+  for merged PRs (closed PRs without `merged_at` are dropped, the rest sorted by
+  merge time, newest first, 5 kept) — using `GITHUB_TOKEN` when it is configured
+  so private repositories work. The answer is cached for 60 seconds so the
+  dashboard does not hit GitHub on every visit.
+- The card shows the open count with a `PR #24 open` chip, then a **Merged**
+  row of chips (`PR #48 merged`, `PR #47 merged`, …) — so you can see which PR
+  numbers and branches have already been merged. Each chip links straight to
+  that pull request and its tooltip carries the title, branch and merge date
+  (`merged 2026-12-16`). A **View all pull requests ›** link (and tapping the
+  card body) opens the repository's pull-request page. With no open PRs it says
+  "No open pull requests"; if the repository has no pull requests at all the
+  card body only shows a message instead of opening a tab; if the GitHub API
   cannot be reached the card says the status is unavailable and still links to
   the pulls page.
+- Because the card now contains real links, it is no longer `role="button"` —
+  keyboard users tab to the chips and the "View all" link instead.
+- The card is a full-width sibling of the other dashboard cards, so it carries
+  the same bottom gap (`#goprs{margin-bottom:18px}`) and no longer overlaps the
+  donut card below it (its soft shadow used to run into the next card).
 
 ## Flashcards, AI and fonts
 

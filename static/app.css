@@ -547,7 +547,10 @@ html[data-ui=glass]{
  --b1:color-mix(in srgb,var(--ac) 62%,#041a1c);
  --b2:color-mix(in srgb,#2563eb 55%,#03101c);
  --b3:color-mix(in srgb,#16a34a 50%,#03140b);
- --bo:.85;
+ --b4:color-mix(in srgb,var(--ac) 45%,#03141c);
+ --b5:color-mix(in srgb,#0ea5e9 50%,#03121a);
+ --b6:color-mix(in srgb,var(--ac) 80%,#06242a);
+ --bo:.95;
  --bg:rgba(255,255,255,.08);--s1:transparent;--s2:transparent;
  --tx:#f1faf8;--mut:rgba(228,242,240,.76);--track:rgba(255,255,255,.2);
  --ok:#6ee7a1;--okb:rgba(52,211,153,.26);--bad:#ff8f8f;--badb:rgba(248,113,113,.26);--amb:#fcd34d;
@@ -563,29 +566,43 @@ html[data-ui=glass]{
 @supports (color:hsl(from red h s l)){
  html[data-ui=glass]{
   --b2:hsl(from var(--ac) calc(h + 50) calc(s * .8) calc(l * .55));
-  --b3:hsl(from var(--ac) calc(h - 50) calc(s * .8) calc(l * .5))}
+  --b3:hsl(from var(--ac) calc(h - 50) calc(s * .8) calc(l * .5));
+  --b4:hsl(from var(--ac) calc(h + 25) calc(s * .85) calc(l * .6));
+  --b5:hsl(from var(--ac) calc(h - 25) calc(s * .85) calc(l * .62));
+  --b6:hsl(from var(--ac) h s calc(l * .85))}
 }
 html[data-ui=glass][data-theme=light]{
  --gl-base:color-mix(in srgb,var(--ac) 24%,#0a262b);
  --b1:color-mix(in srgb,var(--ac) 75%,#0a4a46);
  --b2:color-mix(in srgb,#2563eb 70%,#0a3a5c);
- --b3:color-mix(in srgb,#16a34a 65%,#0a3a22);--bo:.7}
+ --b3:color-mix(in srgb,#16a34a 65%,#0a3a22);
+ --b4:color-mix(in srgb,var(--ac) 60%,#0a3a4a);
+ --b5:color-mix(in srgb,#0ea5e9 65%,#0a3550);
+ --b6:color-mix(in srgb,var(--ac) 90%,#0a4a46);--bo:.8}
 @supports (color:hsl(from red h s l)){
  html[data-ui=glass][data-theme=light]{
   --b2:hsl(from var(--ac) calc(h + 50) calc(s * .85) calc(l * .75));
-  --b3:hsl(from var(--ac) calc(h - 50) calc(s * .85) calc(l * .68))}
+  --b3:hsl(from var(--ac) calc(h - 50) calc(s * .85) calc(l * .68));
+  --b4:hsl(from var(--ac) calc(h + 25) calc(s * .9) calc(l * .78));
+  --b5:hsl(from var(--ac) calc(h - 25) calc(s * .9) calc(l * .8));
+  --b6:hsl(from var(--ac) h s calc(l * .95))}
 }
 /* "Lite" refraction: keeps the whole shape, drops only the SVG distortion + the 96px shadow */
 html[data-ui=glass][data-gl=lite]{--gl-filter:none;--gl-sh:0 10px 30px rgba(0,10,14,.35)}
 html[data-ui=glass] body{background:transparent}
 
-/* backdrop: three static colour spots (accent, +hue, -hue), no animation */
+/* backdrop: six colour spots + crisp rings and dots, so blur / refraction is visible while scrolling */
 html[data-ui=glass] .gl-bg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--gl-base);contain:strict}
-.gl-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--bo);transform:translateZ(0)}
-.gl-bg i:nth-child(1){width:46vmax;height:46vmax;left:-10vmax;top:-12vmax;background:var(--b1)}
-.gl-bg i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:18vh;background:var(--b2)}
-.gl-bg i:nth-child(3){width:44vmax;height:44vmax;left:26vw;bottom:-22vmax;background:var(--b3)}
-.gl-bg i:nth-child(4){display:none}
+.gl-bg i{position:absolute;border-radius:50%;filter:blur(36px);opacity:var(--bo);transform:translateZ(0)}
+.gl-bg i:nth-child(1){width:38vmax;height:38vmax;left:-8vmax;top:-10vmax;background:var(--b1)}
+.gl-bg i:nth-child(2){width:30vmax;height:30vmax;right:-6vmax;top:8vh;background:var(--b2)}
+.gl-bg i:nth-child(3){width:40vmax;height:40vmax;left:30vw;bottom:-20vmax;background:var(--b3)}
+.gl-bg i:nth-child(4){width:24vmax;height:24vmax;left:4vw;top:46vh;background:var(--b4)}
+.gl-bg i:nth-child(5){width:28vmax;height:28vmax;right:4vw;bottom:-8vmax;background:var(--b5)}
+.gl-bg i:nth-child(6){width:14vmax;height:14vmax;left:44vw;top:6vh;background:var(--b6);filter:blur(22px)}
+.gl-bg::before,.gl-bg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.gl-bg::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Ccircle cx='3' cy='3' r='1.6' fill='white' fill-opacity='.38'/%3E%3C/svg%3E")}
+.gl-bg::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='white' stroke-opacity='.3' stroke-width='2'%3E%3Ccircle cx='1280' cy='230' r='250'/%3E%3Ccircle cx='1280' cy='230' r='170'/%3E%3Ccircle cx='1280' cy='230' r='90'/%3E%3Ccircle cx='250' cy='790' r='300'/%3E%3Ccircle cx='250' cy='790' r='210'/%3E%3Ccircle cx='250' cy='790' r='120'/%3E%3Ccircle cx='820' cy='520' r='150'/%3E%3C/g%3E%3Cg fill='white' fill-opacity='.45'%3E%3Ccircle cx='1030' cy='120' r='9'/%3E%3Ccircle cx='520' cy='260' r='6'/%3E%3Ccircle cx='1420' cy='700' r='11'/%3E%3Ccircle cx='700' cy='880' r='7'/%3E%3Ccircle cx='110' cy='330' r='8'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
 
 /* ---- boxes: the complete homepage .liquid-glass recipe ----
    element : isolation, 28px radius, 0 24px 96px shadow + inset top highlight

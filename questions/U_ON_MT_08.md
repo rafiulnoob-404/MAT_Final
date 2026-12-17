@@ -1812,6 +1812,13 @@ D
 
 Report একটি Noun। Noun-এর পূর্বে বসে তাকে নির্দিষ্ট করায় "neither" এখানে Pronoun নয়, বরং Distributive Adjective।
 
+---
+
+**মনে রাখার কৌশল:**
+প্রোনাউন বনাম অ্যাডজেক্টিভ চেনার সহজ উপায়:
+- **P + N (Preposition/Verb এর আগে একা):** **P**ronoun (যেমন: *Neither of them*).
+- **A + N (Noun এর ঠিক আগে):** **A**djective (যেমন: *Neither report*).
+
 ## status
 
 incorrect

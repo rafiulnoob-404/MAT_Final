@@ -822,7 +822,11 @@ Ha-310; (ফটোসিস্টেম-I এবং ফটোসিস্টে�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 35
 

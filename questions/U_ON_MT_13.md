@@ -817,6 +817,8 @@ Explanation: Hamlet অর্থ ছোট গ্রাম বা Village।
 
 ## status
 
+incorrect
+
 ## category
 
 ### Q 34

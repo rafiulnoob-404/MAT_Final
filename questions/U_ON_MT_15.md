@@ -658,7 +658,7 @@ Alumnus (Singular), Alumni (Plural) → প্রাক্তন পুরুষ
 
 ## status
 
-incorrect
+correct
 
 ## category
 

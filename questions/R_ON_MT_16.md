@@ -1110,7 +1110,7 @@ Az-275; (মূত্রের রাসায়নিক উপাদান); ম
 
 ## status
 
-incorrect
+correct
 
 ## category
 

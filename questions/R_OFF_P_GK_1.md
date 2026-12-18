@@ -20,7 +20,7 @@ RD; (I)-১৪; ১৬৭৮ সালে শাহজাদা মুহাম�
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -180,7 +180,7 @@ RD; (I)-১৪৪; চট্টগ্রামের পতেঙ্গায় �
 
 ## status
 
-skipped
+correct
 
 ## category
 

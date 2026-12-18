@@ -2039,7 +2039,7 @@ D
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -2759,7 +2759,7 @@ C
 
 ## status
 
-correct
+skipped
 
 ## category
 

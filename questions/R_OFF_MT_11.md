@@ -2408,7 +2408,7 @@ Is-150; (2.4.3-তড়িৎ দ্বিমেরুর জন্য তড়�
 
 ## status
 
-correct
+incorrect
 
 ## category
 

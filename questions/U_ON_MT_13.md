@@ -316,7 +316,7 @@ Many a + Singular noun + Singular verb. Many a man has succumbed to such temptat
 
 ## status
 
-incorrect
+skipped
 
 ## category
 

@@ -906,7 +906,7 @@ Az-442; (অ্যান্টিবডির গঠন); • ভারী শ�
 
 ## status
 
-incorrect
+correct
 
 ## category
 
@@ -1404,7 +1404,7 @@ HZ-313;(2.12- বিভিন্ন শ্রেণির জৈবযৌগে�
 
 ## status
 
-incorrect
+correct
 
 ## category
 

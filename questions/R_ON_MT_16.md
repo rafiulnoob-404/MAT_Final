@@ -1344,7 +1344,7 @@ RD-13; মুহাম্মদ বিন কাসিম 712 সালে স�
 
 ## status
 
-incorrect
+correct
 
 ## category
 

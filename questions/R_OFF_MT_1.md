@@ -2398,7 +2398,7 @@ RD-34; ২ মার্চ, ১৯৪৮ সালে শামসুল আল�
 
 ## status
 
-incorrect
+correct
 
 ## category
 

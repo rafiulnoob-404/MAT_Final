@@ -1666,7 +1666,7 @@ RD(II)-61;derogatory to - খর্ব করা
 
 ## status
 
-incorrect
+skipped
 
 ## category
 
@@ -1902,7 +1902,7 @@ RD-34;ভাষা আন্দোলন: ১৯৪৮ থেকে ১৯৬১
 
 ## status
 
-correct
+incorrect
 
 ## category
 
@@ -2060,7 +2060,7 @@ RD(II)-6;draw off = টেনে ফেলা।
 
 ## status
 
-incorrect
+skipped
 
 ## category
 

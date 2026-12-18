@@ -1106,7 +1106,7 @@ QB-293; (বাংলাদেশের কয়লার মান ও ব্য�
 
 ## status
 
-incorrect
+correct
 
 ## category
 

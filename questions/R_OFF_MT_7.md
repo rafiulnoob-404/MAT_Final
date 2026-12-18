@@ -1870,7 +1870,7 @@ Ha-28; (মাইটোকন্ড্রিয়ার কাজ);কোষে
 
 ## status
 
-incorrect
+correct
 
 ## category
 

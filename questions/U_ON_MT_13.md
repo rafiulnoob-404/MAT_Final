@@ -193,6 +193,8 @@ A
 
 ## status
 
+correct
+
 ## category
 
 ### Q 9
@@ -718,7 +720,11 @@ Cathode: ${H}^{+}$ ও $N{a}^{+}$ এর মধ্যে ${H}^{+}$ চার্�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 30
 

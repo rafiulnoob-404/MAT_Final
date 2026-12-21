@@ -2551,6 +2551,8 @@ $\frac{V_1}{T_1} = \frac{V_2}{T_2} \Rightarrow T_2 = \frac{2V \times 273}{V} = 5
 
 ## status
 
+skipped
+
 ## category
 
 ### Q 100

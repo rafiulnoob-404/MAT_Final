@@ -1787,6 +1787,8 @@ $W=-mgh=-\left(10\times 9.8\times 6\right)J=-588\ J$
 
 ## status
 
+correct
+
 ## category
 
 ### Q 72

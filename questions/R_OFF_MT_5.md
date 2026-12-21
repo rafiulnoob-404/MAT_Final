@@ -1752,7 +1752,11 @@ Hz-334; (2.15.3- প্যারাসিটামল); উইলিয়াম
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 74
 

@@ -1717,7 +1717,11 @@ B
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 70
 
@@ -1846,6 +1850,8 @@ C
 "They will host the annual conference" বাক্যে 'will host' অর্থ তারা সম্মেলনটি আয়োজন করবে। এখানে 'Host' সরাসরি একটি Verb। বাকি Option গুলোতে 'Host' শব্দটি Noun হিসেবে ব্যবহার হয়েছে।
 
 ## status
+
+correct
 
 ## category
 

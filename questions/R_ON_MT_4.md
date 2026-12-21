@@ -1130,7 +1130,11 @@ RD-38; ভাষা আন্দোলনভিত্তিক স্থাপ�
 
 ## status
 
+incorrect
+
 ## category
+
+starred
 
 ### Q 48
 

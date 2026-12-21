@@ -2186,6 +2186,8 @@ Az-401;(কুসুমথলি বা Yolk Sac); কুসুম থলি স
 
 ## status
 
+correct
+
 ## category
 
 ### Q 90
